@@ -8,14 +8,14 @@
 
 ## 文件组织
 
-| 位置 | 文件内容 |
-|---|---|
-| `docs/common/` | 背景、实验环境、协同集成、近期研究和资料来源，共 5 个独立文件 |
-| `docs/mbist/` | 10 个 MBIST 章节文件及本部分的 `README.md` 目录 |
-| `docs/lbist/` | 8 个 LBIST 章节文件及本部分的 `README.md` 目录 |
-| `html/` | 各章节、目录和实验说明对应的独立 HTML 页面 |
-| `assets/` | SVG、PNG 和插图生成脚本 |
-| `labs/` | Tcl、Python、SystemVerilog、案例输入和实验结果 |
+| 位置             | 文件内容                                |
+| -------------- | ----------------------------------- |
+| `docs/common/` | 背景、实验环境、协同集成、近期研究和资料来源，共 5 个独立文件    |
+| `docs/mbist/`  | 10 个 MBIST 章节文件及本部分的 `README.md` 目录 |
+| `docs/lbist/`  | 8 个 LBIST 章节文件及本部分的 `README.md` 目录  |
+| `html/`        | 各章节、目录和实验说明对应的独立 HTML 页面            |
+| `assets/`      | SVG、PNG 和插图生成脚本                     |
+| `labs/`        | Tcl、Python、SystemVerilog、案例输入和实验结果  |
 
 按照下方目录打开对应 `.md` 文件即可编辑正文。章节之间通过相对路径连接；复制教材时保留目录结构，便可继续访问相关章节、插图和实验脚本。
 
@@ -32,18 +32,18 @@
 
 ## 第二部分：MBIST
 
-| 章节 | 原理与实操重点 |
-|---|---|
-| [MBIST 01 背景与硬件结构](docs/mbist/01_MBIST背景与硬件结构.md) | BAP、Controller、MemoryInterface，时间和面积估算 |
-| [MBIST 02 工程输入与存储器识别](docs/mbist/02_工程输入与存储器识别.md) | RTL、库、TCD、端口、容量、地址和读写时序 |
-| [MBIST 03 DftSpecification与最小插入流程](docs/mbist/03_DftSpecification与最小插入流程.md) | 配置树、规则检查、最小完整流程与分阶段 Tcl |
-| [MBIST 04 March算法与硬编码UDA](docs/mbist/04_March算法与硬编码UDA.md) | 背景与故障目标、March C− 推导、地址轨迹、UDA 实现 |
-| [MBIST 05 软可编程算法与OperationSet](docs/mbist/05_软可编程算法与OperationSet.md) | 程序资源、装载时间、宏操作周期和比较时刻 |
-| [MBIST 06 控制器分组与功率规划](docs/mbist/06_控制器分组与功率规划.md) | 控制器与步骤、物理距离、功率约束和候选方案 |
-| [MBIST 07 外部优化与精确配置导入](docs/mbist/07_外部优化与精确配置导入.md) | 贪心、精确划分、JSON 方案与配置树编辑 |
-| [MBIST 08 IJTAG测试图形与BISR修复](docs/mbist/08_IJTAG测试图形与BISR修复.md) | 图形、完整地址仿真、错误记录、冗余行列选择 |
-| [MBIST 09 综合时序与物理实现](docs/mbist/09_综合时序与物理实现.md) | 模式约束、读延迟、控制距离、测试功率与物理分析 |
-| [MBIST 10 实验与问题定位](docs/mbist/10_实验与问题定位.md) | 递进实验、具体报告、失败现象与检查步骤 |
+| 章节                                                                           | 原理与实操重点                                |
+| ---------------------------------------------------------------------------- | -------------------------------------- |
+| [MBIST 01 背景与硬件结构](docs/mbist/01_MBIST背景与硬件结构.md)                            | BAP、Controller、MemoryInterface，时间和面积估算 |
+| [MBIST 02 工程输入与存储器识别](docs/mbist/02_工程输入与存储器识别.md)                           | RTL、库、TCD、端口、容量、地址和读写时序                |
+| [MBIST 03 DftSpecification与最小插入流程](docs/mbist/03_DftSpecification与最小插入流程.md) | 配置树、规则检查、最小完整流程与分阶段 Tcl                |
+| [MBIST 04 March算法与硬编码UDA](docs/mbist/04_March算法与硬编码UDA.md)                   | 背景与故障目标、March C− 推导、地址轨迹、UDA 实现        |
+| [MBIST 05 软可编程算法与OperationSet](docs/mbist/05_软可编程算法与OperationSet.md)         | 程序资源、装载时间、宏操作周期和比较时刻                   |
+| [MBIST 06 控制器分组与功率规划](docs/mbist/06_控制器分组与功率规划.md)                           | 控制器与步骤、物理距离、功率约束和候选方案                  |
+| [MBIST 07 外部优化与精确配置导入](docs/mbist/07_外部优化与精确配置导入.md)                         | 贪心、精确划分、JSON 方案与配置树编辑                  |
+| [MBIST 08 IJTAG测试图形与BISR修复](docs/mbist/08_IJTAG测试图形与BISR修复.md)               | 图形、完整地址仿真、错误记录、冗余行列选择                  |
+| [MBIST 09 综合时序与物理实现](docs/mbist/09_综合时序与物理实现.md)                             | 模式约束、读延迟、控制距离、测试功率与物理分析                |
+| [MBIST 10 实验与问题定位](docs/mbist/10_实验与问题定位.md)                                 | 递进实验、具体报告、失败现象与检查步骤                    |
 
 ## 第三部分：LBIST
 
