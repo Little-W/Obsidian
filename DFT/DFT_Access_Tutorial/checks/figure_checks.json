@@ -1,0 +1,282 @@
+{
+  "figure_count": 21,
+  "figures": [
+    {
+      "file": "01_system_layers.svg",
+      "title": "DFT中的测试访问与执行",
+      "width": 1280,
+      "height": 900,
+      "texts": 21,
+      "boxes": 8
+    },
+    {
+      "file": "02_tap_architecture.svg",
+      "title": "图 02  JTAG 的控制电路与扫描通路",
+      "width": 1280,
+      "height": 900,
+      "texts": 26,
+      "boxes": 8
+    },
+    {
+      "file": "03_tap_fsm.svg",
+      "title": "图 03  IEEE 1149.1 TAP 完整状态机",
+      "width": 1600,
+      "height": 1500,
+      "texts": 69,
+      "boxes": 16,
+      "states": 16,
+      "transitions": 32
+    },
+    {
+      "file": "04_capture_shift_update.svg",
+      "title": "图 04  捕获、移位与更新分别保存什么",
+      "width": 1280,
+      "height": 850,
+      "texts": 24,
+      "boxes": 7
+    },
+    {
+      "file": "05_jtag_waveform.svg",
+      "title": "一次4位IR写入的完整时序",
+      "width": 1280,
+      "height": 920,
+      "texts": 65,
+      "boxes": 3
+    },
+    {
+      "file": "06_board_extest.svg",
+      "title": "图 06  EXTEST 怎样检查板级互连",
+      "width": 1280,
+      "height": 880,
+      "texts": 28,
+      "boxes": 8
+    },
+    {
+      "file": "07_daisy_chain.svg",
+      "title": "图 07  两颗芯片串联时的扫描位序",
+      "width": 1280,
+      "height": 930,
+      "texts": 23,
+      "boxes": 8
+    },
+    {
+      "file": "08_wrapper_architecture.svg",
+      "title": "IEEE 1500：封装寄存器与内核接口",
+      "width": 1280,
+      "height": 1040,
+      "texts": 31,
+      "boxes": 9
+    },
+    {
+      "file": "09_wrapper_modes.svg",
+      "title": "WBR 的功能方式、内向测试与外向测试",
+      "width": 1280,
+      "height": 1080,
+      "texts": 37,
+      "boxes": 9
+    },
+    {
+      "file": "10_wrapper_sequence.svg",
+      "title": "通过 JTAG 与 IEEE 1500 控制一次自测试",
+      "width": 1280,
+      "height": 1140,
+      "texts": 24,
+      "boxes": 5
+    },
+    {
+      "file": "11_ijtag_sib.svg",
+      "title": "11  SIB 如何选择一个扫描子段",
+      "width": 1280,
+      "height": 1000,
+      "texts": 29,
+      "boxes": 7
+    },
+    {
+      "file": "12_sib_reconfiguration.svg",
+      "title": "12  先用旧通路移位，再更新新通路",
+      "width": 1280,
+      "height": 1090,
+      "texts": 38,
+      "boxes": 16
+    },
+    {
+      "file": "13_hierarchical_network.svg",
+      "title": "13  分层 SIB 逐级展开访问通路",
+      "width": 1280,
+      "height": 1100,
+      "texts": 30,
+      "boxes": 10
+    },
+    {
+      "file": "14_icl_pdl_flow.svg",
+      "title": "14  ICL 与 PDL 如何形成具体测试访问",
+      "width": 1280,
+      "height": 1080,
+      "texts": 21,
+      "boxes": 7
+    },
+    {
+      "file": "15_access_cost.svg",
+      "title": "选择性访问的周期计算",
+      "width": 1280,
+      "height": 870,
+      "texts": 27,
+      "boxes": 0
+    },
+    {
+      "file": "16_mbist_control.svg",
+      "title": "通过扫描访问控制MBIST",
+      "width": 1280,
+      "height": 850,
+      "texts": 21,
+      "boxes": 5
+    },
+    {
+      "file": "17_lbist_control.svg",
+      "title": "LBIST的执行结构与访问接口",
+      "width": 1360,
+      "height": 910,
+      "texts": 28,
+      "boxes": 9
+    },
+    {
+      "file": "18_system_integration.svg",
+      "title": "同一个TAP访问不同DFT资源",
+      "width": 1420,
+      "height": 1000,
+      "texts": 28,
+      "boxes": 8
+    },
+    {
+      "file": "19_cdc_handshake.svg",
+      "title": "跨时钟传送配置和启动请求",
+      "width": 1280,
+      "height": 940,
+      "texts": 21,
+      "boxes": 6
+    },
+    {
+      "file": "20_control_timeline.svg",
+      "title": "访问操作与内部测试可以分时进行",
+      "width": 1280,
+      "height": 810,
+      "texts": 15,
+      "boxes": 6
+    },
+    {
+      "file": "21_flow_verification.svg",
+      "title": "从测试资源到可核对的芯片级操作",
+      "width": 1280,
+      "height": 950,
+      "texts": 22,
+      "boxes": 9
+    }
+  ],
+  "png_exports": [
+    {
+      "svg": "01_system_layers.svg",
+      "png": "01_system_layers.png",
+      "bytes": 206528
+    },
+    {
+      "svg": "02_tap_architecture.svg",
+      "png": "02_tap_architecture.png",
+      "bytes": 216949
+    },
+    {
+      "svg": "03_tap_fsm.svg",
+      "png": "03_tap_fsm.png",
+      "bytes": 195012
+    },
+    {
+      "svg": "04_capture_shift_update.svg",
+      "png": "04_capture_shift_update.png",
+      "bytes": 234236
+    },
+    {
+      "svg": "05_jtag_waveform.svg",
+      "png": "05_jtag_waveform.png",
+      "bytes": 212852
+    },
+    {
+      "svg": "06_board_extest.svg",
+      "png": "06_board_extest.png",
+      "bytes": 226847
+    },
+    {
+      "svg": "07_daisy_chain.svg",
+      "png": "07_daisy_chain.png",
+      "bytes": 215988
+    },
+    {
+      "svg": "08_wrapper_architecture.svg",
+      "png": "08_wrapper_architecture.png",
+      "bytes": 279854
+    },
+    {
+      "svg": "09_wrapper_modes.svg",
+      "png": "09_wrapper_modes.png",
+      "bytes": 312440
+    },
+    {
+      "svg": "10_wrapper_sequence.svg",
+      "png": "10_wrapper_sequence.png",
+      "bytes": 261841
+    },
+    {
+      "svg": "11_ijtag_sib.svg",
+      "png": "11_ijtag_sib.png",
+      "bytes": 276154
+    },
+    {
+      "svg": "12_sib_reconfiguration.svg",
+      "png": "12_sib_reconfiguration.png",
+      "bytes": 233124
+    },
+    {
+      "svg": "13_hierarchical_network.svg",
+      "png": "13_hierarchical_network.png",
+      "bytes": 297967
+    },
+    {
+      "svg": "14_icl_pdl_flow.svg",
+      "png": "14_icl_pdl_flow.png",
+      "bytes": 234989
+    },
+    {
+      "svg": "15_access_cost.svg",
+      "png": "15_access_cost.png",
+      "bytes": 186317
+    },
+    {
+      "svg": "16_mbist_control.svg",
+      "png": "16_mbist_control.png",
+      "bytes": 218759
+    },
+    {
+      "svg": "17_lbist_control.svg",
+      "png": "17_lbist_control.png",
+      "bytes": 246165
+    },
+    {
+      "svg": "18_system_integration.svg",
+      "png": "18_system_integration.png",
+      "bytes": 214389
+    },
+    {
+      "svg": "19_cdc_handshake.svg",
+      "png": "19_cdc_handshake.png",
+      "bytes": 252201
+    },
+    {
+      "svg": "20_control_timeline.svg",
+      "png": "20_control_timeline.png",
+      "bytes": 147665
+    },
+    {
+      "svg": "21_flow_verification.svg",
+      "png": "21_flow_verification.png",
+      "bytes": 265198
+    }
+  ]
+}

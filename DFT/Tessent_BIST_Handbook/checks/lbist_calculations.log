@@ -1,0 +1,64 @@
+{
+  "scope": "Original textbook arithmetic; not commercial-tool results",
+  "chain_capacity": {
+    "functional": 1920,
+    "additional_test_point_flops": 32,
+    "chains": 16,
+    "ideal_max_length": 122,
+    "mean_capacity_remaining": 6.0,
+    "domain_allocations": {
+      "12_4": [
+        125,
+        113
+      ],
+      "11_5": [
+        137,
+        91
+      ]
+    }
+  },
+  "controller_configuration": {
+    "mask_bits_for_16_chains_ratio4": 4,
+    "ncp_patterns_75_25": [
+      192,
+      64
+    ],
+    "capture_window_ns": 160,
+    "window_remaining_after_sync_and_pulses_ns": 100
+  },
+  "random_detection": {
+    "q_2pow_minus20_patterns65536": 0.06058696518323255,
+    "q_2pow_minus10_patterns4096": 0.9817201221930134
+  },
+  "coverage_example": {
+    "all_ratio": 0.8545454545454545,
+    "relevant_ratio": 0.94,
+    "candidate_ratios": [
+      0.86,
+      0.92,
+      0.94,
+      0.96
+    ]
+  },
+  "timing_example": {
+    "controller_cycles": 39040,
+    "execution_us": 780.8,
+    "configuration_us": 150,
+    "isolation_and_restore_us": 30,
+    "total_us": 960.8,
+    "maximum_patterns_in_1ms": 268,
+    "additional_32_warmup_us": 97.28,
+    "total_us_with_50ns_tck": 885.8
+  },
+  "setup_hold_example": {
+    "setup_margin_ps": 20,
+    "setup_margin_after_35ps_extra_delay": -15,
+    "test_point_margin_ps": 45,
+    "test_point_and_route_margin_ps": -5,
+    "hold_margin_ps": -30
+  },
+  "power_example_mw": {
+    "alpha_0_5": 32.00000000000001,
+    "alpha_0_15": 9.600000000000001
+  }
+}

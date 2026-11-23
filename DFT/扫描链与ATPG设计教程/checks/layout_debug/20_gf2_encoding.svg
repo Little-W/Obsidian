@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1550" viewBox="0 0 1200 1550" role="img" aria-labelledby="fig-title fig-description" version="1.1" data-layout-version="precise-ports-v2">
+  <title id="fig-title">图20 规定位方程与自由变量</title>
+  <desc id="fig-description">目标状态为 1X0XX0；种子包含 s0、s1、s2、s3 四个变量。</desc>
+  <metadata>{"layout": "named ports + orthogonal routes", "font_policy": "editable text; no embedded fonts", "version": 2}</metadata>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#1967A4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#118575" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#D97A16" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#B84051" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#4F6278" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#738A9F" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#92517C" />
+    </marker>
+  </defs>
+  <g id="layer-background">
+    <rect width="1200" height="1550" fill="#FFFFFF" />
+  </g>
+  <g id="layer-shapes">
+    <rect id="cube" x="150" y="240" width="900" height="180" rx="12" fill="#FFFFFF" stroke="#1967A4" stroke-width="2" data-kind="node" data-obstacle="true" />
+    <rect id="equations" x="150" y="510" width="900" height="290" rx="12" fill="#FFFFFF" stroke="#1967A4" stroke-width="2" data-kind="node" data-obstacle="true" />
+    <rect id="reduced" x="150" y="890" width="900" height="230" rx="12" fill="#FFFFFF" stroke="#1967A4" stroke-width="2" data-kind="node" data-obstacle="true" />
+    <rect id="solution0" x="80" y="1240" width="480" height="230" rx="12" fill="#FFFFFF" stroke="#118575" stroke-width="2" data-kind="node" data-obstacle="true" />
+    <rect id="solution1" x="640" y="1240" width="480" height="230" rx="12" fill="#FFFFFF" stroke="#118575" stroke-width="2" data-kind="node" data-obstacle="true" />
+  </g>
+  <g id="layer-connectors">
+    <polyline id="cube-to-equations" points="600,420 600,510" fill="none" stroke="#1967A4" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" data-kind="connector" data-meaning="规定位决定参与求解的行" data-source-node="cube" data-source-side="S" data-source-fraction="0.5" data-target-node="equations" data-target-side="N" data-target-fraction="0.5" marker-end="url(#arrow-blue)" />
+    <polyline id="equations-to-reduced" points="600,800 600,890" fill="none" stroke="#1967A4" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" data-kind="connector" data-meaning="行异或得到相同解集" data-source-node="equations" data-source-side="S" data-source-fraction="0.5" data-target-node="reduced" data-target-side="N" data-target-fraction="0.5" marker-end="url(#arrow-blue)" />
+    <polyline id="branch0" points="330,1120 330,1180 320,1180 320,1240" fill="none" stroke="#118575" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" data-kind="connector" data-meaning="枚举自由变量为零" data-source-node="reduced" data-source-side="S" data-source-fraction="0.2" data-target-node="solution0" data-target-side="N" data-target-fraction="0.5" marker-end="url(#arrow-teal)" />
+    <polyline id="branch1" points="870,1120 870,1180 880,1180 880,1240" fill="none" stroke="#118575" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" data-kind="connector" data-meaning="枚举自由变量为一" data-source-node="reduced" data-source-side="S" data-source-fraction="0.8" data-target-node="solution1" data-target-side="N" data-target-fraction="0.5" marker-end="url(#arrow-teal)" />
+  </g>
+  <g id="layer-text">
+    <text id="text-0001" x="64" y="80" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="48" font-weight="700" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">图20 规定位方程与自由变量</text>
+    <text id="text-0002" x="64" y="145" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#4F6278" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">目标状态为 1X0XX0；种子包含 s0、s1、s2、s3 四个变量。</text>
+    <text id="text-0003" x="600.0" y="288" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#1967A4" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="cube">选出三个规定位</text>
+    <text id="text-0004" x="600.0" y="346" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="cube">q0 = 1；q2 = 0；q5 = 0</text>
+    <text id="text-0005" x="600.0" y="558" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#1967A4" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="equations">建立二元线性方程</text>
+    <text id="text-0006" x="600.0" y="616" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="equations">s0 = 1</text>
+    <text id="text-0007" x="600.0" y="666" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="equations">s0 XOR s1 = 0</text>
+    <text id="text-0008" x="600.0" y="716" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="equations">s0 XOR s2 XOR s3 = 0</text>
+    <text id="text-0009" x="600.0" y="938" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#1967A4" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="reduced">异或消元后秩为 3</text>
+    <text id="text-0010" x="600.0" y="996" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="reduced">s0 = 1；s1 = 1；s2 XOR s3 = 1</text>
+    <text id="text-0011" x="600.0" y="1046" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="reduced">四个变量减去三个独立约束，剩一个自由变量</text>
+    <text id="text-0012" x="320.0" y="1288" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#118575" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="solution0">自由变量 s3 = 0</text>
+    <text id="text-0013" x="320.0" y="1346" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="solution0">种子 1110</text>
+    <text id="text-0014" x="320.0" y="1396" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="solution0">解压状态 110110</text>
+    <text id="text-0015" x="880.0" y="1288" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#118575" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="solution1">自由变量 s3 = 1</text>
+    <text id="text-0016" x="880.0" y="1346" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="solution1">种子 1101</text>
+    <text id="text-0017" x="880.0" y="1396" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="solution1">解压状态 110000</text>
+  </g>
+  <g id="layer-junctions" />
+  <g id="review-only-overlay" pointer-events="none">
+    <rect x="57.456" y="46.768" width="610.112" height="65.98400000000001" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="67.456" y="56.768" width="590.112" height="45.984" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="58.739999999999995" y="120.93" width="780.11" height="50.3" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="68.74" y="130.93" width="760.11" height="30.3" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="465.152" y="260.576" width="269.264" height="54.704" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="475.152" y="270.576" width="249.264" height="34.704" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="428.512" y="324.928" width="343.104" height="50.56" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="438.512" y="334.928" width="323.104" height="30.56" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="446.9" y="530.612" width="305.984" height="54.452" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="456.9" y="540.612" width="285.984" height="34.452" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="549.728" y="594.928" width="99.4881" height="43.647999999999996" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="559.728" y="604.928" width="79.4881" height="23.648" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="495.296" y="644.288" width="208.864" height="44.288" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="505.296" y="654.288" width="188.864" height="24.288" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="440.864" y="694.288" width="317.728" height="44.288" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="450.864" y="704.288" width="297.728" height="24.288" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="450.878" y="911.008" width="297.812" height="54.164" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="460.878" y="921.008" width="277.812" height="34.164" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="393.785" y="975.02" width="411.44" height="47.21" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="403.785" y="985.02" width="391.44" height="27.21" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="292.64" y="1021.9300000000001" width="616.01" height="48.68" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="302.64" y="1031.93" width="596.01" height="28.68" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="190.156" y="1260.68" width="263.288" height="54.308" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="200.156" y="1270.68" width="243.288" height="34.308" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="239.632" y="1321.34" width="159.904" height="49.376000000000005" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="249.632" y="1331.34" width="139.904" height="29.376" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="190.16" y="1371.15" width="259.13599999999997" height="49.664" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="200.16" y="1381.15" width="239.136" height="29.664" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="750.156" y="1260.68" width="262.60400000000004" height="54.308" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="760.156" y="1270.68" width="242.604" height="34.308" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="799.632" y="1321.34" width="159.392" height="49.376000000000005" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="809.632" y="1331.34" width="139.392" height="29.376" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="750.16" y="1371.15" width="259.13599999999997" height="49.664" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="760.16" y="1381.15" width="239.136" height="29.664" fill="none" stroke="#E08617" stroke-width="1" />
+    <circle cx="870.0" cy="1120.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="510.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="800.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="890.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="320.0" cy="1240.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="880.0" cy="1240.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="420.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="330.0" cy="1120.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+  </g>
+</svg>

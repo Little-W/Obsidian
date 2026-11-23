@@ -1,0 +1,466 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02_TAP状态机与逐周期操作</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="tap-状态机与逐周期操作">02 TAP 状态机与逐周期操作</h1>
+<p><a href="../阅读入口.html">返回目录</a> · <a href="01_IEEE1149.1与边界扫描.html">上一章：IEEE 1149.1 与边界扫描</a> · <a href="03_JTAG指令与板级测试.html">下一章：JTAG 指令与板级测试</a></p>
+<h2 id="学习目标与计数方法">1. 学习目标与计数方法</h2>
+<p>本章将一次 JTAG 访问展开成逐个时钟周期。目标是能够从任意 TAP 状态进入复位状态，正确装入 IR，读写 DR，并根据完整状态路径计算所需 TCK 周期数。</p>
+<p>先修知识为第 01 章中的 IR、DR 和 Capture、Shift、Update。本章表格中的<strong>当前状态</strong>表示 TCK 上升沿到来前的状态，<strong>下一状态</strong>表示该上升沿之后的状态。只有当前状态为 <code>Shift-IR</code> 或 <code>Shift-DR</code> 时，该上升沿才移入一个有效串行位。这样可以直接确定最后一位数据应当放在哪个周期。</p>
+<h2 id="tap-的全部-16-个状态">2. TAP 的全部 16 个状态</h2>
+<p>TAP 是由 TMS 控制的 16 状态有限状态机。通常的状态转换发生在 TCK 上升沿；可选的异步测试复位另行作用于控制器。状态可以分成公共控制、DR 扫描和 IR 扫描三组。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<figure>
+<img src="../assets/svg/03_tap_fsm.svg" alt="图 03：IEEE 1149.1 TAP 完整状态机" />
+<figcaption aria-hidden="true">图 03：IEEE 1149.1 TAP 完整状态机</figcaption>
+</figure>
+<p><em>图 03：箭头上的 0 和 1 为该次 TCK 上升沿采样的 TMS。DR 与 IR 各有捕获、移位、暂停和更新路径。</em></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>当前状态</th>
+<th>TMS = 0 时的下一状态</th>
+<th>TMS = 1 时的下一状态</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Test-Logic-Reset</code></td>
+<td><code>Run-Test/Idle</code></td>
+<td><code>Test-Logic-Reset</code></td>
+<td>复位测试访问逻辑</td>
+</tr>
+<tr class="even">
+<td><code>Run-Test/Idle</code></td>
+<td><code>Run-Test/Idle</code></td>
+<td><code>Select-DR-Scan</code></td>
+<td>空闲或执行指令规定的测试活动</td>
+</tr>
+<tr class="odd">
+<td><code>Select-DR-Scan</code></td>
+<td><code>Capture-DR</code></td>
+<td><code>Select-IR-Scan</code></td>
+<td>选择 DR 路径或继续选择 IR 路径</td>
+</tr>
+<tr class="even">
+<td><code>Capture-DR</code></td>
+<td><code>Shift-DR</code></td>
+<td><code>Exit1-DR</code></td>
+<td>按当前指令捕获数据</td>
+</tr>
+<tr class="odd">
+<td><code>Shift-DR</code></td>
+<td><code>Shift-DR</code></td>
+<td><code>Exit1-DR</code></td>
+<td>移入与移出 DR 数据</td>
+</tr>
+<tr class="even">
+<td><code>Exit1-DR</code></td>
+<td><code>Pause-DR</code></td>
+<td><code>Update-DR</code></td>
+<td>决定暂停还是更新</td>
+</tr>
+<tr class="odd">
+<td><code>Pause-DR</code></td>
+<td><code>Pause-DR</code></td>
+<td><code>Exit2-DR</code></td>
+<td>保持移位数据，暂停串行传输</td>
+</tr>
+<tr class="even">
+<td><code>Exit2-DR</code></td>
+<td><code>Shift-DR</code></td>
+<td><code>Update-DR</code></td>
+<td>恢复移位或转向更新</td>
+</tr>
+<tr class="odd">
+<td><code>Update-DR</code></td>
+<td><code>Run-Test/Idle</code></td>
+<td><code>Select-DR-Scan</code></td>
+<td>更新具有更新功能的 DR</td>
+</tr>
+<tr class="even">
+<td><code>Select-IR-Scan</code></td>
+<td><code>Capture-IR</code></td>
+<td><code>Test-Logic-Reset</code></td>
+<td>选择 IR 路径或返回复位</td>
+</tr>
+<tr class="odd">
+<td><code>Capture-IR</code></td>
+<td><code>Shift-IR</code></td>
+<td><code>Exit1-IR</code></td>
+<td>捕获 IR 检查值</td>
+</tr>
+<tr class="even">
+<td><code>Shift-IR</code></td>
+<td><code>Shift-IR</code></td>
+<td><code>Exit1-IR</code></td>
+<td>移入新指令并移出 IR 检查值</td>
+</tr>
+<tr class="odd">
+<td><code>Exit1-IR</code></td>
+<td><code>Pause-IR</code></td>
+<td><code>Update-IR</code></td>
+<td>决定暂停还是更新</td>
+</tr>
+<tr class="even">
+<td><code>Pause-IR</code></td>
+<td><code>Pause-IR</code></td>
+<td><code>Exit2-IR</code></td>
+<td>保持移位数据，暂停串行传输</td>
+</tr>
+<tr class="odd">
+<td><code>Exit2-IR</code></td>
+<td><code>Shift-IR</code></td>
+<td><code>Update-IR</code></td>
+<td>恢复移位或转向更新</td>
+</tr>
+<tr class="even">
+<td><code>Update-IR</code></td>
+<td><code>Run-Test/Idle</code></td>
+<td><code>Select-DR-Scan</code></td>
+<td>使新指令生效</td>
+</tr>
+</tbody>
+</table>
+<p>该表完整给出了 32 条由 TMS 决定的状态转换。<code>Capture-IR</code> 与 <code>Capture-DR</code> 是不同的状态；TAP 通过两个分支分别管理指令和测试数据。<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<h3 id="怎样从未知状态复位">2.1 怎样从未知状态复位</h3>
+<p>将 TMS 保持为 1，提供至少 5 个 TCK 上升沿，即可从任意 TAP 状态进入 <code>Test-Logic-Reset</code>。随后在 TMS = 0 时提供一个上升沿，进入 <code>Run-Test/Idle</code>。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>以 <code>Shift-DR</code> 为起点，连续输入五个 1，会得到以下状态序列：</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">上升沿序号</th>
+<th>到达的状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td><code>Exit1-DR</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td><code>Update-DR</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td><code>Select-DR-Scan</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td><code>Select-IR-Scan</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td><code>Test-Logic-Reset</code></td>
+</tr>
+</tbody>
+</table>
+<p>这也说明，使用 TMS 返回复位状态的过程中可能经过 Update 状态。测试流程应在正常退出时主动装入合适的结束配置；TMS 复位保证 TAP 最终进入已知状态，具体测试资源的停止和复位行为仍需按设计实现。</p>
+<p>若器件实现 IDCODE，复位后的有效指令通常为标准规定的 IDCODE；未实现该识别寄存器时，使用 BYPASS。<code>TRST_n</code> 的作用对象是测试访问逻辑，是否同时影响其他模块由芯片设计决定。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<h2 id="在哪个边沿发生操作">3. 在哪个边沿发生操作</h2>
+<p>状态机表只给出状态路径，还需要结合寄存器时序阅读。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>操作</th>
+<th>本教程使用的时序解释</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>状态转换</td>
+<td>在 TCK 上升沿采样 TMS，并确定下一状态</td>
+</tr>
+<tr class="even">
+<td>Capture</td>
+<td>在当前为 Capture 状态的 TCK 上升沿，捕获规定的并行输入</td>
+</tr>
+<tr class="odd">
+<td>Shift</td>
+<td>在当前为 Shift 状态的 TCK 上升沿，移入 TDI 并推进一位串行数据</td>
+</tr>
+<tr class="even">
+<td>Update</td>
+<td>对标准 IR 及相应更新存储，使用 Update 状态内的 TCK 下降沿使数据生效</td>
+</tr>
+<tr class="odd">
+<td>TDO 输出</td>
+<td>在相应 TCK 下降沿更新输出；外部在有效窗口采样</td>
+</tr>
+</tbody>
+</table>
+<p>这是 IEEE 1149.1 常用同步实现的直接读图方式。检查具体 DR 时，还应读取该寄存器定义，例如只读寄存器没有需要改变的并行控制输出。<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<h3 id="最后一位与状态退出发生在同一个上升沿">3.1 最后一位与状态退出发生在同一个上升沿</h3>
+<p>假设当前为 <code>Shift-DR</code>。当 TMS = 1 时，上升沿仍会完成当前 Shift 状态的移位操作，同时将下一状态设为 <code>Exit1-DR</code>。因此，最后一位有效 TDI 应与这个 TMS = 1 的上升沿一起提供。</p>
+<p>若先移完全部位数，再增加一个 TMS = 1 的移位周期，就会多移入一位。检查扫描程序时，应直接统计进入 Shift 状态之后、离开该状态之前及离开当时的有效移位次数。</p>
+<h3 id="capture-ir-的低两位">3.2 Capture-IR 的低两位</h3>
+<p><code>Capture-IR</code> 捕获值的最低两位为 <code>01</code>，按最低位先移出的顺序，TDO 首先输出 1，再输出 0。较高位可以具有器件定义的含义，因此检查时应使用 BSDL 中 <code>INSTRUCTION_CAPTURE</code> 指定的值与掩码。<code>XX01</code> 表示高两位在这项比较中不作限定。<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>该特征可用于检查 TAP 状态路径和 IR 扫描连通性。它与将要装入的指令编码分别保存、分别解释。</p>
+<h2 id="完整实例装入-4-bit-指令-1010">4. 完整实例：装入 4 bit 指令 1010</h2>
+<p>设起始状态为 <code>Run-Test/Idle</code>，IR 长度为 4 bit。本教学芯片将 <code>1010</code> 定义为某个内部访问指令；这个编码用于演示时序。数据按 bit 0、bit 1、bit 2、bit 3 的顺序送入，即 <code>0、1、0、1</code>。</p>
+<figure>
+<img src="../assets/svg/05_jtag_waveform.svg" alt="图 05：4 bit IR 扫描的逐周期时序" />
+<figcaption aria-hidden="true">图 05：4 bit IR 扫描的逐周期时序</figcaption>
+</figure>
+<p><em>图 05：第 5 至第 8 个上升沿完成四次移位；第 8 个上升沿同时离开 Shift-IR。新指令在第 9 个上升沿进入 Update-IR 后的下降沿生效。</em></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">TCK 上升沿</th>
+<th>当前状态</th>
+<th style="text-align: right;">TMS</th>
+<th>TDI</th>
+<th>下一状态</th>
+<th>本周期发生的操作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td><code>Run-Test/Idle</code></td>
+<td style="text-align: right;">1</td>
+<td>任意</td>
+<td><code>Select-DR-Scan</code></td>
+<td>选择扫描分支</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td><code>Select-DR-Scan</code></td>
+<td style="text-align: right;">1</td>
+<td>任意</td>
+<td><code>Select-IR-Scan</code></td>
+<td>选择指令分支</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td><code>Select-IR-Scan</code></td>
+<td style="text-align: right;">0</td>
+<td>任意</td>
+<td><code>Capture-IR</code></td>
+<td>进入捕获状态</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td><code>Capture-IR</code></td>
+<td style="text-align: right;">0</td>
+<td>任意</td>
+<td><code>Shift-IR</code></td>
+<td>捕获 IR 检查值</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td><code>Shift-IR</code></td>
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td><code>Shift-IR</code></td>
+<td>移入 bit 0，移出检查值 bit 0 = 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td><code>Shift-IR</code></td>
+<td style="text-align: right;">0</td>
+<td>1</td>
+<td><code>Shift-IR</code></td>
+<td>移入 bit 1，移出检查值 bit 1 = 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td><code>Shift-IR</code></td>
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td><code>Shift-IR</code></td>
+<td>移入 bit 2，移出检查值 bit 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td><code>Shift-IR</code></td>
+<td style="text-align: right;">1</td>
+<td>1</td>
+<td><code>Exit1-IR</code></td>
+<td>移入 bit 3，完成第 4 次移位</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td><code>Exit1-IR</code></td>
+<td style="text-align: right;">1</td>
+<td>任意</td>
+<td><code>Update-IR</code></td>
+<td>随后的下降沿使 <code>1010</code> 成为有效指令</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td><code>Update-IR</code></td>
+<td style="text-align: right;">0</td>
+<td>任意</td>
+<td><code>Run-Test/Idle</code></td>
+<td>返回空闲状态</td>
+</tr>
+</tbody>
+</table>
+<p>表中任意表示该示例不使用相应 TDI 值。实际驱动器可以固定输出 0，以获得确定的输入波形。</p>
+<h3 id="从串行位序检查最后的寄存器值">4.1 从串行位序检查最后的寄存器值</h3>
+<p>若移位寄存器每次向最低位方向移动，TDI 进入最高位，则四次移位后，最先输入的 0 到达 bit 0，随后输入的 1 到达 bit 1，依次得到 <code>1010</code>。因此，数值的常规书写顺序与按时间列出的串行输入顺序应分别注明。</p>
+<h2 id="完整实例读取状态并写入-8-bit-配置">5. 完整实例：读取状态并写入 8 bit 配置</h2>
+<p>设当前指令选择一个 8 bit DR。Capture 时，该 DR 取得状态 <code>0x3C</code>；外部同时准备在本次扫描中写入 <code>0xA5</code>。为演示串行传输，这里将状态捕获与控制更新安排在同一教学寄存器的两个存储部分。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">有效移位序号</th>
+<th style="text-align: right;">移入位序</th>
+<th style="text-align: right;">TDI：写入 0xA5</th>
+<th style="text-align: right;">TDO：读出 0x3C</th>
+<th style="text-align: right;">TMS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">bit 0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">bit 1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">bit 2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">bit 3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">bit 4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">bit 5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">bit 6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">bit 7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>从 <code>Run-Test/Idle</code> 出发，先依次施加 TMS = <code>1、0、0</code>，到达 <code>Shift-DR</code>。完成表中的八次移位后，再施加 <code>1、0</code>，经过 <code>Update-DR</code> 返回 Idle。总计需要 13 个 TCK 周期。</p>
+<p>本次移出的 <code>0x3C</code> 来自本次 Capture 时刻。新写入的 <code>0xA5</code> 在 Update 后生效。如果其中包含启动请求，由这次启动产生的完成状态需要在后续 Capture 中读取。</p>
+<h2 id="暂停继续与扫描时间">6. 暂停、继续与扫描时间</h2>
+<h3 id="pause-保持什么">6.1 Pause 保持什么</h3>
+<p>扫描中途可以从 <code>Exit1-DR</code> 进入 <code>Pause-DR</code>，以保留已经移入的数据。需要继续时，经 <code>Exit2-DR</code> 返回 <code>Shift-DR</code>。这条返回路径经过状态 <code>Exit2-DR</code>，无需再次 Capture，因此可以继续原来的扫描。</p>
+<p>进入 <code>Pause-DR</code> 也不会自动执行 Update。对于配置寄存器，被测电路继续使用此前已更新的控制值。内部自运行测试是否继续执行，需要查看对应指令和测试资源的设计。</p>
+<h3 id="常用完整扫描的周期数">6.2 常用完整扫描的周期数</h3>
+<p>当扫描从 <code>Run-Test/Idle</code> 开始、无 Pause、在扫描结束后返回同一状态时，设 IR 长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>I</mi><mi>R</mi></mrow></msub><annotation encoding="application/x-tex">L_{IR}</annotation></semantics></math>，选中的 DR 长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>D</mi><mi>R</mi></mrow></msub><annotation encoding="application/x-tex">L_{DR}</annotation></semantics></math>，可由状态表逐步相加得到：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>I</mi><mi>R</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>I</mi><mi>R</mi></mrow></msub><mo>+</mo><mn>6</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mrow><mi>D</mi><mi>R</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>D</mi><mi>R</mi></mrow></msub><mo>+</mo><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{IR}=L_{IR}+6,
+\qquad
+C_{DR}=L_{DR}+5.
+</annotation></semantics></math></p>
+<p>IR 的 6 个附加周期来自进入 Shift-IR 的 4 个周期，以及完成更新并返回 Idle 的 2 个周期。DR 的附加周期为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3+2=5</annotation></semantics></math>。若从 <code>Update-IR</code> 直接进入下一次 DR 扫描，或工具使用其他合法结束状态，需要按实际路径重新统计。</p>
+<p>假设 IR 为 4 bit，DR 为 8 bit，先装入一次 IR，再执行 10 次 DR 扫描，每次均返回 Idle：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>10</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>140</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{total}=(4+6)+10(8+5)=140.
+</annotation></semantics></math></p>
+<p>在 10 MHz TCK 下，仅这些扫描操作需要：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>s</mi><mi>c</mi><mi>a</mi><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mn>140</mn><mrow><mn>10</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac><mo>=</mo><mn>14</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_{scan}=\frac{140}{10\times10^6}=14\ \mu s.
+</annotation></semantics></math></p>
+<p>上述计算未加入首次复位、额外等待或 MBIST/LBIST 执行时间。若测试资源需要运行 100 微秒，应根据实际流程决定该时间与串行传输能否重叠，并分别记录两项时间。</p>
+<h3 id="run-testidle-的两个用途">6.3 Run-Test/Idle 的两个用途</h3>
+<p>在许多访问过程中，<code>Run-Test/Idle</code> 用于等待下一次扫描。某些指令也会在这个状态执行测试活动，例如器件实现的 <code>RUNBIST</code>。因此，测试程序应依据当前指令解释 Idle 期间提供的时钟。<code>RUNTEST</code> 是 SVF 中的命令，<code>RUNBIST</code> 是 JTAG 指令名称，两者所在层次和功能应分别理解。<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<h2 id="实现与波形检查">7. 实现与波形检查</h2>
+<p>检查一个 TAP 驱动程序或 RTL 时，可以先列出完整状态表，再逐项核对下列行为：</p>
+<ol type="1">
+<li>从全部 16 个初始状态输入五个 TMS = 1，最终均到达复位状态。</li>
+<li>扫描长度与有效 Shift 上升沿数量一致，最后一次 Shift 同时进入 Exit1。</li>
+<li><code>Capture-IR</code> 的最低两位正确，比较时只检查已定义位。</li>
+<li>在 IR 移位期间，有效指令保持稳定，Update 后才改变。</li>
+<li>在 DR 移位期间，具有更新存储的控制输出保持稳定。</li>
+<li>Pause 后恢复扫描时，已移入数据得到保留。</li>
+<li>TDO 输出时序满足器件要求，并在外部采样窗口稳定。</li>
+</ol>
+<p>对于 MBIST 和 LBIST，还要分别检查访问时钟与执行时钟。TAP 正确移入 <code>start</code> 值之后，测试请求必须被执行电路接收；状态寄存器应该捕获已同步且一致的结果。</p>
+<p>若 TDO 数据整体错开一位，先检查最后一次移位的 TMS、串行长度和各器件的 BYPASS 位。若 IR 检查低两位不符，先复位 TAP 并逐周期核对 <code>1、1、0、0</code> 的进入路径，再检查物理连接和采样时序。<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<h2 id="练习与参考答案">8. 练习与参考答案</h2>
+<p><strong>练习 1：</strong> 从 <code>Pause-DR</code> 开始，连续五次 TMS = 1 会经过哪些状态？</p>
+<p><strong>答案：</strong> <code>Exit2-DR</code>、<code>Update-DR</code>、<code>Select-DR-Scan</code>、<code>Select-IR-Scan</code>、<code>Test-Logic-Reset</code>。</p>
+<p><strong>练习 2：</strong> 从 Idle 扫描 32 bit DR，然后返回 Idle，需要多少个 TCK 周期？</p>
+<p><strong>答案：</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>37</mn></mrow><annotation encoding="application/x-tex">32+5=37</annotation></semantics></math> 个周期。若 TCK 为 5 MHz，时间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.4</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">7.4\ \mu s</annotation></semantics></math>。</p>
+<p><strong>练习 3：</strong> 4 bit IR 捕获 <code>XX01</code>，最先从 TDO 读出的两个值是什么？</p>
+<p><strong>答案：</strong> 先 1，后 0。常规二进制写法把高位放在左边，串行顺序从最低位开始。</p>
+<p><strong>练习 4：</strong> 当前状态为 <code>Shift-IR</code>，TMS = 1，TDI = 1。这个上升沿会不会接收 TDI？</p>
+<p><strong>答案：</strong> 会接收，同时进入 <code>Exit1-IR</code>。它可用于装入最后一个指令位。</p>
+<p><strong>练习 5：</strong> MBIST 的完成状态在新配置 Update 后 20 微秒变为 1。本次配置扫描所移出的状态能否反映这个结果？</p>
+<p><strong>答案：</strong> 本次扫描移出的是先前 Capture 得到的数据。应在测试完成后再次 Capture，并通过后续扫描取得结果。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Microchip. <em>ATmega324PB: TAP Controller</em>. 16 状态控制器、5 个测试时钟复位、IR 扫描过程。<a href="https://onlinedocs.microchip.com/oxy/GUID-74F8229E-4C43-4FA0-BE7D-1AA303C6F8A4-en-US-6/GUID-4A877CE6-1E9A-4679-BE1B-11E7C5C25C31.html" class="uri">https://onlinedocs.microchip.com/oxy/GUID-74F8229E-4C43-4FA0-BE7D-1AA303C6F8A4-en-US-6/GUID-4A877CE6-1E9A-4679-BE1B-11E7C5C25C31.html</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>IEEE. <em>IEEE Std 1149.1-2001</em>, 第 6 章。TAP 状态、时序和复位后的寄存器选择；公开文档副本。<a href="https://ftp.libre-soc.org/JTAG_IEEE-Std-1149.1-2001.pdf" class="uri">https://ftp.libre-soc.org/JTAG_IEEE-Std-1149.1-2001.pdf</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Microchip. <em>ATmega324PB: TAP Controller</em>. 16 状态控制器、5 个测试时钟复位、IR 扫描过程。<a href="https://onlinedocs.microchip.com/oxy/GUID-74F8229E-4C43-4FA0-BE7D-1AA303C6F8A4-en-US-6/GUID-4A877CE6-1E9A-4679-BE1B-11E7C5C25C31.html" class="uri">https://onlinedocs.microchip.com/oxy/GUID-74F8229E-4C43-4FA0-BE7D-1AA303C6F8A4-en-US-6/GUID-4A877CE6-1E9A-4679-BE1B-11E7C5C25C31.html</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>IEEE. <em>IEEE Std 1149.1-2001</em>, 第 6 章。TAP 状态、时序和复位后的寄存器选择；公开文档副本。<a href="https://ftp.libre-soc.org/JTAG_IEEE-Std-1149.1-2001.pdf" class="uri">https://ftp.libre-soc.org/JTAG_IEEE-Std-1149.1-2001.pdf</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>IEEE. <em>IEEE Std 1149.1-2001</em>, 第 6 章。TAP 状态、时序和复位后的寄存器选择；公开文档副本。<a href="https://ftp.libre-soc.org/JTAG_IEEE-Std-1149.1-2001.pdf" class="uri">https://ftp.libre-soc.org/JTAG_IEEE-Std-1149.1-2001.pdf</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Texas Instruments. <em>IEEE Std 1149.1 (JTAG) Testability Primer</em>, SSYA002D, 1997，第 3 章。<a href="https://www.ti.com/lit/an/ssya002d/ssya002d.pdf" class="uri">https://www.ti.com/lit/an/ssya002d/ssya002d.pdf</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>ASSET InterTech. <em>Boundary Scan Description Language (BSDL) Explained</em>, 2023。IR 捕获值和 <code>INSTRUCTION_CAPTURE</code> 属性。<a href="https://asset-intertech.com/boundary-scan-description-language-bsdl-explained/" class="uri">https://asset-intertech.com/boundary-scan-description-language-bsdl-explained/</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>XJTAG. <em>Serial Vector Format (SVF) File</em>. <code>RUNTEST</code>、<code>SIR</code>、<code>SDR</code> 等命令。<a href="https://www.xjtag.com/about-jtag/svf-files/" class="uri">https://www.xjtag.com/about-jtag/svf-files/</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Altera. <em>Arria V Device Handbook, 10.5 Guidelines for IEEE Std. 1149.1 Boundary-Scan Testing</em>. IR 特征检查和扫描测试准备。<a href="https://docs.altera.com/r/docs/683213/current/arria-v-device-handbook-volume-1-device-interfaces-and-integration/guidelines-for-ieee-std.-1149.1-boundary-scan-testing" class="uri">https://docs.altera.com/r/docs/683213/current/arria-v-device-handbook-volume-1-device-interfaces-and-integration/guidelines-for-ieee-std.-1149.1-boundary-scan-testing</a><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

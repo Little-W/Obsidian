@@ -1,194 +1,1154 @@
-[
-  {
-    "id": "S01",
-    "title": "Michael L. Bushnell 与 Vishwani D. Agrawal：VLSI Testing 课程资料",
-    "publication": "Auburn University，课程原始材料",
-    "url": "https://www.eng.auburn.edu/~vagrawal/COURSE/lectures.html",
-    "evidence": "基础课程",
-    "note": "扫描设计、组合电路测试、故障模拟及逻辑内建自测试的课程与公开资料。"
-  },
-  {
-    "id": "S02",
-    "title": "Combinational ATPG：D algorithm、PODEM 与 FAN",
-    "publication": "University of New Mexico，课程原始材料",
-    "url": "https://ece-research.unm.edu/jimp/vlsi_test/slides/html/combinational_atpg2.html",
-    "evidence": "基础课程",
-    "note": "用于历史算法与结构搜索原理；本书的例子和程序独立编写。"
-  },
-  {
-    "id": "S03",
-    "title": "Module 6: Combinational Circuit Testing",
-    "publication": "TU Delft OpenCourseWare，课程讲义",
-    "url": "https://ocw.tudelft.nl/wp-content/uploads/Module_6_Combinational_Circuit_Testing.pdf",
-    "evidence": "基础课程",
-    "note": "可控制性、可观察性及组合测试背景。"
-  },
-  {
-    "id": "S04",
-    "title": "TestMAX ATPG",
-    "publication": "Synopsys，官方产品说明",
-    "url": "https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-atpg.html",
-    "evidence": "厂商资料",
-    "note": "用于核实工具功能范围；不把营销描述当作独立比较实验。"
-  },
-  {
-    "id": "S05",
-    "title": "Tessent TestKompress",
-    "publication": "Siemens，官方产品说明",
-    "url": "https://www.siemens.com/en-us/products/ic/tessent/test/testkompress/",
-    "evidence": "厂商资料",
-    "note": "嵌入式确定性测试压缩的功能背景；压缩率依具体设计而异。"
-  },
-  {
-    "id": "S06",
-    "title": "Tessent Streaming Scan Network",
-    "publication": "Siemens，官方产品说明",
-    "url": "https://www.siemens.com/en-us/products/ic/tessent/test/streamingscan/",
-    "evidence": "厂商资料",
-    "note": "芯片级扫描数据传输与核级测试架构解耦；不等同于 ATPG 算法。"
-  },
-  {
-    "id": "S07",
-    "title": "Pinmux: Theory of Operation",
-    "publication": "OpenTitan，开放硬件官方文档",
-    "url": "https://opentitan.org/book/hw/ip/pinmux/doc/theory_of_operation.html",
-    "evidence": "实现文档",
-    "note": "Strap Sampling and TAP Isolation、Generic Pad Wrapper；只使用公开内容。"
-  },
-  {
-    "id": "S08",
-    "title": "RISC-V Debug Manager: Theory of Operation",
-    "publication": "OpenTitan，开放硬件官方文档",
-    "url": "https://opentitan.org/book/hw/ip/rv_dm/doc/theory_of_operation.html",
-    "evidence": "实现文档",
-    "note": "调试访问和生命周期控制；不推断未公开的制造扫描连接。"
-  },
-  {
-    "id": "S09",
-    "title": "DFT module README",
-    "publication": "OpenROAD，官方软件文档",
-    "url": "https://openroad.readthedocs.io/en/latest/main/src/dft/README.html",
-    "evidence": "实现文档",
-    "note": "scan_replace、execute_dft_plan；当前文档注明 scan_opt 尚无实际操作。"
-  },
-  {
-    "id": "S10",
-    "title": "FAN_ATPG",
-    "publication": "NTU LaDS-II，作者实验室公开程序",
-    "url": "https://github.com/NTU-LaDS-II/FAN_ATPG",
-    "evidence": "公开代码记录",
-    "note": "开源算法实现入口。未运行该项目，也未将其代码复制到本目录。"
-  },
-  {
-    "id": "S11",
-    "title": "SmartATPG: A Learning-based Automatic Test Pattern Generation with Graph Convolutional Network and Reinforcement Learning",
-    "publication": "DAC 2024，正式会议记录",
-    "url": "https://61dac.conference-program.com/presentation/?id=RESEARCH1644&sess=sess147",
-    "evidence": "正式记录／摘要",
-    "note": "未取得完整实验条件，因此不转述未核实的提速百分比。"
-  },
-  {
-    "id": "S12",
-    "title": "PastATPG: A Hybrid ATPG Framework for Better Test Compaction with Partial Assignment SAT",
-    "publication": "DAC 2025，IEEE；DOI: 10.1109/DAC63849.2025.11132425",
-    "url": "https://ieeexplore.ieee.org/document/11132425/",
-    "evidence": "正式记录／摘要",
-    "note": "部分赋值 SAT 与混合 ATPG；结合 S13 的作者程序目录核查可复现入口。"
-  },
-  {
-    "id": "S13",
-    "title": "PastATPG 作者公开仓库",
-    "publication": "State Key Lab of Processors，作者程序",
-    "url": "https://github.com/sklp-eda-lab/PastATPG",
-    "evidence": "公开代码记录",
-    "note": "具有求解器、基准和运行相关文件；可下载不等于已复现，原项目适用其许可证。"
-  },
-  {
-    "id": "S14",
-    "title": "DEFT: Differentiable Automatic Test Pattern Generation",
-    "publication": "Wei Li 等，arXiv:2512.23746，v1；ITC 2026 正式议程另见 S19",
-    "url": "https://arxiv.org/html/2512.23746v1",
-    "evidence": "全文",
-    "note": "方法与实验分析针对这个可核实的预印本版本；不使用其页首遗留会议模板信息作为出版依据。"
-  },
-  {
-    "id": "S15",
-    "title": "InF-ATPG: Intelligent FFR-Driven ATPG with Advanced Circuit Representation Guided Reinforcement Learning",
-    "publication": "Bin Sun 等，arXiv:2512.00079，v1",
-    "url": "https://arxiv.org/html/2512.00079v1",
-    "evidence": "全文／预印本",
-    "note": "结果是特定基准上的回溯次数，不等于端到端执行时间；不宣称未知设计泛化。"
-  },
-  {
-    "id": "S16",
-    "title": "Enhancing Test Efficiency through Automated ATPG-Aware Lightweight Scan Instrumentation",
-    "publication": "Sudipta Paria 等，arXiv:2505.19418，v1；会议 LITE 题目另见 S17",
-    "url": "https://arxiv.org/html/2505.19418v1",
-    "evidence": "全文",
-    "note": "已有扫描触发器复用和轻量测试插入；功能等价、时序和面积仍需检查。"
-  },
-  {
-    "id": "S17",
-    "title": "ITC 2025：2025-09-24 正式技术议程及摘要",
-    "publication": "IEEE International Test Conference，官方议程",
-    "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
-    "evidence": "正式议程／摘要",
-    "note": "包括 LITE、TESLA、EDT 输入配置、IJTAG 数据传输和测试基础设施验证。"
-  },
-  {
-    "id": "S18",
-    "title": "VTS 2026 Technical Program",
-    "publication": "IEEE VLSI Test Symposium，官方议程",
-    "url": "https://tttc-vts.org/public_html/new/2026/program/index.html",
-    "evidence": "正式议程",
-    "note": "核实扫描重排、C2C、单元感知模型、WARP-TPG 的题目与会议归属；不据题目编造方法细节。"
-  },
-  {
-    "id": "S19",
-    "title": "ITC 2026：2026-10-15 正式技术议程及摘要",
-    "publication": "IEEE International Test Conference，官方议程",
-    "url": "https://easychair.org/smart-program/ITC2026/2026-10-15.html",
-    "evidence": "正式议程／摘要",
-    "note": "Advanced ATPG Techniques：E-ATPG、DEFT、压缩感知 ATPG 仿真评估。"
-  },
-  {
-    "id": "S20",
-    "title": "ITC 2026：2026-10-14 正式技术议程及摘要",
-    "publication": "IEEE International Test Conference，官方议程",
-    "url": "https://easychair.org/smart-program/ITC2026/2026-10-14.html",
-    "evidence": "正式议程／摘要",
-    "note": "包括测试点插入位置、RTL 扫描选择；ATPG Coverage Debug 是海报，不能写成完整论文复现。"
-  },
-  {
-    "id": "S21",
-    "title": "计算所处理器重点实验室：ITC 2026 工作报道",
-    "publication": "中国科学院计算技术研究所，2026-09-22",
-    "url": "https://sklp.ict.ac.cn/xwzx/202609/t20260922_858054.html",
-    "evidence": "作者机构记录",
-    "note": "辅助核实 E-ATPG 和 Finding the Sweet Spot for Test Point Insertion in the Design Flow。"
-  },
-  {
-    "id": "S22",
-    "title": "计算所处理器重点实验室：DAC 2025 工作报道",
-    "publication": "中国科学院计算技术研究所，作者机构记录",
-    "url": "https://sklp.ict.ac.cn/xwzx/202510/t20251021_785122.html",
-    "evidence": "作者机构记录",
-    "note": "PastATPG 与 EPICS；使用页面内容，不根据网址中的日期推断会议时间。"
-  },
-  {
-    "id": "S23",
-    "title": "Effortless Embedded TAP Controller Insertion: Tessent Platform",
-    "publication": "Siemens 官方技术文章，2025-04-04",
-    "url": "https://blogs.sw.siemens.com/eda-support/2025/04/04/effortless-embedded-tap-controller-insertion-tessent-platform/",
-    "evidence": "厂商资料",
-    "note": "可自动插入 TAP 的工具能力示例；不能据此推断任意现有 TAP 都能无条件合并。"
-  },
-  {
-    "id": "S24",
-    "title": "DeepTPI: Test Point Insertion with Deep Reinforcement Learning",
-    "publication": "作者预印本，arXiv:2206.06975",
-    "url": "https://arxiv.org/abs/2206.06975",
-    "evidence": "历史研究记录",
-    "note": "用于理解强化学习测试点插入的前期研究，不列为 2026 年新成果。"
-  }
-]
+{
+  "accessed": "2026-11-19",
+  "references": [
+    {
+      "id": "S01",
+      "title": "VLSI Testing: Course Materials",
+      "authors": [
+        "Michael L. Bushnell",
+        "Vishwani D. Agrawal"
+      ],
+      "year": null,
+      "venue": "Auburn University",
+      "url": "https://www.eng.auburn.edu/~vagrawal/COURSE/lectures.html",
+      "doi": null,
+      "material": "作者课程讲义",
+      "status": "",
+      "summary": "扫描设计、组合电路测试、ATPG、故障模拟及逻辑内建自测试的基础原理。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "05",
+        "06",
+        "07",
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "TestMAX ATPG",
+      "authors": [
+        "Synopsys"
+      ],
+      "year": null,
+      "venue": "官方产品说明",
+      "url": "https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-atpg.html",
+      "doi": null,
+      "material": "厂商官方资料",
+      "status": "",
+      "summary": "ATPG 软件的功能范围与测试生成流程。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "00",
+        "12"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Tessent Streaming Scan Network",
+      "authors": [
+        "Siemens"
+      ],
+      "year": null,
+      "venue": "官方产品说明",
+      "url": "https://www.siemens.com/en-us/products/ic/tessent/test/streamingscan/",
+      "doi": null,
+      "material": "厂商官方资料",
+      "status": "",
+      "summary": "芯片级扫描数据传输与核级测试组织。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "04"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Pinmux: Theory of Operation",
+      "authors": [
+        "OpenTitan"
+      ],
+      "year": null,
+      "venue": "开放硬件实现文档",
+      "url": "https://opentitan.org/book/hw/ip/pinmux/doc/theory_of_operation.html",
+      "doi": null,
+      "material": "官方实现文档",
+      "status": "",
+      "summary": "测试接口选择、TAP 隔离及引脚访问控制。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "04"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "SmartATPG: A Learning-based Automatic Test Pattern Generation with Graph Convolutional Network and Reinforcement Learning",
+      "authors": [],
+      "year": 2024,
+      "venue": "DAC 2024",
+      "url": "https://61dac.conference-program.com/presentation/?id=RESEARCH1644&sess=sess147",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "",
+      "summary": "使用图卷积网络和强化学习辅助 ATPG 搜索决策。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "06",
+        "13"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "PastATPG: Public Source Repository",
+      "authors": [
+        "State Key Laboratory of Processors"
+      ],
+      "year": 2025,
+      "venue": "作者公开代码",
+      "url": "https://github.com/sklp-eda-lab/PastATPG",
+      "doi": null,
+      "material": "作者源代码与说明",
+      "status": "",
+      "summary": "部分赋值 SAT 与混合 ATPG 的程序和运行材料；论文见 B04。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "13"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Enhancing Test Efficiency through Automated ATPG-Aware Lightweight Scan Instrumentation",
+      "authors": [
+        "Sudipta Paria",
+        "Md Rezoan Ferdous",
+        "Aritra Dasgupta",
+        "Atri Chatterjee",
+        "Swarup Bhunia"
+      ],
+      "year": 2025,
+      "venue": "arXiv:2505.19418v1",
+      "url": "https://arxiv.org/html/2505.19418v1",
+      "doi": null,
+      "material": "作者预印本全文",
+      "status": "2025-05-26 的 v1",
+      "summary": "复用功能扫描触发器，提高内部节点可控制性与可观察性；实验分析使用 v1 的明确条件。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "10",
+        "13"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "44th IEEE VLSI Test Symposium 2026: Technical Program",
+      "authors": [
+        "IEEE VLSI Test Symposium"
+      ],
+      "year": 2026,
+      "venue": "VTS 2026",
+      "url": "https://tttc-vts.org/public_html/new/2026/program/",
+      "doi": null,
+      "material": "会议正式议程",
+      "status": "会议日期：2026-04-27 至 2026-04-29",
+      "summary": "扫描重排、压缩条件下覆盖改进、部分扫描选择及低功率 LBIST 等研究题目。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08",
+        "13"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "ITC 2026 Technical Program: 15 October",
+      "authors": [
+        "IEEE International Test Conference"
+      ],
+      "year": 2026,
+      "venue": "ITC 2026",
+      "url": "https://easychair.org/smart-program/ITC2026/2026-10-15.html",
+      "doi": null,
+      "material": "会议正式议程与摘要",
+      "status": "",
+      "summary": "E-ATPG、DEFT 及压缩感知 ATPG 仿真评估等研究。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08",
+        "13"
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "实验室关于集成电路 DFT 与功能安全验证等三篇论文被 ITC 2026 录用",
+      "authors": [
+        "中国科学院计算技术研究所处理器芯片全国重点实验室"
+      ],
+      "year": 2026,
+      "venue": "作者机构研究成果记录",
+      "url": "https://sklp.ict.ac.cn/yjcg/202609/t20260922_858055.html",
+      "doi": null,
+      "material": "作者机构说明",
+      "status": "页面标示日期：2026-07-24",
+      "summary": "E-ATPG 的等价逻辑重构及综合中间表达上的测试点插入。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "13"
+      ]
+    },
+    {
+      "id": "S24",
+      "title": "DeepTPI: Test Point Insertion with Deep Reinforcement Learning",
+      "authors": [],
+      "year": 2022,
+      "venue": "arXiv:2206.06975",
+      "url": "https://arxiv.org/abs/2206.06975",
+      "doi": null,
+      "material": "作者预印本",
+      "status": "",
+      "summary": "强化学习测试点插入的前期方法，用于解释后续研究的演进。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "10"
+      ]
+    },
+    {
+      "id": "A01",
+      "title": "DFT: Design for Testing (OpenROAD documentation)",
+      "authors": [
+        "The OpenROAD Project"
+      ],
+      "year": 2026,
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/dft/README.html",
+      "doi": null,
+      "material": "官方软件文档",
+      "status": "检索日期2026-11-19；动态文档",
+      "used_in": [
+        "02"
+      ],
+      "summary": "扫描单元替换、放置后连接、链重排和rebalance选项的公开说明。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A02",
+      "title": "44th IEEE VLSI Test Symposium 2026: Technical Program",
+      "authors": [
+        "IEEE VLSI Test Symposium"
+      ],
+      "year": 2026,
+      "url": "https://tttc-vts.org/public_html/new/2026/program/index.html",
+      "doi": null,
+      "material": "正式会议议程",
+      "status": "会议日期2026-04-27至2026-04-29",
+      "used_in": [
+        "01",
+        "02",
+        "03"
+      ],
+      "summary": "确认C2C、压缩条件下扫描重排、等功率条件下LBIST重排和WARP-TPG的研究题目与作者。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A03",
+      "title": "IEEE Standard for Test Access Port and Boundary-Scan Architecture: IEEE 1149.1-2013",
+      "authors": [
+        "IEEE Standards Association"
+      ],
+      "year": 2013,
+      "url": "https://standards.ieee.org/ieee/1149.1/4484/",
+      "doi": null,
+      "material": "官方标准目录及范围说明",
+      "status": "目录状态Inactive-Reserved；P1149.1为修订项目",
+      "used_in": [
+        "04"
+      ],
+      "summary": "TAP、边界扫描及标准适用范围；本书状态与周期例子单独建立模型核算。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A04",
+      "title": "IEEE Standard Testability Method for Embedded Core-based Integrated Circuits: IEEE 1500-2022",
+      "authors": [
+        "IEEE Standards Association"
+      ],
+      "year": 2022,
+      "url": "https://standards.ieee.org/ieee/1500/7704/",
+      "doi": null,
+      "material": "官方标准目录及范围说明",
+      "status": "Active Standard",
+      "used_in": [
+        "02",
+        "04"
+      ],
+      "summary": "嵌入核测试硬件架构和核测试语言的标准范围。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A05",
+      "title": "IEEE Standard for Access and Control of Instrumentation Embedded within a Semiconductor Device: IEEE 1687-2014",
+      "authors": [
+        "IEEE Standards Association"
+      ],
+      "year": 2014,
+      "url": "https://standards.ieee.org/ieee/1687/3931/",
+      "doi": null,
+      "material": "官方标准目录及范围说明",
+      "status": "目录状态Inactive-Reserved；P1687为修订项目",
+      "used_in": [
+        "04"
+      ],
+      "summary": "片内仪器访问架构及两类描述语言的范围。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A06",
+      "title": "IEEE Standard for Test Access Architecture for Three-Dimensional Stacked Integrated Circuits: IEEE 1838-2019",
+      "authors": [
+        "IEEE Standards Association"
+      ],
+      "year": 2019,
+      "url": "https://standards.ieee.org/ieee/1838/5073/",
+      "doi": null,
+      "material": "官方标准目录及范围说明",
+      "status": "Active Standard；出版日期2020-03-13",
+      "used_in": [
+        "04"
+      ],
+      "summary": "支持堆叠前后裸片内部及裸片间互连的测试访问。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A07",
+      "title": "Navigating Tessent OCCs and Beyond: A Comprehensive Guide to On-Chip Clock Controllers",
+      "authors": [
+        "Jyo Sanda"
+      ],
+      "year": 2024,
+      "url": "https://blogs.sw.siemens.com/eda-support/2024/05/21/navigating-tessent-occs-and-beyond-a-comprehensive-guide-to-on-chip-clock-controllers/",
+      "doi": null,
+      "material": "厂商官方技术文章",
+      "status": "发表于2024-05-21",
+      "used_in": [
+        "03"
+      ],
+      "summary": "可编程测试时钟脉冲、OCC集成及多种控制器的产品功能背景。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A08",
+      "title": "NeuralTPG: GPU-Accelerated Neural Twin-Based Test Pattern Generation for Transition Delay Faults in Safety-Critical Applications",
+      "authors": [
+        "Xuanyi Tan",
+        "Gitanjali Mukherjee",
+        "Dhruv Thapar",
+        "Arjun Chaudhuri",
+        "Sanmitra Banerjee",
+        "Rubin Parekhji",
+        "Krishnendu Chakrabarty"
+      ],
+      "year": 2025,
+      "url": "https://asu.elsevierpure.com/en/publications/neuraltpg-gpu-accelerated-neural-twin-based-test-pattern-generati/",
+      "doi": "10.1109/ITC58126.2025.00022",
+      "venue": "ITC 2025",
+      "pages": "161–170",
+      "material": "作者机构的正式出版记录与摘要",
+      "status": "已发表",
+      "used_in": [
+        "03",
+        "13"
+      ],
+      "summary": "LOC转换延迟故障的神经单元模型、可微输入搜索、重要程度引导与GPU并发生成。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A09",
+      "title": "PIC18-Q83 Family: 39.1.2 TAP Controller",
+      "authors": [
+        "Microchip Technology"
+      ],
+      "year": null,
+      "url": "https://onlinedocs.microchip.com/oxy/GUID-65912D2B-A53D-4E23-999D-D4A7D9D71A08-en-US-14/GUID-FD99C48F-12CF-48E7-81E9-3B876EECBB98.html",
+      "doi": null,
+      "material": "厂商器件参考文档",
+      "status": "检索日期2026-11-19",
+      "used_in": [
+        "04"
+      ],
+      "summary": "TAP的16状态、指令移位过程和TDO行为。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A10",
+      "title": "RISC-V Debug Specification 1.0: Debug Transport Module",
+      "authors": [
+        "RISC-V International"
+      ],
+      "year": 2025,
+      "url": "https://docs.riscv.org/reference/debug/v1.0/dtm.html",
+      "doi": null,
+      "material": "官方规范",
+      "status": "1.0版本",
+      "used_in": [
+        "04"
+      ],
+      "summary": "DM、DTM、JTAG TAP的关系及IR宽度和寄存器指令。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A11",
+      "title": "IEEE 1687 (IJTAG): ICL and PDL Explained",
+      "authors": [
+        "ASSET InterTech"
+      ],
+      "year": 2023,
+      "url": "https://asset-intertech.com/ieee-1687-ijtag-icl-and-pdl-explained/",
+      "doi": null,
+      "material": "工具开发者技术说明",
+      "status": "发表于2023-02-26",
+      "used_in": [
+        "04"
+      ],
+      "summary": "ICL网络描述、PDL仪器操作及SIB访问的原理说明。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A12",
+      "title": "Persistent High-Bandwidth IJTAG Data Delivery",
+      "authors": [
+        "Jan Burchard",
+        "Matthias Kampmann",
+        "Ayush Patel",
+        "Marta Stepniewska",
+        "Przemyslaw Szymanski",
+        "Wojciech Janiszewski",
+        "J-F Cote",
+        "Michal Olejarz",
+        "Olga Przybysz",
+        "Lori Schramm",
+        "Jonathan Gaudet",
+        "Martin Keim"
+      ],
+      "year": 2025,
+      "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+      "doi": null,
+      "venue": "ITC 2025",
+      "material": "正式会议摘要",
+      "status": "已发表会议工作；本书依据摘要",
+      "used_in": [
+        "04",
+        "13"
+      ],
+      "summary": "保持高带宽IJTAG会话，以减少重复配置时间。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A13",
+      "title": "Holistic Validation Pattern Generation for IEEE 1687 and Streaming Scan Networks",
+      "authors": [
+        "Sebastian Huhn",
+        "Matthias Kampmann",
+        "Jan Burchard",
+        "Reinhard Meier",
+        "Kacper Czerniawski",
+        "Lori Schramm",
+        "Sandipan Sharma",
+        "Nikita Naresh",
+        "Wilson Pradeep",
+        "Prachi Sinha",
+        "Mayank Parasrampuria",
+        "Jonathan Gaudet",
+        "Martin Keim"
+      ],
+      "year": 2025,
+      "url": "https://ieeexplore.ieee.org/abstract/document/11219710",
+      "doi": "10.1109/ITC58126.2025.00031",
+      "venue": "ITC 2025",
+      "material": "IEEE正式摘要",
+      "status": "已发表",
+      "used_in": [
+        "04"
+      ],
+      "summary": "面向SSN和高带宽IJTAG结构的功能验证向量生成与并发组织。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "A14",
+      "title": "Secure and scalable access protocol for enhancing IEEE 1687 network security",
+      "authors": [
+        "Gaurav Kumar",
+        "Mahendra Kumar Gurve",
+        "Nitin",
+        "Yamuna Prasad",
+        "Satyadev Ahlawat"
+      ],
+      "year": 2026,
+      "url": "https://link.springer.com/article/10.1186/s42400-025-00498-8",
+      "doi": "10.1186/s42400-025-00498-8",
+      "venue": "Cybersecurity",
+      "volume": "9",
+      "article_number": "37",
+      "material": "开放全文",
+      "status": "发表于2026-03-02",
+      "used_in": [
+        "04",
+        "13"
+      ],
+      "summary": "动态多模板认证访问及辅助寄存器；实验使用ITC’16、Nangate45nm及VCD活动统计。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B01",
+      "title": "Pre-processing Functional And Physical Defect Equivalences To Accelerate Cell-Aware Model Generation",
+      "authors": [
+        "Reza Khoshzaban",
+        "Gianmarco Mongelli",
+        "Dorian Ronga",
+        "Iacopo Guglielminetti",
+        "Michelangelo Grosso",
+        "Eric Faehn",
+        "Patrick Girard",
+        "Arnaud Virazel",
+        "Riccardo Cantoro"
+      ],
+      "year": 2026,
+      "venue": "IEEE VLSI Test Symposium (VTS)",
+      "url": "https://iris.polito.it/handle/11583/3013019",
+      "doi": "10.1109/VTS69484.2026.11563207",
+      "material": "作者机构正式摘要及书目信息",
+      "status": "已发表；本章采用作者机构摘要",
+      "used_in": [
+        "05",
+        "13"
+      ],
+      "summary": "通过单元内部物理缺陷与功能故障等价关系预处理，减少需要电气表征的候选，保留诊断对应信息。机构摘要描述了两套28 nm和一套130 nm库的实验。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B02",
+      "title": "Automatic Enhancement of Cell Models to Enable Conditional Stuck-at Fault Simulation and Pattern Generation",
+      "authors": [
+        "Reza Khoshzaban",
+        "Nikolaos I. Deligiannis",
+        "Iacopo Guglielminetti",
+        "Michelangelo Grosso",
+        "Riccardo Cantoro"
+      ],
+      "year": 2026,
+      "venue": "IEEE Latin American Test Symposium (LATS)",
+      "url": "https://iris.polito.it/handle/11583/3010731",
+      "doi": "10.1109/LATS70329.2026.11480285",
+      "material": "作者机构出版记录",
+      "status": "已发表；作者列表页核实题名、作者和DOI",
+      "used_in": [
+        "05",
+        "13"
+      ],
+      "summary": "自动增强单元模型，以支持条件固定故障模拟和向量生成。现有章节只介绍论文研究对象。",
+      "supporting_url": "https://iris.polito.it/cris/rp/rp120468?type=conference",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B04",
+      "title": "PastATPG: A Hybrid ATPG Framework for Better Test Compaction with Partial Assignment SAT",
+      "authors": [
+        "Zhiteng Chao",
+        "Xindi Zhang",
+        "Xinyu Zhang",
+        "Jianan Mu",
+        "Zizhen Liu",
+        "Shengwen Liang",
+        "Shaowei Cai",
+        "Jing Ye",
+        "Xiaowei Li",
+        "Huawei Li"
+      ],
+      "year": 2025,
+      "venue": "ACM/IEEE Design Automation Conference (DAC)",
+      "url": "https://62dac.conference-program.com/presentation/?id=RESEARCH024&sess=sess147",
+      "doi": "10.1109/DAC63849.2025.11132425",
+      "material": "正式会议摘要",
+      "status": "已发表；作者代码另见原S13",
+      "used_in": [
+        "07",
+        "13"
+      ],
+      "summary": "提出PA-MiniSat，采用full-literal watching和电路适应的分支策略产生部分赋值，并与结构生成方法整合以改进测试集合缩减。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B05",
+      "title": "EPICS: Efficient Parallel Pattern Fault Simulation for Sequential Circuits via Strongly Connected Components",
+      "authors": [
+        "Mingjun Wang",
+        "Hui Wang",
+        "Jianan Mu",
+        "Xinyu Zhang",
+        "Bin Sun",
+        "Yihan Wen",
+        "Zizhen Liu",
+        "Feng Gu",
+        "Jun Gao",
+        "Shengwen Liang",
+        "Jing Ye",
+        "Xiaowei Li",
+        "Huawei Li"
+      ],
+      "year": 2025,
+      "venue": "ACM/IEEE Design Automation Conference (DAC)",
+      "url": "https://62dac.conference-program.com/presentation/?id=RESEARCH023&sess=sess147",
+      "doi": null,
+      "material": "正式会议摘要",
+      "status": "已发表",
+      "used_in": [
+        "07",
+        "13"
+      ],
+      "summary": "使用强连通分量组织顺序电路故障模拟，结合循环融合、事件遍历与延迟更新，以减少反馈结构下的重复事件。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B06",
+      "title": "DEFT: Differentiable Automatic Test Pattern Generation",
+      "authors": [
+        "Wei Li",
+        "Yang Zou",
+        "Yixin Liang",
+        "José Moura",
+        "Shawn Blanton"
+      ],
+      "year": 2026,
+      "venue": "arXiv:2512.23746v3",
+      "url": "https://arxiv.org/html/2512.23746v3",
+      "doi": "10.48550/arXiv.2512.23746",
+      "material": "作者全文，v3，2026-05-18",
+      "status": "本章以v3作者稿解释方法；ITC 2026会议信息另见S19",
+      "used_in": [
+        "06",
+        "07",
+        "13",
+        "14"
+      ],
+      "summary": "重参数化可微ATPG，配合GPU前后传播和梯度归一化；新增部分赋值设置。主要研究困难故障集合的向量数量与生成成本。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B07",
+      "title": "InF-ATPG: Intelligent FFR-Driven ATPG with Advanced Circuit Representation Guided Reinforcement Learning",
+      "authors": [
+        "Bin Sun",
+        "Rengang Zhang",
+        "Zhiteng Chao",
+        "Zizhen Liu",
+        "Jianan Mu",
+        "Jing Ye",
+        "Huawei Li"
+      ],
+      "year": 2025,
+      "venue": "arXiv:2512.00079v1",
+      "url": "https://arxiv.org/html/2512.00079v1",
+      "doi": "10.48550/arXiv.2512.00079",
+      "material": "作者全文，v1，2025-11-25",
+      "status": "预印本",
+      "used_in": [
+        "06",
+        "13"
+      ],
+      "summary": "以无扇出区域和包含ATPG状态的QGNN组织强化学习决策，主要报告回溯次数，并按电路选取困难故障用于训练。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B08",
+      "title": "Fault Detection and Diagnostic Test Set Minimization",
+      "authors": [
+        "Mohammed Ashfaq Shukoor"
+      ],
+      "year": 2009,
+      "venue": "Auburn University, Master of Science thesis",
+      "url": "https://www.eng.auburn.edu/~vagrawal/THESIS/SHUKOOR/My_Thesis.pdf",
+      "doi": null,
+      "material": "作者学位论文全文",
+      "status": "学位论文",
+      "used_in": [
+        "05",
+        "07"
+      ],
+      "summary": "用于核实故障检测集合、支配方向和测试集合优化的数学定义。本教程的四门电路、集合表和最少四向量计算均独立编写。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "B09",
+      "title": "Transistor-Level Defect Diagnosis",
+      "authors": [
+        "Geir Eide"
+      ],
+      "year": 2017,
+      "venue": "Mentor Graphics / Siemens Tessent Solutions",
+      "url": "https://blogs.sw.siemens.com/tessent/2017/01/30/transistor-level-defect-diagnosis/",
+      "doi": null,
+      "material": "厂商原始技术文章",
+      "status": "官方技术资料",
+      "used_in": [
+        "05"
+      ],
+      "summary": "说明从单元版图提取候选物理缺陷，通过模拟生成单元感知模型，并保留缺陷位置用于诊断。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "R01",
+      "title": "Survey of Test Vector Compression Techniques",
+      "authors": [
+        "Nur A. Touba"
+      ],
+      "year": 2006,
+      "venue": "IEEE Design & Test of Computers, 23(4):294–303",
+      "url": "https://users.ece.utexas.edu/~touba/research/dt06.pdf",
+      "doi": "10.1109/MDT.2006.105",
+      "material": "作者公开全文",
+      "status": "",
+      "summary": "编码型压缩、线性解压缩及广播扫描的分类与设计取舍。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Embedded Deterministic Test",
+      "authors": [
+        "Janusz Rajski",
+        "Jerzy Tyszer",
+        "Mark Kassab",
+        "Nilanjan Mukherjee"
+      ],
+      "year": 2004,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 23(5):776–792",
+      "url": "https://ieee-ceda.org/media/embedded-deterministic-test",
+      "doi": "10.1109/TCAD.2004.826558",
+      "material": "IEEE CEDA 原始论文记录与摘要",
+      "status": "",
+      "summary": "嵌入式确定性测试和连续流线性解压缩的设计背景。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "System-on-a-Chip Test-Data Compression and Decompression Architectures Based on Golomb Codes",
+      "authors": [
+        "Anshuman Chandra",
+        "Krishnendu Chakrabarty"
+      ],
+      "year": 2001,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 20(3):355–368",
+      "url": "https://asu.elsevierpure.com/en/publications/system-on-a-chip-test-data-compression-and-decompression-architec/",
+      "doi": "10.1109/43.913754",
+      "material": "作者机构出版记录与摘要",
+      "status": "",
+      "summary": "基于 Golomb 码的测试数据压缩和硬件解压缩。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Test Data Compression and Test Resource Partitioning for System-on-a-Chip Using Frequency-Directed Run-Length (FDR) Codes",
+      "authors": [
+        "Anshuman Chandra",
+        "Krishnendu Chakrabarty"
+      ],
+      "year": 2003,
+      "venue": "IEEE Transactions on Computers, 52(8):1076–1088",
+      "url": "https://asu.elsevierpure.com/en/publications/test-data-compression-and-test-resource-partitioning-for-system-o/",
+      "doi": "10.1109/TC.2003.1223641",
+      "material": "作者机构出版记录与摘要",
+      "status": "",
+      "summary": "按游程分组的 FDR 编码及测试资源分配。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "An Efficient Test Vector Compression Scheme Using Selective Huffman Coding",
+      "authors": [
+        "Abhijit Jas",
+        "Jayabrata Ghosh-Dastidar",
+        "Mom-Eng Ng",
+        "Nur A. Touba"
+      ],
+      "year": 2003,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 22(6):797–806",
+      "url": "https://users.ece.utexas.edu/~touba/research/tcad03.pdf",
+      "doi": "10.1109/TCAD.2003.811452",
+      "material": "作者公开全文",
+      "status": "",
+      "summary": "只对部分高频数据块使用 Huffman 码，控制解码硬件规模。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Test Data Compression Using Dictionaries with Selective Entries and Fixed-Length Indices",
+      "authors": [
+        "Lei Li",
+        "Krishnendu Chakrabarty",
+        "Nur A. Touba"
+      ],
+      "year": 2003,
+      "venue": "ACM Transactions on Design Automation of Electronic Systems, 8(4):470–490",
+      "url": "https://users.ece.utexas.edu/~touba/research/todaes03.pdf",
+      "doi": "10.1145/944027.944032",
+      "material": "作者公开全文",
+      "status": "",
+      "summary": "选择字典条目并使用定长索引压缩测试数据。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Compression-Aware ATPG",
+      "authors": [
+        "Xing Wang",
+        "Zezhong Wang",
+        "Naixing Wang",
+        "Weiwei Zhang",
+        "Yu Huang"
+      ],
+      "year": 2022,
+      "venue": "IEEE International Test Conference:108–117",
+      "url": "https://ieeexplore.ieee.org/abstract/document/9983878",
+      "doi": "10.1109/ITC50671.2022.00018",
+      "material": "IEEE 正式摘要",
+      "status": "",
+      "summary": "在测试生成过程中同时考虑线性解压缩带来的输入关系。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "A test data compression method based on sliding-window encoding and matching length reuse",
+      "authors": [
+        "Yuanfa Ji",
+        "Haihui Zhang",
+        "Xiyan Sun",
+        "Furong Jiang",
+        "Qiang Fu"
+      ],
+      "year": 2026,
+      "venue": "Integration, 108:102663, May 2026",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0167926026000180",
+      "doi": "10.1016/j.vlsi.2026.102663",
+      "material": "出版者摘要",
+      "status": "",
+      "summary": "结合未知位处理、滑动窗口编码与匹配长度复用，减少测试数据。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08",
+        "13"
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "Reconfigurable LFSR Self-Testing for 3-D Stacked Integrated Circuit",
+      "authors": [],
+      "year": 2026,
+      "venue": "IEEE Transactions on Components, Packaging and Manufacturing Technology, 16(10):2257–2269",
+      "url": "https://xplorestaging.ieee.org/document/11664164/",
+      "doi": "10.1109/TCPMT.2026.3726181",
+      "material": "IEEE 正式摘要",
+      "status": "在线发表：2026-08-24；期次：2026-10",
+      "summary": "在堆叠前后复用并重构各层 LFSR，使测试生成结构适应不同组装阶段。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08",
+        "13"
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "Partitioned Test Compaction for Mixed Launch-on-Capture and Launch-on-Shift Test Sets",
+      "authors": [
+        "Irith Pomeranz"
+      ],
+      "year": 2026,
+      "venue": "IEEE Access, 14:140605–140615",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11683748/",
+      "doi": "10.1109/ACCESS.2026.3732257",
+      "material": "IEEE 正式摘要",
+      "status": "发表日期：2026-09-08",
+      "summary": "根据给定混合测试集合的检测关系划分故障，分别缩减 LOC 与 LOS 子集，再检查共同可检测部分。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "07",
+        "13"
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "A hybrid bitmask–dictionary approach for efficient test data compression in VLSI systems",
+      "authors": [
+        "V. Karthikeyan",
+        "K. Subbulakshmi",
+        "Y. Palin Visu"
+      ],
+      "year": 2026,
+      "venue": "Integration, 110:102774, September 2026",
+      "url": "https://www.sciencedirect.com/science/article/pii/S016792602600129X",
+      "doi": "10.1016/j.vlsi.2026.102774",
+      "material": "出版者摘要与方法简介",
+      "status": "",
+      "summary": "通过字典匹配和位掩码表达相近测试块，结合自适应掩码与动态字典生成。",
+      "accessed": "2026-11-19",
+      "used_in": [
+        "08",
+        "13"
+      ]
+    },
+    {
+      "id": "C01",
+      "title": "HighTPI: A Hierarchical Graph Based Intelligent Method for Test Point Insertion",
+      "authors": "Zhiteng Chao, Bin Sun, Hongqin Lyu, Ge Yu, Minjun Wang, Wenxing Li, Zizhen Liu, Jianan Mu, Shengwen Liang, Jing Ye, Xiaowei Li, Huawei Li",
+      "year": 2025,
+      "venue": "IEEE VTS 2025",
+      "url": "https://ieeexplore.ieee.org/document/11022820/",
+      "doi": "10.1109/VTS65138.2025.11022820",
+      "material": "正式出版摘要",
+      "status": "已发表",
+      "used_in": [
+        "10",
+        "13"
+      ],
+      "summary": "基于无扇出区域构建层次化超图，以监督学习筛选控制和观察候选，再进行强化学习选点。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C02",
+      "title": "Coverage-Aware Scan Chain Reordering under Iso-Power Constraints for Programmable Low-Power LBIST",
+      "authors": "Yumei Hu 等（作者按正式议程）",
+      "year": 2026,
+      "venue": "IEEE VTS 2026",
+      "url": "https://tttc-vts.org/public_html/new/2026/program/",
+      "doi": "10.1109/VTS69484.2026.11563368",
+      "material": "会议议程",
+      "status": "会议已举行",
+      "used_in": [
+        "09",
+        "13"
+      ],
+      "summary": "正式议程列出在相同功率条件下进行可编程低功率LBIST扫描链重排的研究，仅依据题目说明主题。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C03",
+      "title": "Programmable Scan Shift Frequency Ramping in Logic BIST for Power Supply Noise Mitigation in Advanced-Node Automotive and Server SoCs",
+      "authors": "Varun Singh, Scott Richter, Dale Meehl, Krishna Chakravadhanula, Benjamin Niewenhuis, Devanathan Varadarajan",
+      "year": 2026,
+      "venue": "IEEE ITC 2026",
+      "url": "https://easychair.org/smart-program/ITC2026/2026-10-13.html",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "09",
+        "13"
+      ],
+      "summary": "扫描移位启停时逐渐增加和减小频率，降低快速电流变化造成的供电噪声，过渡过程可制造后调整。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C04",
+      "title": "Debugging and Preventing Abnormally High Vmin during Logic Scan Test Bring-up",
+      "authors": "Min-Hsin Liu, Ding-Wei Cheng, James Chien-Mo Li, Christopher Nigh, Szu Huat Goh, Mason Chern, Bing-Han Hsieh, Subhadip Kundu",
+      "year": 2025,
+      "venue": "IEEE ITC 2025",
+      "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "09"
+      ],
+      "summary": "针对高速逻辑扫描异常最低工作电压，分析问题向量及捕获路径条件，并研究制造前后的改进。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C05",
+      "title": "Finding the Sweet Spot for Test Point Insertion in the Design Flow",
+      "authors": "Xiaoze Lin, Liyang Lai, Biwei Xie, Huawei Li",
+      "year": 2026,
+      "venue": "IEEE ITC 2026",
+      "url": "https://easychair.org/smart-program/ITC2026/2026-10-14.html",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "10",
+        "13"
+      ],
+      "summary": "在标准单元技术转换之前的AIG中完成测试点分析和插入，再执行后续综合，研究插入阶段与最终代价。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C06",
+      "title": "Closing the DFT Loop: Correlating Testability challenges to RTL Constructs for Precision Test Point Insertion",
+      "authors": "Shubham Upadhyay",
+      "year": 2026,
+      "venue": "Google Research作者机构记录",
+      "url": "https://research.google/pubs/closing-the-dft-loop-correlating-testability-challenges-to-rtl-constructs-for-precision-test-point-insertion/",
+      "doi": null,
+      "material": "作者机构摘要",
+      "status": "作者机构列为2026年研究成果",
+      "used_in": [
+        "10",
+        "13"
+      ],
+      "summary": "根据门级可测试性分析定位困难层次，将其与RTL结构对应，进行有针对性的测试点修改。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C07",
+      "title": "Scan Chain Diagnosis in Advanced Process Nodes: The Art of Balancing Resolution, Repairability, and Cost",
+      "authors": "Ankita Patidar, Sandeep Kumar Goel, Yue Tian, Frank Lee（按会议议程）",
+      "year": 2025,
+      "venue": "IEEE ITC 2025",
+      "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+      "doi": "10.1109/ITC58126.2025.00040",
+      "material": "会议正式摘要",
+      "status": "已发表",
+      "used_in": [
+        "11",
+        "13"
+      ],
+      "summary": "考虑先进工艺中的扫描诊断限制，研究多模式扫描、软修复以及硬件软件配合的方法。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C08",
+      "title": "Testing and Diagnosis of CNOD Defects in Advanced Process Nodes: A Silicon Case Study",
+      "authors": "Sandeep Kumar Goel, Ankita Patidar, Frank Lee, Hubert Ke, Ken Wang",
+      "year": 2026,
+      "venue": "IEEE ITC 2026",
+      "url": "https://easychair.org/smart-program/ITC2026/2026-10-13.html",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "11",
+        "13"
+      ],
+      "summary": "面向N5连续扩散结构附近缺陷，以单元级漏电故障表示相邻单元间桥接行为，扩展单元感知测试和诊断。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C09",
+      "title": "Functional Logic Diagnosis with Observation Points on Next-State Variables",
+      "authors": "Irith Pomeranz",
+      "year": 2025,
+      "venue": "IEEE ITC 2025海报",
+      "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+      "doi": null,
+      "material": "会议海报摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "11"
+      ],
+      "summary": "通过下一状态变量的观察点增加功能序列中的失败信息，面向功能中可能出现的固定与转换故障。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C10",
+      "title": "IEEE 1450-2023: IEEE Standard Test Interface Language (STIL) for Digital Test Vector Data",
+      "authors": "IEEE",
+      "year": 2024,
+      "venue": "IEEE标准，2024-04-24发布",
+      "url": "https://standards.ieee.org/ieee/1450/10488/",
+      "doi": null,
+      "material": "标准官方范围及状态页",
+      "status": "Active Standard（检索日2026-11-19）",
+      "used_in": [
+        "12"
+      ],
+      "summary": "规定数字向量、格式和时序信息在CAE与ATE之间的交换，版次为1450-2023。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C11",
+      "title": "TESLA: Testability Enhancement for Shift-Left Automation via Multi-LLM Collaboration",
+      "authors": "Zhiteng Chao 等",
+      "year": 2025,
+      "venue": "IEEE ITC 2025",
+      "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "12",
+        "13"
+      ],
+      "summary": "多模型协作进行RTL阶段部分扫描选择和测试点插入，利用商业EDA反馈优化模型。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C12",
+      "title": "ATPG Coverage Debug: The Shift to Agentic AI",
+      "authors": "Lana Pantskalashvili, Mahmoud Abdalwahab, Ron Press",
+      "year": 2026,
+      "venue": "IEEE ITC 2026海报P06",
+      "url": "https://easychair.org/smart-program/ITC2026/2026-10-14.html",
+      "doi": null,
+      "material": "会议海报摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "12",
+        "13"
+      ],
+      "summary": "协调Agent通过技能与MCP连接DFT应用，分析故障集合并执行ATPG相关任务。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C13",
+      "title": "Explainable GNN-Driven Test Point Insertion on Uncontrollable I/Os",
+      "authors": "Sung-Hyuk Cho, Tae-Min Park, Jeongyeol Lee, Jae-Youn Hong, Andreas Gerstlauer, Joon-Sung Yang",
+      "year": 2026,
+      "venue": "DATE 2026",
+      "url": "https://date26.date-conference.com/programme",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "10",
+        "13"
+      ],
+      "summary": "GNN预测受限输入输出条件下的覆盖，并用显著性分析选择重要测试点位置。",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "C14",
+      "title": "Test Point Insertion with ATPG-Free Self-Supervised Learning",
+      "authors": "Tae-Min Park, Sung-Hyuk Cho, Jeongyeol Lee, Jiwhan Kim, Nur Touba, Joon-Sung Yang",
+      "year": 2026,
+      "venue": "DAC 2026",
+      "url": "https://63dac.conference-program.com/presentation/?id=RESEARCH1971&sess=sess160",
+      "doi": null,
+      "material": "会议正式摘要",
+      "status": "会议已举行",
+      "used_in": [
+        "10",
+        "13"
+      ],
+      "summary": "比特序列自编码器学习功能表示，自监督传播经过重汇合区域，由功能表示和显著性分别估计可控制性与可观察性。",
+      "accessed": "2026-11-19"
+    }
+  ]
+}

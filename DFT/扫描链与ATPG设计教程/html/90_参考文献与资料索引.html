@@ -1,0 +1,477 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>参考文献与资料索引</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">原理、计算、实例与学术研究<br>2026 年 11 月</div><a class="home" href="../阅读入口.html">阅读导航</a><details class="mobile-index"><summary>展开章节目录</summary></details><nav><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a class="current" href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">90 · 参考文献与资料索引</a></nav></aside><div class="reading"><main class="paper"><h1 id="参考文献与资料索引">90 参考文献与资料索引</h1>
+<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
+<h2 id="阅读与引用方法">1. 阅读与引用方法</h2>
+<p>资料检索截止为 <strong>2026 年 11 月 19 日</strong>。本附录保留作者、出版场所、年份、DOI、原始网页和实际使用的资料类型。正文使用对应编号链接到具体条目。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>资料类型</th>
+<th>本教程的使用方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>作者或出版者公开全文</td>
+<td>解释方法、公式和具有明确实验条件的结果</td>
+</tr>
+<tr class="even">
+<td>正式论文摘要、作者机构出版记录</td>
+<td>说明研究问题、已公开方法及发表信息</td>
+</tr>
+<tr class="odd">
+<td>会议正式议程或海报摘要</td>
+<td>说明会议归属、研究主题和摘要披露的内容</td>
+</tr>
+<tr class="even">
+<td>官方标准目录、规范或实现文档</td>
+<td>核实标准范围、协议定义或具体实现行为</td>
+</tr>
+<tr class="odd">
+<td>厂商技术说明</td>
+<td>说明相应产品与工程功能</td>
+</tr>
+</tbody>
+</table></div>
+<p>各章的数值算例由本教程独立编写，计算输入与运行结果见第 14 章。研究论文中的数值结果在正文中注明来源、版本、对象和计算方式。会议议程中出现同一篇工作时，论文和议程可共同用于核实方法与发表信息。</p>
+<h2 id="按主题查找">2. 按主题查找</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S</td>
+<td>基础讲义、官方工具资料、公开程序及研究议程</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td>扫描硬件、时钟、测试访问及相关标准</td>
+</tr>
+<tr class="odd">
+<td>B</td>
+<td>故障模型、ATPG、SAT 与故障模拟</td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td>测试集合缩减、输入编码与响应压缩</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>功耗、测试点、诊断、执行与智能辅助设计</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="s01"></a> ## S01 VLSI Testing: Course Materials</p>
+<p><strong>作者或机构：</strong> Michael L. Bushnell; Vishwani D. Agrawal。</p>
+<p><strong>出处：</strong> Auburn University。</p>
+<p><strong>使用资料：</strong> 作者课程讲义。</p>
+<p><strong>原始来源：</strong> <a href="https://www.eng.auburn.edu/~vagrawal/COURSE/lectures.html">VLSI Testing: Course Materials</a></p>
+<p><strong>用于章节：</strong> 00、01、02、03、05、06、07、09、10、11。扫描设计、组合电路测试、ATPG、故障模拟及逻辑内建自测试的基础原理。</p>
+<p><a id="s04"></a> ## S04 TestMAX ATPG</p>
+<p><strong>作者或机构：</strong> Synopsys。</p>
+<p><strong>出处：</strong> 官方产品说明。</p>
+<p><strong>使用资料：</strong> 厂商官方资料。</p>
+<p><strong>原始来源：</strong> <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-atpg.html">TestMAX ATPG</a></p>
+<p><strong>用于章节：</strong> 00、12。ATPG 软件的功能范围与测试生成流程。</p>
+<p><a id="s06"></a> ## S06 Tessent Streaming Scan Network</p>
+<p><strong>作者或机构：</strong> Siemens。</p>
+<p><strong>出处：</strong> 官方产品说明。</p>
+<p><strong>使用资料：</strong> 厂商官方资料。</p>
+<p><strong>原始来源：</strong> <a href="https://www.siemens.com/en-us/products/ic/tessent/test/streamingscan/">Tessent Streaming Scan Network</a></p>
+<p><strong>用于章节：</strong> 04。芯片级扫描数据传输与核级测试组织。</p>
+<p><a id="s07"></a> ## S07 Pinmux: Theory of Operation</p>
+<p><strong>作者或机构：</strong> OpenTitan。</p>
+<p><strong>出处：</strong> 开放硬件实现文档。</p>
+<p><strong>使用资料：</strong> 官方实现文档。</p>
+<p><strong>原始来源：</strong> <a href="https://opentitan.org/book/hw/ip/pinmux/doc/theory_of_operation.html">Pinmux: Theory of Operation</a></p>
+<p><strong>用于章节：</strong> 04。测试接口选择、TAP 隔离及引脚访问控制。</p>
+<p><a id="s11"></a> ## S11 SmartATPG: A Learning-based Automatic Test Pattern Generation with Graph Convolutional Network and Reinforcement Learning</p>
+<p><strong>出处：</strong> DAC 2024, 2024。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>原始来源：</strong> <a href="https://61dac.conference-program.com/presentation/?id=RESEARCH1644&amp;sess=sess147">SmartATPG: A Learning-based Automatic Test Pattern Generation with Graph Convolutional Network and Reinforcement Learning</a></p>
+<p><strong>用于章节：</strong> 06、13。使用图卷积网络和强化学习辅助 ATPG 搜索决策。</p>
+<p><a id="s13"></a> ## S13 PastATPG: Public Source Repository</p>
+<p><strong>作者或机构：</strong> State Key Laboratory of Processors。</p>
+<p><strong>出处：</strong> 作者公开代码, 2025。</p>
+<p><strong>使用资料：</strong> 作者源代码与说明。</p>
+<p><strong>原始来源：</strong> <a href="https://github.com/sklp-eda-lab/PastATPG">PastATPG: Public Source Repository</a></p>
+<p><strong>用于章节：</strong> 13。部分赋值 SAT 与混合 ATPG 的程序和运行材料；论文见 B04。</p>
+<p><a id="s16"></a> ## S16 Enhancing Test Efficiency through Automated ATPG-Aware Lightweight Scan Instrumentation</p>
+<p><strong>作者或机构：</strong> Sudipta Paria; Md Rezoan Ferdous; Aritra Dasgupta; Atri Chatterjee; Swarup Bhunia。</p>
+<p><strong>出处：</strong> arXiv:2505.19418v1, 2025。</p>
+<p><strong>使用资料：</strong> 作者预印本全文。</p>
+<p><strong>版本或发表信息：</strong> 2025-05-26 的 v1。</p>
+<p><strong>原始来源：</strong> <a href="https://arxiv.org/html/2505.19418v1">Enhancing Test Efficiency through Automated ATPG-Aware Lightweight Scan Instrumentation</a></p>
+<p><strong>用于章节：</strong> 10、13。复用功能扫描触发器，提高内部节点可控制性与可观察性；实验分析使用 v1 的明确条件。</p>
+<p><a id="s18"></a> ## S18 44th IEEE VLSI Test Symposium 2026: Technical Program</p>
+<p><strong>作者或机构：</strong> IEEE VLSI Test Symposium。</p>
+<p><strong>出处：</strong> VTS 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议正式议程。</p>
+<p><strong>版本或发表信息：</strong> 会议日期：2026-04-27 至 2026-04-29。</p>
+<p><strong>原始来源：</strong> <a href="https://tttc-vts.org/public_html/new/2026/program/">44th IEEE VLSI Test Symposium 2026: Technical Program</a></p>
+<p><strong>用于章节：</strong> 08、13。扫描重排、压缩条件下覆盖改进、部分扫描选择及低功率 LBIST 等研究题目。</p>
+<p><a id="s19"></a> ## S19 ITC 2026 Technical Program: 15 October</p>
+<p><strong>作者或机构：</strong> IEEE International Test Conference。</p>
+<p><strong>出处：</strong> ITC 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议正式议程与摘要。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2026/2026-10-15.html">ITC 2026 Technical Program: 15 October</a></p>
+<p><strong>用于章节：</strong> 08、13。E-ATPG、DEFT 及压缩感知 ATPG 仿真评估等研究。</p>
+<p><a id="s21"></a> ## S21 实验室关于集成电路 DFT 与功能安全验证等三篇论文被 ITC 2026 录用</p>
+<p><strong>作者或机构：</strong> 中国科学院计算技术研究所处理器芯片全国重点实验室。</p>
+<p><strong>出处：</strong> 作者机构研究成果记录, 2026。</p>
+<p><strong>使用资料：</strong> 作者机构说明。</p>
+<p><strong>版本或发表信息：</strong> 页面标示日期：2026-07-24。</p>
+<p><strong>原始来源：</strong> <a href="https://sklp.ict.ac.cn/yjcg/202609/t20260922_858055.html">实验室关于集成电路 DFT 与功能安全验证等三篇论文被 ITC 2026 录用</a></p>
+<p><strong>用于章节：</strong> 13。E-ATPG 的等价逻辑重构及综合中间表达上的测试点插入。</p>
+<p><a id="s24"></a> ## S24 DeepTPI: Test Point Insertion with Deep Reinforcement Learning</p>
+<p><strong>出处：</strong> arXiv:2206.06975, 2022。</p>
+<p><strong>使用资料：</strong> 作者预印本。</p>
+<p><strong>原始来源：</strong> <a href="https://arxiv.org/abs/2206.06975">DeepTPI: Test Point Insertion with Deep Reinforcement Learning</a></p>
+<p><strong>用于章节：</strong> 10。强化学习测试点插入的前期方法，用于解释后续研究的演进。</p>
+<p><a id="a01"></a> ## A01 DFT: Design for Testing (OpenROAD documentation)</p>
+<p><strong>作者或机构：</strong> The OpenROAD Project。</p>
+<p><strong>出处：</strong> 2026。</p>
+<p><strong>使用资料：</strong> 官方软件文档。</p>
+<p><strong>版本或发表信息：</strong> 检索日期2026-11-19；动态文档。</p>
+<p><strong>原始来源：</strong> <a href="https://openroad.readthedocs.io/en/latest/main/openroad/dft/README.html">DFT: Design for Testing (OpenROAD documentation)</a></p>
+<p><strong>用于章节：</strong> 02。扫描单元替换、放置后连接、链重排和rebalance选项的公开说明。</p>
+<p><a id="a02"></a> ## A02 44th IEEE VLSI Test Symposium 2026: Technical Program</p>
+<p><strong>作者或机构：</strong> IEEE VLSI Test Symposium。</p>
+<p><strong>出处：</strong> 2026。</p>
+<p><strong>使用资料：</strong> 正式会议议程。</p>
+<p><strong>版本或发表信息：</strong> 会议日期2026-04-27至2026-04-29。</p>
+<p><strong>原始来源：</strong> <a href="https://tttc-vts.org/public_html/new/2026/program/index.html">44th IEEE VLSI Test Symposium 2026: Technical Program</a></p>
+<p><strong>用于章节：</strong> 01、02、03。确认C2C、压缩条件下扫描重排、等功率条件下LBIST重排和WARP-TPG的研究题目与作者。</p>
+<p><a id="a03"></a> ## A03 IEEE Standard for Test Access Port and Boundary-Scan Architecture: IEEE 1149.1-2013</p>
+<p><strong>作者或机构：</strong> IEEE Standards Association。</p>
+<p><strong>出处：</strong> 2013。</p>
+<p><strong>使用资料：</strong> 官方标准目录及范围说明。</p>
+<p><strong>版本或发表信息：</strong> 目录状态Inactive-Reserved；P1149.1为修订项目。</p>
+<p><strong>原始来源：</strong> <a href="https://standards.ieee.org/ieee/1149.1/4484/">IEEE Standard for Test Access Port and Boundary-Scan Architecture: IEEE 1149.1-2013</a></p>
+<p><strong>用于章节：</strong> 04。TAP、边界扫描及标准适用范围；本书状态与周期例子单独建立模型核算。</p>
+<p><a id="a04"></a> ## A04 IEEE Standard Testability Method for Embedded Core-based Integrated Circuits: IEEE 1500-2022</p>
+<p><strong>作者或机构：</strong> IEEE Standards Association。</p>
+<p><strong>出处：</strong> 2022。</p>
+<p><strong>使用资料：</strong> 官方标准目录及范围说明。</p>
+<p><strong>版本或发表信息：</strong> Active Standard。</p>
+<p><strong>原始来源：</strong> <a href="https://standards.ieee.org/ieee/1500/7704/">IEEE Standard Testability Method for Embedded Core-based Integrated Circuits: IEEE 1500-2022</a></p>
+<p><strong>用于章节：</strong> 02、04。嵌入核测试硬件架构和核测试语言的标准范围。</p>
+<p><a id="a05"></a> ## A05 IEEE Standard for Access and Control of Instrumentation Embedded within a Semiconductor Device: IEEE 1687-2014</p>
+<p><strong>作者或机构：</strong> IEEE Standards Association。</p>
+<p><strong>出处：</strong> 2014。</p>
+<p><strong>使用资料：</strong> 官方标准目录及范围说明。</p>
+<p><strong>版本或发表信息：</strong> 目录状态Inactive-Reserved；P1687为修订项目。</p>
+<p><strong>原始来源：</strong> <a href="https://standards.ieee.org/ieee/1687/3931/">IEEE Standard for Access and Control of Instrumentation Embedded within a Semiconductor Device: IEEE 1687-2014</a></p>
+<p><strong>用于章节：</strong> 04。片内仪器访问架构及两类描述语言的范围。</p>
+<p><a id="a06"></a> ## A06 IEEE Standard for Test Access Architecture for Three-Dimensional Stacked Integrated Circuits: IEEE 1838-2019</p>
+<p><strong>作者或机构：</strong> IEEE Standards Association。</p>
+<p><strong>出处：</strong> 2019。</p>
+<p><strong>使用资料：</strong> 官方标准目录及范围说明。</p>
+<p><strong>版本或发表信息：</strong> Active Standard；出版日期2020-03-13。</p>
+<p><strong>原始来源：</strong> <a href="https://standards.ieee.org/ieee/1838/5073/">IEEE Standard for Test Access Architecture for Three-Dimensional Stacked Integrated Circuits: IEEE 1838-2019</a></p>
+<p><strong>用于章节：</strong> 04。支持堆叠前后裸片内部及裸片间互连的测试访问。</p>
+<p><a id="a07"></a> ## A07 Navigating Tessent OCCs and Beyond: A Comprehensive Guide to On-Chip Clock Controllers</p>
+<p><strong>作者或机构：</strong> Jyo Sanda。</p>
+<p><strong>出处：</strong> 2024。</p>
+<p><strong>使用资料：</strong> 厂商官方技术文章。</p>
+<p><strong>版本或发表信息：</strong> 发表于2024-05-21。</p>
+<p><strong>原始来源：</strong> <a href="https://blogs.sw.siemens.com/eda-support/2024/05/21/navigating-tessent-occs-and-beyond-a-comprehensive-guide-to-on-chip-clock-controllers/">Navigating Tessent OCCs and Beyond: A Comprehensive Guide to On-Chip Clock Controllers</a></p>
+<p><strong>用于章节：</strong> 03。可编程测试时钟脉冲、OCC集成及多种控制器的产品功能背景。</p>
+<p><a id="a08"></a> ## A08 NeuralTPG: GPU-Accelerated Neural Twin-Based Test Pattern Generation for Transition Delay Faults in Safety-Critical Applications</p>
+<p><strong>作者或机构：</strong> Xuanyi Tan; Gitanjali Mukherjee; Dhruv Thapar; Arjun Chaudhuri; Sanmitra Banerjee; Rubin Parekhji; Krishnendu Chakrabarty。</p>
+<p><strong>出处：</strong> ITC 2025, 2025。</p>
+<p><strong>页码：</strong> 161–170。</p>
+<p><strong>使用资料：</strong> 作者机构的正式出版记录与摘要。</p>
+<p><strong>版本或发表信息：</strong> 已发表。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/ITC58126.2025.00022">10.1109/ITC58126.2025.00022</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://asu.elsevierpure.com/en/publications/neuraltpg-gpu-accelerated-neural-twin-based-test-pattern-generati/">NeuralTPG: GPU-Accelerated Neural Twin-Based Test Pattern Generation for Transition Delay Faults in Safety-Critical Applications</a></p>
+<p><strong>用于章节：</strong> 03、13。LOC转换延迟故障的神经单元模型、可微输入搜索、重要程度引导与GPU并发生成。</p>
+<p><a id="a09"></a> ## A09 PIC18-Q83 Family: 39.1.2 TAP Controller</p>
+<p><strong>作者或机构：</strong> Microchip Technology。</p>
+<p><strong>使用资料：</strong> 厂商器件参考文档。</p>
+<p><strong>版本或发表信息：</strong> 检索日期2026-11-19。</p>
+<p><strong>原始来源：</strong> <a href="https://onlinedocs.microchip.com/oxy/GUID-65912D2B-A53D-4E23-999D-D4A7D9D71A08-en-US-14/GUID-FD99C48F-12CF-48E7-81E9-3B876EECBB98.html">PIC18-Q83 Family: 39.1.2 TAP Controller</a></p>
+<p><strong>用于章节：</strong> 04。TAP的16状态、指令移位过程和TDO行为。</p>
+<p><a id="a10"></a> ## A10 RISC-V Debug Specification 1.0: Debug Transport Module</p>
+<p><strong>作者或机构：</strong> RISC-V International。</p>
+<p><strong>出处：</strong> 2025。</p>
+<p><strong>使用资料：</strong> 官方规范。</p>
+<p><strong>版本或发表信息：</strong> 1.0版本。</p>
+<p><strong>原始来源：</strong> <a href="https://docs.riscv.org/reference/debug/v1.0/dtm.html">RISC-V Debug Specification 1.0: Debug Transport Module</a></p>
+<p><strong>用于章节：</strong> 04。DM、DTM、JTAG TAP的关系及IR宽度和寄存器指令。</p>
+<p><a id="a11"></a> ## A11 IEEE 1687 (IJTAG): ICL and PDL Explained</p>
+<p><strong>作者或机构：</strong> ASSET InterTech。</p>
+<p><strong>出处：</strong> 2023。</p>
+<p><strong>使用资料：</strong> 工具开发者技术说明。</p>
+<p><strong>版本或发表信息：</strong> 发表于2023-02-26。</p>
+<p><strong>原始来源：</strong> <a href="https://asset-intertech.com/ieee-1687-ijtag-icl-and-pdl-explained/">IEEE 1687 (IJTAG): ICL and PDL Explained</a></p>
+<p><strong>用于章节：</strong> 04。ICL网络描述、PDL仪器操作及SIB访问的原理说明。</p>
+<p><a id="a12"></a> ## A12 Persistent High-Bandwidth IJTAG Data Delivery</p>
+<p><strong>作者或机构：</strong> Jan Burchard; Matthias Kampmann; Ayush Patel; Marta Stepniewska; Przemyslaw Szymanski; Wojciech Janiszewski; J-F Cote; Michal Olejarz; Olga Przybysz; Lori Schramm; Jonathan Gaudet; Martin Keim。</p>
+<p><strong>出处：</strong> ITC 2025, 2025。</p>
+<p><strong>使用资料：</strong> 正式会议摘要。</p>
+<p><strong>版本或发表信息：</strong> 已发表会议工作；本书依据摘要。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2025/2025-09-24.html">Persistent High-Bandwidth IJTAG Data Delivery</a></p>
+<p><strong>用于章节：</strong> 04、13。保持高带宽IJTAG会话，以减少重复配置时间。</p>
+<p><a id="a13"></a> ## A13 Holistic Validation Pattern Generation for IEEE 1687 and Streaming Scan Networks</p>
+<p><strong>作者或机构：</strong> Sebastian Huhn; Matthias Kampmann; Jan Burchard; Reinhard Meier; Kacper Czerniawski; Lori Schramm; Sandipan Sharma; Nikita Naresh; Wilson Pradeep; Prachi Sinha; Mayank Parasrampuria; Jonathan Gaudet; Martin Keim。</p>
+<p><strong>出处：</strong> ITC 2025, 2025。</p>
+<p><strong>使用资料：</strong> IEEE正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 已发表。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/ITC58126.2025.00031">10.1109/ITC58126.2025.00031</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://ieeexplore.ieee.org/abstract/document/11219710">Holistic Validation Pattern Generation for IEEE 1687 and Streaming Scan Networks</a></p>
+<p><strong>用于章节：</strong> 04。面向SSN和高带宽IJTAG结构的功能验证向量生成与并发组织。</p>
+<p><a id="a14"></a> ## A14 Secure and scalable access protocol for enhancing IEEE 1687 network security</p>
+<p><strong>作者或机构：</strong> Gaurav Kumar; Mahendra Kumar Gurve; Nitin; Yamuna Prasad; Satyadev Ahlawat。</p>
+<p><strong>出处：</strong> Cybersecurity, 2026。</p>
+<p><strong>使用资料：</strong> 开放全文。</p>
+<p><strong>版本或发表信息：</strong> 发表于2026-03-02。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1186/s42400-025-00498-8">10.1186/s42400-025-00498-8</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://link.springer.com/article/10.1186/s42400-025-00498-8">Secure and scalable access protocol for enhancing IEEE 1687 network security</a></p>
+<p><strong>用于章节：</strong> 04、13。动态多模板认证访问及辅助寄存器；实验使用ITC’16、Nangate45nm及VCD活动统计。</p>
+<p><a id="b01"></a> ## B01 Pre-processing Functional And Physical Defect Equivalences To Accelerate Cell-Aware Model Generation</p>
+<p><strong>作者或机构：</strong> Reza Khoshzaban; Gianmarco Mongelli; Dorian Ronga; Iacopo Guglielminetti; Michelangelo Grosso; Eric Faehn; Patrick Girard; Arnaud Virazel; Riccardo Cantoro。</p>
+<p><strong>出处：</strong> IEEE VLSI Test Symposium (VTS), 2026。</p>
+<p><strong>使用资料：</strong> 作者机构正式摘要及书目信息。</p>
+<p><strong>版本或发表信息：</strong> 已发表；本章采用作者机构摘要。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/VTS69484.2026.11563207">10.1109/VTS69484.2026.11563207</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://iris.polito.it/handle/11583/3013019">Pre-processing Functional And Physical Defect Equivalences To Accelerate Cell-Aware Model Generation</a></p>
+<p><strong>用于章节：</strong> 05、13。通过单元内部物理缺陷与功能故障等价关系预处理，减少需要电气表征的候选，保留诊断对应信息。机构摘要描述了两套28 nm和一套130 nm库的实验。</p>
+<p><a id="b02"></a> ## B02 Automatic Enhancement of Cell Models to Enable Conditional Stuck-at Fault Simulation and Pattern Generation</p>
+<p><strong>作者或机构：</strong> Reza Khoshzaban; Nikolaos I. Deligiannis; Iacopo Guglielminetti; Michelangelo Grosso; Riccardo Cantoro。</p>
+<p><strong>出处：</strong> IEEE Latin American Test Symposium (LATS), 2026。</p>
+<p><strong>使用资料：</strong> 作者机构出版记录。</p>
+<p><strong>版本或发表信息：</strong> 已发表；作者列表页核实题名、作者和DOI。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/LATS70329.2026.11480285">10.1109/LATS70329.2026.11480285</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://iris.polito.it/handle/11583/3010731">Automatic Enhancement of Cell Models to Enable Conditional Stuck-at Fault Simulation and Pattern Generation</a></p>
+<p><strong>用于章节：</strong> 05、13。自动增强单元模型，以支持条件固定故障模拟和向量生成。现有章节只介绍论文研究对象。</p>
+<p><a id="b04"></a> ## B04 PastATPG: A Hybrid ATPG Framework for Better Test Compaction with Partial Assignment SAT</p>
+<p><strong>作者或机构：</strong> Zhiteng Chao; Xindi Zhang; Xinyu Zhang; Jianan Mu; Zizhen Liu; Shengwen Liang; Shaowei Cai; Jing Ye; Xiaowei Li; Huawei Li。</p>
+<p><strong>出处：</strong> ACM/IEEE Design Automation Conference (DAC), 2025。</p>
+<p><strong>使用资料：</strong> 正式会议摘要。</p>
+<p><strong>版本或发表信息：</strong> 已发表；作者代码另见原S13。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/DAC63849.2025.11132425">10.1109/DAC63849.2025.11132425</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://62dac.conference-program.com/presentation/?id=RESEARCH024&amp;sess=sess147">PastATPG: A Hybrid ATPG Framework for Better Test Compaction with Partial Assignment SAT</a></p>
+<p><strong>用于章节：</strong> 07、13。提出PA-MiniSat，采用full-literal watching和电路适应的分支策略产生部分赋值，并与结构生成方法整合以改进测试集合缩减。</p>
+<p><a id="b05"></a> ## B05 EPICS: Efficient Parallel Pattern Fault Simulation for Sequential Circuits via Strongly Connected Components</p>
+<p><strong>作者或机构：</strong> Mingjun Wang; Hui Wang; Jianan Mu; Xinyu Zhang; Bin Sun; Yihan Wen; Zizhen Liu; Feng Gu; Jun Gao; Shengwen Liang; Jing Ye; Xiaowei Li; Huawei Li。</p>
+<p><strong>出处：</strong> ACM/IEEE Design Automation Conference (DAC), 2025。</p>
+<p><strong>使用资料：</strong> 正式会议摘要。</p>
+<p><strong>版本或发表信息：</strong> 已发表。</p>
+<p><strong>原始来源：</strong> <a href="https://62dac.conference-program.com/presentation/?id=RESEARCH023&amp;sess=sess147">EPICS: Efficient Parallel Pattern Fault Simulation for Sequential Circuits via Strongly Connected Components</a></p>
+<p><strong>用于章节：</strong> 07、13。使用强连通分量组织顺序电路故障模拟，结合循环融合、事件遍历与延迟更新，以减少反馈结构下的重复事件。</p>
+<p><a id="b06"></a> ## B06 DEFT: Differentiable Automatic Test Pattern Generation</p>
+<p><strong>作者或机构：</strong> Wei Li; Yang Zou; Yixin Liang; José Moura; Shawn Blanton。</p>
+<p><strong>出处：</strong> arXiv:2512.23746v3, 2026。</p>
+<p><strong>使用资料：</strong> 作者全文，v3，2026-05-18。</p>
+<p><strong>版本或发表信息：</strong> 本章以v3作者稿解释方法；ITC 2026会议信息另见S19。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.48550/arXiv.2512.23746">10.48550/arXiv.2512.23746</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://arxiv.org/html/2512.23746v3">DEFT: Differentiable Automatic Test Pattern Generation</a></p>
+<p><strong>用于章节：</strong> 06、07、13、14。重参数化可微ATPG，配合GPU前后传播和梯度归一化；新增部分赋值设置。主要研究困难故障集合的向量数量与生成成本。</p>
+<p><a id="b07"></a> ## B07 InF-ATPG: Intelligent FFR-Driven ATPG with Advanced Circuit Representation Guided Reinforcement Learning</p>
+<p><strong>作者或机构：</strong> Bin Sun; Rengang Zhang; Zhiteng Chao; Zizhen Liu; Jianan Mu; Jing Ye; Huawei Li。</p>
+<p><strong>出处：</strong> arXiv:2512.00079v1, 2025。</p>
+<p><strong>使用资料：</strong> 作者全文，v1，2025-11-25。</p>
+<p><strong>版本或发表信息：</strong> 预印本。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.48550/arXiv.2512.00079">10.48550/arXiv.2512.00079</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://arxiv.org/html/2512.00079v1">InF-ATPG: Intelligent FFR-Driven ATPG with Advanced Circuit Representation Guided Reinforcement Learning</a></p>
+<p><strong>用于章节：</strong> 06、13。以无扇出区域和包含ATPG状态的QGNN组织强化学习决策，主要报告回溯次数，并按电路选取困难故障用于训练。</p>
+<p><a id="b08"></a> ## B08 Fault Detection and Diagnostic Test Set Minimization</p>
+<p><strong>作者或机构：</strong> Mohammed Ashfaq Shukoor。</p>
+<p><strong>出处：</strong> Auburn University, Master of Science thesis, 2009。</p>
+<p><strong>使用资料：</strong> 作者学位论文全文。</p>
+<p><strong>版本或发表信息：</strong> 学位论文。</p>
+<p><strong>原始来源：</strong> <a href="https://www.eng.auburn.edu/~vagrawal/THESIS/SHUKOOR/My_Thesis.pdf">Fault Detection and Diagnostic Test Set Minimization</a></p>
+<p><strong>用于章节：</strong> 05、07。用于核实故障检测集合、支配方向和测试集合优化的数学定义。本教程的四门电路、集合表和最少四向量计算均独立编写。</p>
+<p><a id="b09"></a> ## B09 Transistor-Level Defect Diagnosis</p>
+<p><strong>作者或机构：</strong> Geir Eide。</p>
+<p><strong>出处：</strong> Mentor Graphics / Siemens Tessent Solutions, 2017。</p>
+<p><strong>使用资料：</strong> 厂商原始技术文章。</p>
+<p><strong>版本或发表信息：</strong> 官方技术资料。</p>
+<p><strong>原始来源：</strong> <a href="https://blogs.sw.siemens.com/tessent/2017/01/30/transistor-level-defect-diagnosis/">Transistor-Level Defect Diagnosis</a></p>
+<p><strong>用于章节：</strong> 05。说明从单元版图提取候选物理缺陷，通过模拟生成单元感知模型，并保留缺陷位置用于诊断。</p>
+<p><a id="r01"></a> ## R01 Survey of Test Vector Compression Techniques</p>
+<p><strong>作者或机构：</strong> Nur A. Touba。</p>
+<p><strong>出处：</strong> IEEE Design &amp; Test of Computers, 23(4):294–303, 2006。</p>
+<p><strong>使用资料：</strong> 作者公开全文。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/MDT.2006.105">10.1109/MDT.2006.105</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://users.ece.utexas.edu/~touba/research/dt06.pdf">Survey of Test Vector Compression Techniques</a></p>
+<p><strong>用于章节：</strong> 08。编码型压缩、线性解压缩及广播扫描的分类与设计取舍。</p>
+<p><a id="r02"></a> ## R02 Embedded Deterministic Test</p>
+<p><strong>作者或机构：</strong> Janusz Rajski; Jerzy Tyszer; Mark Kassab; Nilanjan Mukherjee。</p>
+<p><strong>出处：</strong> IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 23(5):776–792, 2004。</p>
+<p><strong>使用资料：</strong> IEEE CEDA 原始论文记录与摘要。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/TCAD.2004.826558">10.1109/TCAD.2004.826558</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://ieee-ceda.org/media/embedded-deterministic-test">Embedded Deterministic Test</a></p>
+<p><strong>用于章节：</strong> 08。嵌入式确定性测试和连续流线性解压缩的设计背景。</p>
+<p><a id="r03"></a> ## R03 System-on-a-Chip Test-Data Compression and Decompression Architectures Based on Golomb Codes</p>
+<p><strong>作者或机构：</strong> Anshuman Chandra; Krishnendu Chakrabarty。</p>
+<p><strong>出处：</strong> IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 20(3):355–368, 2001。</p>
+<p><strong>使用资料：</strong> 作者机构出版记录与摘要。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/43.913754">10.1109/43.913754</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://asu.elsevierpure.com/en/publications/system-on-a-chip-test-data-compression-and-decompression-architec/">System-on-a-Chip Test-Data Compression and Decompression Architectures Based on Golomb Codes</a></p>
+<p><strong>用于章节：</strong> 08。基于 Golomb 码的测试数据压缩和硬件解压缩。</p>
+<p><a id="r04"></a> ## R04 Test Data Compression and Test Resource Partitioning for System-on-a-Chip Using Frequency-Directed Run-Length (FDR) Codes</p>
+<p><strong>作者或机构：</strong> Anshuman Chandra; Krishnendu Chakrabarty。</p>
+<p><strong>出处：</strong> IEEE Transactions on Computers, 52(8):1076–1088, 2003。</p>
+<p><strong>使用资料：</strong> 作者机构出版记录与摘要。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/TC.2003.1223641">10.1109/TC.2003.1223641</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://asu.elsevierpure.com/en/publications/test-data-compression-and-test-resource-partitioning-for-system-o/">Test Data Compression and Test Resource Partitioning for System-on-a-Chip Using Frequency-Directed Run-Length (FDR) Codes</a></p>
+<p><strong>用于章节：</strong> 08。按游程分组的 FDR 编码及测试资源分配。</p>
+<p><a id="r05"></a> ## R05 An Efficient Test Vector Compression Scheme Using Selective Huffman Coding</p>
+<p><strong>作者或机构：</strong> Abhijit Jas; Jayabrata Ghosh-Dastidar; Mom-Eng Ng; Nur A. Touba。</p>
+<p><strong>出处：</strong> IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 22(6):797–806, 2003。</p>
+<p><strong>使用资料：</strong> 作者公开全文。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/TCAD.2003.811452">10.1109/TCAD.2003.811452</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://users.ece.utexas.edu/~touba/research/tcad03.pdf">An Efficient Test Vector Compression Scheme Using Selective Huffman Coding</a></p>
+<p><strong>用于章节：</strong> 08。只对部分高频数据块使用 Huffman 码，控制解码硬件规模。</p>
+<p><a id="r06"></a> ## R06 Test Data Compression Using Dictionaries with Selective Entries and Fixed-Length Indices</p>
+<p><strong>作者或机构：</strong> Lei Li; Krishnendu Chakrabarty; Nur A. Touba。</p>
+<p><strong>出处：</strong> ACM Transactions on Design Automation of Electronic Systems, 8(4):470–490, 2003。</p>
+<p><strong>使用资料：</strong> 作者公开全文。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1145/944027.944032">10.1145/944027.944032</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://users.ece.utexas.edu/~touba/research/todaes03.pdf">Test Data Compression Using Dictionaries with Selective Entries and Fixed-Length Indices</a></p>
+<p><strong>用于章节：</strong> 08。选择字典条目并使用定长索引压缩测试数据。</p>
+<p><a id="r07"></a> ## R07 Compression-Aware ATPG</p>
+<p><strong>作者或机构：</strong> Xing Wang; Zezhong Wang; Naixing Wang; Weiwei Zhang; Yu Huang。</p>
+<p><strong>出处：</strong> IEEE International Test Conference:108–117, 2022。</p>
+<p><strong>使用资料：</strong> IEEE 正式摘要。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/ITC50671.2022.00018">10.1109/ITC50671.2022.00018</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://ieeexplore.ieee.org/abstract/document/9983878">Compression-Aware ATPG</a></p>
+<p><strong>用于章节：</strong> 08。在测试生成过程中同时考虑线性解压缩带来的输入关系。</p>
+<p><a id="r08"></a> ## R08 A test data compression method based on sliding-window encoding and matching length reuse</p>
+<p><strong>作者或机构：</strong> Yuanfa Ji; Haihui Zhang; Xiyan Sun; Furong Jiang; Qiang Fu。</p>
+<p><strong>出处：</strong> Integration, 108:102663, May 2026, 2026。</p>
+<p><strong>使用资料：</strong> 出版者摘要。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1016/j.vlsi.2026.102663">10.1016/j.vlsi.2026.102663</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0167926026000180">A test data compression method based on sliding-window encoding and matching length reuse</a></p>
+<p><strong>用于章节：</strong> 08、13。结合未知位处理、滑动窗口编码与匹配长度复用，减少测试数据。</p>
+<p><a id="r09"></a> ## R09 Reconfigurable LFSR Self-Testing for 3-D Stacked Integrated Circuit</p>
+<p><strong>出处：</strong> IEEE Transactions on Components, Packaging and Manufacturing Technology, 16(10):2257–2269, 2026。</p>
+<p><strong>使用资料：</strong> IEEE 正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 在线发表：2026-08-24；期次：2026-10。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/TCPMT.2026.3726181">10.1109/TCPMT.2026.3726181</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://xplorestaging.ieee.org/document/11664164/">Reconfigurable LFSR Self-Testing for 3-D Stacked Integrated Circuit</a></p>
+<p><strong>用于章节：</strong> 08、13。在堆叠前后复用并重构各层 LFSR，使测试生成结构适应不同组装阶段。</p>
+<p><a id="r10"></a> ## R10 Partitioned Test Compaction for Mixed Launch-on-Capture and Launch-on-Shift Test Sets</p>
+<p><strong>作者或机构：</strong> Irith Pomeranz。</p>
+<p><strong>出处：</strong> IEEE Access, 14:140605–140615, 2026。</p>
+<p><strong>使用资料：</strong> IEEE 正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 发表日期：2026-09-08。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/ACCESS.2026.3732257">10.1109/ACCESS.2026.3732257</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://ieeexplore.ieee.org/abstract/document/11683748/">Partitioned Test Compaction for Mixed Launch-on-Capture and Launch-on-Shift Test Sets</a></p>
+<p><strong>用于章节：</strong> 07、13。根据给定混合测试集合的检测关系划分故障，分别缩减 LOC 与 LOS 子集，再检查共同可检测部分。</p>
+<p><a id="r11"></a> ## R11 A hybrid bitmask–dictionary approach for efficient test data compression in VLSI systems</p>
+<p><strong>作者或机构：</strong> V. Karthikeyan; K. Subbulakshmi; Y. Palin Visu。</p>
+<p><strong>出处：</strong> Integration, 110:102774, September 2026, 2026。</p>
+<p><strong>使用资料：</strong> 出版者摘要与方法简介。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1016/j.vlsi.2026.102774">10.1016/j.vlsi.2026.102774</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://www.sciencedirect.com/science/article/pii/S016792602600129X">A hybrid bitmask–dictionary approach for efficient test data compression in VLSI systems</a></p>
+<p><strong>用于章节：</strong> 08、13。通过字典匹配和位掩码表达相近测试块，结合自适应掩码与动态字典生成。</p>
+<p><a id="c01"></a> ## C01 HighTPI: A Hierarchical Graph Based Intelligent Method for Test Point Insertion</p>
+<p><strong>作者或机构：</strong> Zhiteng Chao, Bin Sun, Hongqin Lyu, Ge Yu, Minjun Wang, Wenxing Li, Zizhen Liu, Jianan Mu, Shengwen Liang, Jing Ye, Xiaowei Li, Huawei Li。</p>
+<p><strong>出处：</strong> IEEE VTS 2025, 2025。</p>
+<p><strong>使用资料：</strong> 正式出版摘要。</p>
+<p><strong>版本或发表信息：</strong> 已发表。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/VTS65138.2025.11022820">10.1109/VTS65138.2025.11022820</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://ieeexplore.ieee.org/document/11022820/">HighTPI: A Hierarchical Graph Based Intelligent Method for Test Point Insertion</a></p>
+<p><strong>用于章节：</strong> 10、13。基于无扇出区域构建层次化超图，以监督学习筛选控制和观察候选，再进行强化学习选点。</p>
+<p><a id="c02"></a> ## C02 Coverage-Aware Scan Chain Reordering under Iso-Power Constraints for Programmable Low-Power LBIST</p>
+<p><strong>作者或机构：</strong> Yumei Hu 等（作者按正式议程）。</p>
+<p><strong>出处：</strong> IEEE VTS 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议议程。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/VTS69484.2026.11563368">10.1109/VTS69484.2026.11563368</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://tttc-vts.org/public_html/new/2026/program/">Coverage-Aware Scan Chain Reordering under Iso-Power Constraints for Programmable Low-Power LBIST</a></p>
+<p><strong>用于章节：</strong> 09、13。正式议程列出在相同功率条件下进行可编程低功率LBIST扫描链重排的研究，仅依据题目说明主题。</p>
+<p><a id="c03"></a> ## C03 Programmable Scan Shift Frequency Ramping in Logic BIST for Power Supply Noise Mitigation in Advanced-Node Automotive and Server SoCs</p>
+<p><strong>作者或机构：</strong> Varun Singh, Scott Richter, Dale Meehl, Krishna Chakravadhanula, Benjamin Niewenhuis, Devanathan Varadarajan。</p>
+<p><strong>出处：</strong> IEEE ITC 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2026/2026-10-13.html">Programmable Scan Shift Frequency Ramping in Logic BIST for Power Supply Noise Mitigation in Advanced-Node Automotive and Server SoCs</a></p>
+<p><strong>用于章节：</strong> 09、13。扫描移位启停时逐渐增加和减小频率，降低快速电流变化造成的供电噪声，过渡过程可制造后调整。</p>
+<p><a id="c04"></a> ## C04 Debugging and Preventing Abnormally High Vmin during Logic Scan Test Bring-up</p>
+<p><strong>作者或机构：</strong> Min-Hsin Liu, Ding-Wei Cheng, James Chien-Mo Li, Christopher Nigh, Szu Huat Goh, Mason Chern, Bing-Han Hsieh, Subhadip Kundu。</p>
+<p><strong>出处：</strong> IEEE ITC 2025, 2025。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2025/2025-09-24.html">Debugging and Preventing Abnormally High Vmin during Logic Scan Test Bring-up</a></p>
+<p><strong>用于章节：</strong> 09。针对高速逻辑扫描异常最低工作电压，分析问题向量及捕获路径条件，并研究制造前后的改进。</p>
+<p><a id="c05"></a> ## C05 Finding the Sweet Spot for Test Point Insertion in the Design Flow</p>
+<p><strong>作者或机构：</strong> Xiaoze Lin, Liyang Lai, Biwei Xie, Huawei Li。</p>
+<p><strong>出处：</strong> IEEE ITC 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2026/2026-10-14.html">Finding the Sweet Spot for Test Point Insertion in the Design Flow</a></p>
+<p><strong>用于章节：</strong> 10、13。在标准单元技术转换之前的AIG中完成测试点分析和插入，再执行后续综合，研究插入阶段与最终代价。</p>
+<p><a id="c06"></a> ## C06 Closing the DFT Loop: Correlating Testability challenges to RTL Constructs for Precision Test Point Insertion</p>
+<p><strong>作者或机构：</strong> Shubham Upadhyay。</p>
+<p><strong>出处：</strong> Google Research作者机构记录, 2026。</p>
+<p><strong>使用资料：</strong> 作者机构摘要。</p>
+<p><strong>版本或发表信息：</strong> 作者机构列为2026年研究成果。</p>
+<p><strong>原始来源：</strong> <a href="https://research.google/pubs/closing-the-dft-loop-correlating-testability-challenges-to-rtl-constructs-for-precision-test-point-insertion/">Closing the DFT Loop: Correlating Testability challenges to RTL Constructs for Precision Test Point Insertion</a></p>
+<p><strong>用于章节：</strong> 10、13。根据门级可测试性分析定位困难层次，将其与RTL结构对应，进行有针对性的测试点修改。</p>
+<p><a id="c07"></a> ## C07 Scan Chain Diagnosis in Advanced Process Nodes: The Art of Balancing Resolution, Repairability, and Cost</p>
+<p><strong>作者或机构：</strong> Ankita Patidar, Sandeep Kumar Goel, Yue Tian, Frank Lee（按会议议程）。</p>
+<p><strong>出处：</strong> IEEE ITC 2025, 2025。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 已发表。</p>
+<p><strong>DOI：</strong> <a href="https://doi.org/10.1109/ITC58126.2025.00040">10.1109/ITC58126.2025.00040</a>。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2025/2025-09-24.html">Scan Chain Diagnosis in Advanced Process Nodes: The Art of Balancing Resolution, Repairability, and Cost</a></p>
+<p><strong>用于章节：</strong> 11、13。考虑先进工艺中的扫描诊断限制，研究多模式扫描、软修复以及硬件软件配合的方法。</p>
+<p><a id="c08"></a> ## C08 Testing and Diagnosis of CNOD Defects in Advanced Process Nodes: A Silicon Case Study</p>
+<p><strong>作者或机构：</strong> Sandeep Kumar Goel, Ankita Patidar, Frank Lee, Hubert Ke, Ken Wang。</p>
+<p><strong>出处：</strong> IEEE ITC 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2026/2026-10-13.html">Testing and Diagnosis of CNOD Defects in Advanced Process Nodes: A Silicon Case Study</a></p>
+<p><strong>用于章节：</strong> 11、13。面向N5连续扩散结构附近缺陷，以单元级漏电故障表示相邻单元间桥接行为，扩展单元感知测试和诊断。</p>
+<p><a id="c09"></a> ## C09 Functional Logic Diagnosis with Observation Points on Next-State Variables</p>
+<p><strong>作者或机构：</strong> Irith Pomeranz。</p>
+<p><strong>出处：</strong> IEEE ITC 2025海报, 2025。</p>
+<p><strong>使用资料：</strong> 会议海报摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2025/2025-09-24.html">Functional Logic Diagnosis with Observation Points on Next-State Variables</a></p>
+<p><strong>用于章节：</strong> 11。通过下一状态变量的观察点增加功能序列中的失败信息，面向功能中可能出现的固定与转换故障。</p>
+<p><a id="c10"></a> ## C10 IEEE 1450-2023: IEEE Standard Test Interface Language (STIL) for Digital Test Vector Data</p>
+<p><strong>作者或机构：</strong> IEEE。</p>
+<p><strong>出处：</strong> IEEE标准，2024-04-24发布, 2024。</p>
+<p><strong>使用资料：</strong> 标准官方范围及状态页。</p>
+<p><strong>版本或发表信息：</strong> Active Standard（检索日2026-11-19）。</p>
+<p><strong>原始来源：</strong> <a href="https://standards.ieee.org/ieee/1450/10488/">IEEE 1450-2023: IEEE Standard Test Interface Language (STIL) for Digital Test Vector Data</a></p>
+<p><strong>用于章节：</strong> 12。规定数字向量、格式和时序信息在CAE与ATE之间的交换，版次为1450-2023。</p>
+<p><a id="c11"></a> ## C11 TESLA: Testability Enhancement for Shift-Left Automation via Multi-LLM Collaboration</p>
+<p><strong>作者或机构：</strong> Zhiteng Chao 等。</p>
+<p><strong>出处：</strong> IEEE ITC 2025, 2025。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2025/2025-09-24.html">TESLA: Testability Enhancement for Shift-Left Automation via Multi-LLM Collaboration</a></p>
+<p><strong>用于章节：</strong> 12、13。多模型协作进行RTL阶段部分扫描选择和测试点插入，利用商业EDA反馈优化模型。</p>
+<p><a id="c12"></a> ## C12 ATPG Coverage Debug: The Shift to Agentic AI</p>
+<p><strong>作者或机构：</strong> Lana Pantskalashvili, Mahmoud Abdalwahab, Ron Press。</p>
+<p><strong>出处：</strong> IEEE ITC 2026海报P06, 2026。</p>
+<p><strong>使用资料：</strong> 会议海报摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://easychair.org/smart-program/ITC2026/2026-10-14.html">ATPG Coverage Debug: The Shift to Agentic AI</a></p>
+<p><strong>用于章节：</strong> 12、13。协调Agent通过技能与MCP连接DFT应用，分析故障集合并执行ATPG相关任务。</p>
+<p><a id="c13"></a> ## C13 Explainable GNN-Driven Test Point Insertion on Uncontrollable I/Os</p>
+<p><strong>作者或机构：</strong> Sung-Hyuk Cho, Tae-Min Park, Jeongyeol Lee, Jae-Youn Hong, Andreas Gerstlauer, Joon-Sung Yang。</p>
+<p><strong>出处：</strong> DATE 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://date26.date-conference.com/programme">Explainable GNN-Driven Test Point Insertion on Uncontrollable I/Os</a></p>
+<p><strong>用于章节：</strong> 10、13。GNN预测受限输入输出条件下的覆盖，并用显著性分析选择重要测试点位置。</p>
+<p><a id="c14"></a> ## C14 Test Point Insertion with ATPG-Free Self-Supervised Learning</p>
+<p><strong>作者或机构：</strong> Tae-Min Park, Sung-Hyuk Cho, Jeongyeol Lee, Jiwhan Kim, Nur Touba, Joon-Sung Yang。</p>
+<p><strong>出处：</strong> DAC 2026, 2026。</p>
+<p><strong>使用资料：</strong> 会议正式摘要。</p>
+<p><strong>版本或发表信息：</strong> 会议已举行。</p>
+<p><strong>原始来源：</strong> <a href="https://63dac.conference-program.com/presentation/?id=RESEARCH1971&amp;sess=sess160">Test Point Insertion with ATPG-Free Self-Supervised Learning</a></p>
+<p><strong>用于章节：</strong> 10、13。比特序列自编码器学习功能表示，自监督传播经过重汇合区域，由功能表示和显著性分别估计可控制性与可观察性。</p>
+<hr />
+<p><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">上一篇</a> · <a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a></p>
+<div class="footer">资料检索截止：2026-11-19。公式使用原生 MathML，图片与公式均可离线阅读。教学算例的运行方式见第 14 章。</div></main></div></body></html>

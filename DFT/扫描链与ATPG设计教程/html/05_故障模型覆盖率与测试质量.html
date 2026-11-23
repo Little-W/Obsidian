@@ -1,32 +1,578 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>故障模型覆盖率与测试质量 · 扫描链与 ATPG 设计</title><link rel="stylesheet" href="book.css"></head>
-<body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">从内部状态访问到制造测试<br>硬件 · 算法 · 质量 · 验证</div><a class="home" href="../阅读入口.html">← 资料库首页</a><details class="mobile-index"><summary>展开文档目录</summary></details><nav><a class="" href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a class="" href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a class="" href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a class="" href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a class="" href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a class="current" href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a class="" href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a class="" href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a class="" href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a class="" href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a class="" href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a class="" href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a class="" href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a class="" href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a class="" href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a class="" href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">90 · 参考文献与材料证据索引</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">SCAN · ATPG · 设计原理</div><h1 id="05 故障模型覆盖率与测试质量">05 故障模型覆盖率与测试质量</h1>
-<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
-<h2 id="1. 缺陷故障与响应">1. 缺陷故障与响应</h2>
-<p>物理缺陷是制造产生的实际异常，例如开路、桥接、晶体管参数偏移。故障模型是为了生成与模拟而定义的行为假设，例如一个节点固定为零。失败响应则是在某个向量和环境条件下观察到的错误。一个物理缺陷可能对应多个故障模型，也可能只在某些电压和时间条件下显现；多个缺陷也可能形成相同的数字响应。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s01">S01</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s03">S03</a></p>
-<p>所以不能从“检测到了一个固定故障”直接断言某个晶体管断路，也不能从“全部固定故障已检测”推出全部制造缺陷已覆盖。</p>
-<h2 id="2. 固定故障">2. 固定故障</h2>
-<p>节点固定为零和固定为一分别记为 <code>sa0</code>、<code>sa1</code>。检测 <code>sa0</code> 首先要求正常电路在该点为 1，然后让正常值与故障值的差别传到可观察输出。反之，检测 <code>sa1</code> 要先让正常值为 0。</p>
-<p>一条分支故障只影响某个接收门的输入；干线故障影响所有扇出。若一个节点同时驱动两个门，把干线固定为零与只把其中一个门的输入固定为零并不等价。故障清单必须说明按节点、门输入引脚还是物理网段建模，否则覆盖率分母和诊断结论无法比较。</p>
-<p>四输入四门电路包含 8 个干线位置，每个位置两种固定故障，共 16 个；另外 8 个门输入引脚各两种分支故障，共 16 个。总计 <strong>32 个未合并的单固定故障</strong>，由程序逐一模拟。这里的“单”指每次仿真假设一个故障存在，并不是说实际芯片最多只有一个缺陷。</p>
-<h2 id="3. 延迟故障">3. 延迟故障</h2>
-<p>转换故障把一个节点的上升或下降视为过慢。需要两个相关状态：第一个初始化旧值，第二个发起转换，并在规定时刻观察。路径延迟故障把指定路径的传播延迟作为对象；路径选择可能随功能条件变化，路径数也可能非常大。小延迟缺陷可能只有通过较慢的相关路径才能暴露，简单的大延迟转换模型不保证都能检测。</p>
-<p><a href="../assets/09_fault_models.svg" target="_blank" rel="noopener" title="打开原生插图"><img src="../assets/09_fault_models.svg" alt="图9 故障模型与观察条件" /></a></p>
-<p>“转换故障覆盖”不是“所有路径在所有工况都满足时序”的同义词。路径可测试性、非目标输入稳定性、捕获时间、电压和温度都会影响结果。测试必须兼顾真实工作条件与不把健康器件误判为失败的风险。</p>
-<h2 id="4. 桥接与单元感知">4. 桥接与单元感知</h2>
-<p>桥接故障可能用有线与、有线或或更细致的电气模型近似；对不同工艺和驱动强度，简单数字模型未必充分。某些开路会产生依赖前一状态或电荷保持的行为，需要序列和时间信息。</p>
-<p>单元感知测试从标准单元内部的候选缺陷出发，通过电路级分析提取触发和观察条件，再把条件交给芯片级生成过程。它不是只把门输出加一个固定故障，也不意味着单元间互连缺陷自然全部覆盖。代价包含缺陷模型生成、筛选、向量生成和额外执行时间。VTS 2026 有利用功能与物理缺陷等价预处理以加速模型生成的工作；这里只核实议程，不报告未取得的实验加速比。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s18">S18</a></p>
-<h2 id="5. 覆盖率分母">5. 覆盖率分母</h2>
-<p>设故障总集合为 <span class="math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.695ex" height="1.538ex" role="img" focusable="false" viewBox="0 -680 749 680"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z"></path></g></g></g></svg></mjx-container></span>，被证明在当前模型与合法测试条件下不可测试的集合为 <span class="math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="1.735ex" height="1.595ex" role="img" focusable="false" viewBox="0 -683 767 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D448" d="M107 637Q73 637 71 641Q70 643 70 649Q70 673 81 682Q83 683 98 683Q139 681 234 681Q268 681 297 681T342 682T362 682Q378 682 378 672Q378 670 376 658Q371 641 366 638H364Q362 638 359 638T352 638T343 637T334 637Q295 636 284 634T266 623Q265 621 238 518T184 302T154 169Q152 155 152 140Q152 86 183 55T269 24Q336 24 403 69T501 205L552 406Q599 598 599 606Q599 633 535 637Q511 637 511 648Q511 650 513 660Q517 676 519 679T529 683Q532 683 561 682T645 680Q696 680 723 681T752 682Q767 682 767 672Q767 650 759 642Q756 637 737 637Q666 633 648 597Q646 592 598 404Q557 235 548 205Q515 105 433 42T263 -22Q171 -22 116 34T60 167V183Q60 201 115 421Q164 622 164 628Q164 635 107 637Z"></path></g></g></g></svg></mjx-container></span>，被检测集合为 <span class="math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.873ex" height="1.545ex" role="img" focusable="false" viewBox="0 -683 828 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z"></path></g></g></g></svg></mjx-container></span>。为了讨论，定义：</p>
-<div class="math-display"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -2.17ex;" xmlns="http://www.w3.org/2000/svg" width="36.758ex" height="5.471ex" role="img" focusable="false" viewBox="0 -1459 16246.8 2418"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D436" d="M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q484 659 454 652T382 628T299 572T226 479Q194 422 175 346T156 222Q156 108 232 58Q280 24 350 24Q441 24 512 92T606 240Q610 253 612 255T628 257Q648 257 648 248Q648 243 647 239Q618 132 523 55T319 -22Q206 -22 128 53T50 252Z"></path></g><g data-mml-node="TeXAtom" transform="translate(748,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z"></path><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z" transform="translate(500,0)"></path><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z" transform="translate(778,0)"></path></g></g></g></g><g data-mml-node="mo" transform="translate(1822.5,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mfrac" transform="translate(2878.3,0)"><g data-mml-node="mrow" transform="translate(220,709.5)"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g><g data-mml-node="mi" transform="translate(278,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z"></path></g><g data-mml-node="mo" transform="translate(1106,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g></g><g data-mml-node="mrow" transform="translate(259.5,-709.5)"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g><g data-mml-node="mi" transform="translate(278,0)"><path data-c="1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z"></path></g><g data-mml-node="mo" transform="translate(1027,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g></g><rect width="1584" height="60" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(4702.3,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mstyle" transform="translate(4980.3,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="msub" transform="translate(7146.9,0)"><g data-mml-node="mi"><path data-c="1D436" d="M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q484 659 454 652T382 628T299 572T226 479Q194 422 175 346T156 222Q156 108 232 58Q280 24 350 24Q441 24 512 92T606 240Q610 253 612 255T628 257Q648 257 648 248Q648 243 647 239Q618 132 523 55T319 -22Q206 -22 128 53T50 252Z"></path></g><g data-mml-node="TeXAtom" transform="translate(748,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="74" d="M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z"></path><path data-c="65" d="M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z" transform="translate(389,0)"></path><path data-c="73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z" transform="translate(833,0)"></path><path data-c="74" d="M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z" transform="translate(1227,0)"></path><path data-c="61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z" transform="translate(1616,0)"></path><path data-c="62" d="M307 -11Q234 -11 168 55L158 37Q156 34 153 28T147 17T143 10L138 1L118 0H98V298Q98 599 97 603Q94 622 83 628T38 637H20V660Q20 683 22 683L32 684Q42 685 61 686T98 688Q115 689 135 690T165 693T176 694H179V543Q179 391 180 391L183 394Q186 397 192 401T207 411T228 421T254 431T286 439T323 442Q401 442 461 379T522 216Q522 115 458 52T307 -11ZM182 98Q182 97 187 90T196 79T206 67T218 55T233 44T250 35T271 29T295 26Q330 26 363 46T412 113Q424 148 424 212Q424 287 412 323Q385 405 300 405Q270 405 239 390T188 347L182 339V98Z" transform="translate(2116,0)"></path><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z" transform="translate(2672,0)"></path><path data-c="65" d="M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z" transform="translate(2950,0)"></path></g></g></g></g><g data-mml-node="mo" transform="translate(10622.6,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mfrac" transform="translate(11678.4,0)"><g data-mml-node="mrow" transform="translate(1453.2,709.5)"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g><g data-mml-node="mi" transform="translate(278,0)"><path data-c="1D437" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z"></path></g><g data-mml-node="mo" transform="translate(1106,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g></g><g data-mml-node="mrow" transform="translate(220,-709.5)"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g><g data-mml-node="mi" transform="translate(278,0)"><path data-c="1D439" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z"></path></g><g data-mml-node="mo" transform="translate(1027,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g><g data-mml-node="mo" transform="translate(1527.2,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path></g><g data-mml-node="mo" transform="translate(2527.4,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g><g data-mml-node="mi" transform="translate(2805.4,0)"><path data-c="1D448" d="M107 637Q73 637 71 641Q70 643 70 649Q70 673 81 682Q83 683 98 683Q139 681 234 681Q268 681 297 681T342 682T362 682Q378 682 378 672Q378 670 376 658Q371 641 366 638H364Q362 638 359 638T352 638T343 637T334 637Q295 636 284 634T266 623Q265 621 238 518T184 302T154 169Q152 155 152 140Q152 86 183 55T269 24Q336 24 403 69T501 205L552 406Q599 598 599 606Q599 633 535 637Q511 637 511 648Q511 650 513 660Q517 676 519 679T529 683Q532 683 561 682T645 680Q696 680 723 681T752 682Q767 682 767 672Q767 650 759 642Q756 637 737 637Q666 633 648 597Q646 592 598 404Q557 235 548 205Q515 105 433 42T263 -22Q171 -22 116 34T60 167V183Q60 201 115 421Q164 622 164 628Q164 635 107 637Z"></path></g><g data-mml-node="mo" transform="translate(3572.4,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></g></g><rect width="4050.4" height="60" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(15968.8,0)"><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path></g></g></g></svg></mjx-container></div>
-<p>不同工具对 fault coverage、test coverage、possible detected 等类别的命名和计数可能不同，使用报告时必须写出计算方法。未检测可能来自限制、不可控制、不可观察、未知值、求解中止或真正冗余。<strong>达到搜索限制的故障不能直接放入不可测试集合。</strong></p>
-<p>例如总计 10000 个故障、检测 9600 个、证明不可测试 200 个，则按上述定义分别为 96% 和约 97.96%。若另有 100 个求解超时，不能为了提高分数把它们也减掉。增加故障模型或保留更多未合并故障，甚至可能在测试更严格时使数字下降。</p>
-<h2 id="6. 故障合并">6. 故障合并</h2>
-<p>等价故障在所考虑输入空间内具有相同检测行为，可以选代表来减少计算，但报告要保留如何恢复到原始故障数量的规则。支配关系也可用于减少目标；如果求解器只处理合并后的集合，不能拿代表数量直接与未合并故障清单比较。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s01">S01</a></p>
-<p>多次检测要求一个目标由多个合适的测试条件检测，有助于扩大激励多样性；但同一向量复制十次并不等于十个独立检测条件。对不同缺陷多样性带来的收益应通过相应模型或硅数据评价，不能把次数直接换成出货缺陷率。</p>
-<h2 id="7. 测试质量指标">7. 测试质量指标</h2>
-<p>还应记录向量数、压缩后数据量、真实执行时间、故障类别、搜索中止数量、模式和环境条件、扫描结构、异常响应屏蔽以及诊断分辨能力。对物理缺陷率或百万分之一失效率的结论，需要相应制造统计，不应由结构覆盖率线性推算。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>故障模型覆盖率与测试质量</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">原理、计算、实例与学术研究<br>2026 年 11 月</div><a class="home" href="../阅读入口.html">阅读导航</a><details class="mobile-index"><summary>展开章节目录</summary></details><nav><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a class="current" href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">90 · 参考文献与资料索引</a></nav></aside><div class="reading"><main class="paper"><h1 id="故障模型覆盖率与测试质量">05 故障模型覆盖率与测试质量</h1>
+<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
+<p>本章说明测试究竟检测什么、为什么需要不同故障模型，以及怎样从原始故障分类重新计算覆盖率。读完后，应能够为一个小电路列出故障位置，手工生成固定故障和转换故障测试，并解释同一组向量在不同故障模型下的覆盖差异。</p>
+<h2 id="从物理缺陷到可观察错误">1. 从物理缺陷到可观察错误</h2>
+<h3 id="三个描述层次">1.1 三个描述层次</h3>
+<p><strong>物理缺陷</strong>描述器件实际发生的变化，例如金属连接断开、相邻导线形成电阻性连接、晶体管端子开路、接触电阻增大。<strong>故障模型</strong>把缺陷对电路的影响写成可计算的行为。<strong>失败响应</strong>是给定输入、时钟、电压和温度后，测试设备观察到的输出与预期结果之间的差异。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#s01">S01</a></p>
+<p>例如，金属开路可能使接收端长期保持零，也可能使接收端随泄漏、电容耦合和前一状态变化。第一种近似适合用固定为零模型，后一种情况需要时间或历史状态。选模型时，应说明它覆盖的行为条件。</p>
+<p>测试程序必须同时完成三个动作：</p>
+<ol type="1">
+<li><strong>激活故障。</strong> 让正常电路在故障位置产生与故障模型不同的值或转换。</li>
+<li><strong>传播差异。</strong> 控制后续逻辑，使差异到达某个可观察位置。</li>
+<li><strong>按正确时刻观察。</strong> 在响应稳定且比较有效的时刻读取引脚，或将差异捕获到扫描触发器后移出。</li>
+</ol>
+<p>以 AND 门输出固定为零为例，输入 <code>00</code>、<code>01</code>、<code>10</code> 时正常输出本来就是零，故障尚未激活；输入 <code>11</code> 时正常输出为一，才可能观察差异。如果后面还有一个 AND 门且其另一输入为零，差异会被遮蔽。</p>
+<h3 id="建模时应明确的输入">1.2 建模时应明确的输入</h3>
+<p>一个可重复的故障分析任务应给出：电路版本、单元库、故障位置、故障类型、允许的输入与状态、测试时钟、观察位置、未知响应处理规则。把这些内容写清楚，才能区分器件本身的不可测试性与测试条件限制。</p>
+<p>例如，某个内部故障只有 <code>test_mode=1</code> 时可观察。如果 ATPG 一直约束 <code>test_mode=0</code>，求解结论只适用于该模式。工程处理应检查模式选择及其功能要求，再决定是否增加合法测试模式。</p>
+<h2 id="常用故障模型及其时间要求">2. 常用故障模型及其时间要求</h2>
+<figure>
+<img src="../assets/09_fault_models.svg" alt="图9 故障模型与观察条件" />
+<figcaption aria-hidden="true">图9 故障模型与观察条件</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>模型</th>
+<th>建模对象</th>
+<th>典型激励</th>
+<th>主要观察条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>单固定故障，stuck-at</td>
+<td>节点或门输入固定为 0、1</td>
+<td>一个静态输入状态</td>
+<td>故障差异可传播到输出或扫描捕获点</td>
+</tr>
+<tr class="even">
+<td>转换故障，transition</td>
+<td>节点上升或下降转换过慢</td>
+<td>初始化状态和发起状态</td>
+<td>以规定捕获间隔观察旧值是否仍存在</td>
+</tr>
+<tr class="odd">
+<td>路径延迟故障，path delay</td>
+<td>指定路径的累计延迟异常</td>
+<td>沿选定路径传播转换</td>
+<td>路径敏化条件和捕获时刻成立</td>
+</tr>
+<tr class="even">
+<td>桥接故障，bridging</td>
+<td>两个网络之间的异常连接</td>
+<td>两个网络通常需取不同值</td>
+<td>电气作用与逻辑传播条件成立</td>
+</tr>
+<tr class="odd">
+<td>单元内部故障，cell-aware</td>
+<td>标准单元内部物理缺陷</td>
+<td>单元输入组合或输入转换序列</td>
+<td>缺陷特征模型给出的输出条件成立</td>
+</tr>
+<tr class="even">
+<td>条件固定故障，conditional stuck-at</td>
+<td>只在指定条件下出现固定行为</td>
+<td>同时满足条件和观察要求</td>
+<td>条件在所要求的周期内有效</td>
+</tr>
+<tr class="odd">
+<td>开路相关序列故障</td>
+<td>浮置节点、电荷保持等历史行为</td>
+<td>预充电或初始化后施加检测状态</td>
+<td>保存时间、泄漏与比较时刻符合模型</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些模型可以分别生成向量，也可以在统一测试流程中按优先级组合。固定故障模型计算成本较低，适合基础结构检查；延迟和单元内部模型补充其时间行为与器件细节。模型之间通常存在交叉检测，实际覆盖应通过对应模型的故障模拟计算。</p>
+<h2 id="统一四门电路与故障位置计数">3. 统一四门电路与故障位置计数</h2>
+<p>第 05 至第 07 章使用下列组合电路讨论算法：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>n</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><msub><mi>n</mi><mn>2</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>∨</mo><mi>c</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mo>⊕</mo><mi>d</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>∧</mo><mi>d</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+n_1 &amp;= a\land b, &amp; n_2 &amp;= n_1\lor c,\\
+y &amp;= n_2\oplus d, &amp; z &amp;= n_1\land d.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>输入顺序固定为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c,d)</annotation></semantics></math>，输出顺序固定为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y,z)</annotation></semantics></math>。四个输入和四个门输出构成八个干线位置：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>,</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\{a,b,c,d,n_1,n_2,y,z\}.
+</annotation></semantics></math></p>
+<p>每个位置有 <code>sa0</code>、<code>sa1</code> 两种模型，共 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">8\times2=16</annotation></semantics></math> 个干线故障。每个二输入门另有两个输入引脚，共八个门输入位置；若显式建模每个输入分支，则再增加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">8\times2=16</annotation></semantics></math> 个故障。本教程采用的未合并故障集合合计 32 个。</p>
+<p>程序中 <code>n2/pin0/sa0</code> 表示 OR 门 <code>n2</code> 的第零个输入，即来自 <code>n1</code> 的那条分支固定为零；<code>n1/sa0</code> 表示干线固定为零。将一条只有一个接收端的干线和对应接收引脚同时列入集合，可能产生等价条目。这种计数方式便于教学，合并方法见第 6 节。</p>
+<p>“单故障”表示一次故障模拟只注入一个目标。向量对多个目标的覆盖通过多次模拟合并统计。</p>
+<h2 id="固定故障的完整计算">4. 固定故障的完整计算</h2>
+<h3 id="检测-n1sa0">4.1 检测 <code>n1/sa0</code></h3>
+<p>激活条件为正常电路 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_1=1</annotation></semantics></math>，因此必须有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=b=1</annotation></semantics></math>。经 OR 门传播时，选择 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math>；再取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>，得到输入 <code>1100</code>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>信号</th>
+<th style="text-align: right;">正常电路</th>
+<th style="text-align: right;"><code>n1/sa0</code> 电路</th>
+<th>计算说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,c,d</annotation></semantics></math></td>
+<td style="text-align: right;">1,1,0,0</td>
+<td style="text-align: right;">1,1,0,0</td>
+<td>两个电路共享外部输入</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>故障在此处被激活</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math> 保留差异</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math> 异或后差异仍存在</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math> 遮蔽此观察路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>输出分别为 <code>10</code> 和 <code>00</code>，因此向量检测该故障。若改为 <code>1101</code>，正常输出为 <code>01</code>、故障输出为 <code>10</code>，两个输出都发生差异。</p>
+<p>把条件写成公式，可得到这个目标的<strong>全部检测条件</strong>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mo>∨</mo><mspace width="0.222em"></mspace><mi>d</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a=1,\quad b=1,\quad(c=0\ \lor\ d=1).
+</annotation></semantics></math></p>
+<p>原因是差异可以经 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math> 到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>，也可以经 AND 门到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>。完整检测集合为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mi>/</mi><mi>s</mi><mi>a</mi><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1100</mn><mo>,</mo><mn>1101</mn><mo>,</mo><mn>1111</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(n_1/sa0)=\{1100,1101,1111\}.
+</annotation></semantics></math></p>
+<p>这三个输入由随文程序对全部 16 个输入组合逐一检查得到。</p>
+<h3 id="干线故障与分支故障的区别">4.2 干线故障与分支故障的区别</h3>
+<p>取输入 <code>1111</code>。正常电路中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_1=1,n_2=1,y=0,z=1</annotation></semantics></math>。</p>
+<ul>
+<li>注入 <code>n1/sa0</code> 时，OR 门因 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math> 保持输出一，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> 保持零；另一条路径中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn><mo>∧</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0\land1=0</annotation></semantics></math>，因此输出从 <code>01</code> 变为 <code>00</code>。</li>
+<li>注入 <code>n2/pin0/sa0</code> 时，仅 OR 门接收到的 <code>n1</code> 变成零；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>∨</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_2=0\lor1=1</annotation></semantics></math>，而 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> 仍接收正常干线值一。输出仍为 <code>01</code>。</li>
+</ul>
+<p>同一个输入可以检测干线故障，却无法检测该分支故障。完整目标描述必须保留门输入位置，尤其是在一个网络有多个接收端时。</p>
+<h3 id="输出遮蔽的工程表现">4.3 输出遮蔽的工程表现</h3>
+<p>某个故障迟迟没有检测向量时，可沿可观察方向检查控制值。例如，OR 门的旁路输入是否被模式约束为一，输出多路选择器是否始终选择另一输入，接收扫描触发器是否因复位而保持零，比较端是否被屏蔽。每项检查都对应一个实际的传播条件，适合逐项验证。</p>
+<h2 id="从检测集合理解可测试性">5. 从检测集合理解可测试性</h2>
+<p>令合法输入集合为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>，正常和故障响应分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C(x)</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_f(x)</annotation></semantics></math>，定义：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>L</mi><mo>∣</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>C</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(f)=\{x\in L\mid C(x)\ne C_f(x)\}.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(f)</annotation></semantics></math> 非空时，至少存在一个合法检测输入。对于组合电路，可以穷举所有输入，也可以使用结构搜索或 SAT 求解。对于有状态电路，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 应扩展为输入序列和初始状态条件。</p>
+<p>必须区分以下计算结果：</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>结果</th>
+<th>实际含义</th>
+<th>后续处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>已检测</td>
+<td>已找到输入，并由故障模拟确认差异</td>
+<td>记录向量、观察位置和检测次数</td>
+</tr>
+<tr class="even">
+<td>已证明不可测试</td>
+<td>完整搜索或形式化求解证明当前模型内 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">T(f)=\varnothing</annotation></semantics></math></td>
+<td>保存模型条件，检查是否属于设计冗余或模式限制</td>
+</tr>
+<tr class="odd">
+<td>搜索中止</td>
+<td>时间、回溯或存储资源达到限制</td>
+<td>提高求解预算、改变算法或进一步改善可测试性</td>
+</tr>
+<tr class="even">
+<td>未完成分析</td>
+<td>尚未运行到该目标，或数据不完整</td>
+<td>继续计算并保持独立分类</td>
+</tr>
+</tbody>
+</table></div>
+<p>搜索资源耗尽的故障应保留在未检测部分。对于修改模式约束后重新计算的结果，应同时给出模式变化和故障分类变化。</p>
+<h2 id="故障等价与支配关系">6. 故障等价与支配关系</h2>
+<h3 id="用一个-and-门手算等价类">6.1 用一个 AND 门手算等价类</h3>
+<p>考虑 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=a\land b</annotation></semantics></math>，只列三个干线的六个固定故障：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>故障</th>
+<th>完整检测集合</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>a/sa0</code></td>
+<td><code>11</code></td>
+</tr>
+<tr class="even">
+<td><code>b/sa0</code></td>
+<td><code>11</code></td>
+</tr>
+<tr class="odd">
+<td><code>y/sa0</code></td>
+<td><code>11</code></td>
+</tr>
+<tr class="even">
+<td><code>a/sa1</code></td>
+<td><code>01</code></td>
+</tr>
+<tr class="odd">
+<td><code>b/sa1</code></td>
+<td><code>10</code></td>
+</tr>
+<tr class="even">
+<td><code>y/sa1</code></td>
+<td><code>00</code>、<code>01</code>、<code>10</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>前三个故障的检测集合相同，可以用一个代表处理检测覆盖。对这个单输出电路，它们的完整故障输出函数也相同。</p>
+<p>对于多输出电路，仅记录每条向量是否失败，会省略差异出现在何处。两个故障可能由完全相同的一组向量检测，却在不同输出产生错误。诊断分析需要保存更细致的输出响应。随文四门电路的 32 个故障按检测集合分为 16 类，按全部输入下的完整错误响应分为 18 类，计算方法见第 11 章。</p>
+<h3 id="用集合包含关系明确删减方向">6.2 用集合包含关系明确删减方向</h3>
+<p>若：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊆</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+T(f_1)\subseteq T(f_2),
+</annotation></semantics></math></p>
+<p>则检测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>1</mn></msub><annotation encoding="application/x-tex">f_1</annotation></semantics></math> 的任何输入都检测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>2</mn></msub><annotation encoding="application/x-tex">f_2</annotation></semantics></math>。因此，为减少 ATPG 目标，可以保留检测条件更严格的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>1</mn></msub><annotation encoding="application/x-tex">f_1</annotation></semantics></math>，并删去被它同时覆盖的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>2</mn></msub><annotation encoding="application/x-tex">f_2</annotation></semantics></math>。按常见命名，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>2</mn></msub><annotation encoding="application/x-tex">f_2</annotation></semantics></math> 支配 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>1</mn></msub><annotation encoding="application/x-tex">f_1</annotation></semantics></math>；实际实现时直接检查集合包含方向最清楚。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#b08">B08</a></p>
+<p>在 AND 门例子中：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><mi>s</mi><mi>a</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>01</mn><mo stretchy="false" form="postfix">}</mo><mo>⊂</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mi>/</mi><mi>s</mi><mi>a</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>00</mn><mo>,</mo><mn>01</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(a/sa1)=\{01\}\subset T(y/sa1)=\{00,01,10\}.
+</annotation></semantics></math></p>
+<p>为 <code>a/sa1</code> 生成 <code>01</code> 会同时覆盖 <code>y/sa1</code>。单独为 <code>y/sa1</code> 选 <code>00</code>，则无法覆盖 <code>a/sa1</code>。同理，为 <code>b/sa1</code> 生成 <code>10</code> 可覆盖 <code>y/sa1</code>。</p>
+<p>删减后可以只生成 <code>11</code>、<code>01</code>、<code>10</code> 三条向量，再对原始六个故障执行模拟。这样既减少生成工作，也保持原始故障集合的覆盖统计。</p>
+<h3 id="合并后的权重恢复">6.3 合并后的权重恢复</h3>
+<p>假设三个代表分别代表 5、3、2 个原始故障，只检测了第一个和第三个代表。代表覆盖率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn><mo>=</mo><mn>66.67</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/3=66.67\%</annotation></semantics></math>，原始故障覆盖率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>10</mn><mo>=</mo><mn>70</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">(5+2)/10=70\%</annotation></semantics></math>。</p>
+<p>使用合并结果计算原始覆盖率时，要累加每个已检测代表所代表的原始故障数量。若故障具有不同物理权重，则另行报告加权指标，并写出权重来源。</p>
+<h2 id="转换故障为什么需要两个状态">7. 转换故障为什么需要两个状态</h2>
+<h3 id="初始化发起与捕获">7.1 初始化、发起与捕获</h3>
+<p>上升转换故障要求目标节点先为零，然后正常情况下应变成一；在捕获时刻，故障模型使它仍表现为旧值零。下降转换故障采用相反方向。</p>
+<p>对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">n_1=a\land b</annotation></semantics></math> 的上升转换，选择：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>0100</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mn>1100</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V_1=0100,\qquad V_2=1100.
+</annotation></semantics></math></p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,c,d</annotation></semantics></math></th>
+<th style="text-align: right;">正常 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math></th>
+<th style="text-align: right;">正常 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>初始化</td>
+<td>0,1,0,0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>建立旧值</td>
+</tr>
+<tr class="even">
+<td>发起后</td>
+<td>1,1,0,0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>发起 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math> 的上升转换</td>
+</tr>
+<tr class="odd">
+<td>规定捕获时刻</td>
+<td>保持第二状态的传播条件</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>若故障值仍为零，则捕获错误零</td>
+</tr>
+</tbody>
+</table></div>
+<p>旁路输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math> 保持稳定，使转换能够经 OR 和 XOR 到达 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>。如果捕获过晚，慢转换可能已经完成；如果捕获过早，健康电路也可能尚未稳定。因此，向量和捕获间隔共同定义测试条件。</p>
+<h3 id="两个状态怎样产生">7.2 两个状态怎样产生</h3>
+<p>Launch-on-Capture 使用功能捕获产生第二状态；Launch-on-Shift 使用最后一次移位产生发起转换。两种方式的状态关系不同。前者要求第二状态满足功能状态转移，后者要求它满足扫描链移位关系。生成双向量时要将相应关系加入求解，第 03 章给出时钟和控制信号的数值例子。</p>
+<p>在全扫描电路中，第一状态常可由扫描直接装入；第二状态仍受上述发起机制限制。仅检查两个静态向量各自合法，还不足以描述完整的转换测试序列。</p>
+<h2 id="路径延迟与小延迟缺陷的数值例子">8. 路径延迟与小延迟缺陷的数值例子</h2>
+<h3 id="可用传播时间">8.1 可用传播时间</h3>
+<p>设时钟周期为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1.00</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">T=1.00\,\mathrm{ns}</annotation></semantics></math>，发起触发器的时钟到输出延迟为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.08</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">0.08\,\mathrm{ns}</annotation></semantics></math>，接收触发器建立时间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.07</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">0.07\,\mathrm{ns}</annotation></semantics></math>，其他时钟不确定量合计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">0.05\,\mathrm{ns}</annotation></semantics></math>。在本例的单周期、同频捕获条件下，组合逻辑可用时间为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow></msub><mo>=</mo><mn>1.00</mn><mo>−</mo><mn>0.08</mn><mo>−</mo><mn>0.07</mn><mo>−</mo><mn>0.05</mn><mo>=</mo><mn>0.80</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_{\mathrm{data}}=1.00-0.08-0.07-0.05=0.80\,\mathrm{ns}.
+</annotation></semantics></math></p>
+<p>下面比较同一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.12</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">0.12\,\mathrm{ns}</annotation></semantics></math> 延迟增量位于两条可观察路径时的情况：</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>路径</th>
+<th style="text-align: right;">健康组合延迟</th>
+<th style="text-align: right;">增加缺陷延迟后</th>
+<th>与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.80</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">0.80\,\mathrm{ns}</annotation></semantics></math> 比较</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>较慢路径</td>
+<td style="text-align: right;">0.72 ns</td>
+<td style="text-align: right;">0.84 ns</td>
+<td>超出 0.04 ns，可产生捕获错误</td>
+</tr>
+<tr class="even">
+<td>较快路径</td>
+<td style="text-align: right;">0.30 ns</td>
+<td style="text-align: right;">0.42 ns</td>
+<td>尚有 0.38 ns 余量，此捕获条件下可能通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此，小延迟测试需要考虑选中的传播路径及其时间余量。同一内部节点可沿不同路径到达扫描触发器，路径选择会改变测试灵敏度。</p>
+<h3 id="敏化条件">8.2 敏化条件</h3>
+<p>对一条经过 AND 门的上升转换路径，把另一输入稳定为一，可以让目标输入的上升传播到输出；经过 OR 门时，常采用另一输入稳定为零。在本章的简单门模型中，这些稳定非控制值构成便于手算的充分条件。</p>
+<p>重汇合、多条同时转换路径以及毛刺会使分析更复杂。实际路径测试应使用与目标故障模型一致的静态或动态敏化条件，并结合延迟注释检查发起与捕获。为路径选择加入实际时序信息，可以优先测试更接近捕获限制的传播条件。</p>
+<h3 id="工程上的模型组合">8.3 工程上的模型组合</h3>
+<p>固定故障测试适合验证基本逻辑连通与控制观察能力；转换故障覆盖大量局部转换行为；路径和小延迟测试进一步关注特定时间余量。设计报告宜分别列出各模型的故障数、已检测数、向量数和捕获条件，便于选择合理的测试组合。</p>
+<h2 id="桥接开路和单元内部模型">9. 桥接、开路和单元内部模型</h2>
+<h3 id="桥接算例">9.1 桥接算例</h3>
+<p>设正常电路观察 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>p</mi><mo>⊕</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">y=p\oplus q</annotation></semantics></math>。输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=1,q=0</annotation></semantics></math> 时，正常 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math>。</p>
+<ul>
+<li>有线与模型把两个受影响值都近似成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∧</mo><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p\land q=0</annotation></semantics></math>，故障输出为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>⊕</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0\oplus0=0</annotation></semantics></math>。</li>
+<li>有线或模型把两个值都近似成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∨</mo><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\lor q=1</annotation></semantics></math>，故障输出为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⊕</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1\oplus1=0</annotation></semantics></math>。</li>
+</ul>
+<p>同一向量检测两种模型，但单独观察 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> 无法区分它们。若还能观察受影响的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>，两种模型分别给出零和一，就增加了诊断信息。</p>
+<p>实际桥接可能具有有限电阻，电平由驱动能力、输入阈值和电压决定。建模时可根据候选相邻网络与电气分析选择条件；只有二值近似充分时，才直接使用有线与或有线或模型。</p>
+<h3 id="开路的状态记忆例子">9.2 开路的状态记忆例子</h3>
+<p>考虑一个输出原本应由下拉通路拉低的单元，下拉通路中的开路使输出暂时保存电荷。一个教学模型可以写成：预先将输出置一，在检测输入到达后，正常输出变零，故障输出在指定比较时间内仍为一。</p>
+<p>它包含两个关键参数：初始化输入，以及从发起到比较的间隔。若初始输出已经为零，故障输出可能恰好与预期相同。实际单元模型的保存时间与电气行为，需要通过晶体管级仿真或测量给出。</p>
+<h3 id="条件固定故障的完整真值表">9.3 条件固定故障的完整真值表</h3>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=a\land b</annotation></semantics></math> 构造一个条件模型：仅当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=0,b=1</annotation></semantics></math> 时输出异常为一，其他输入下保持正常函数。这是用于解释建模方法的假设缺陷。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math></th>
+<th style="text-align: right;">正常输出</th>
+<th style="text-align: right;">无条件 <code>y/sa1</code></th>
+<th style="text-align: right;">条件故障输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>普通 <code>y/sa1</code> 的测试集合为 <code>00,01,10</code>，条件故障只有 <code>01</code> 可检测。若已有固定故障向量只使用 <code>00</code> 检测 <code>y/sa1</code>，还需增加合适的条件激励。</p>
+<p>令条件 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mo>¬</mo><mi>a</mi><mo>∧</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">E=\neg a\land b</annotation></semantics></math>，故障行为可写为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>f</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>E</mi><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>a</mi><mo>∧</mo><mi>b</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>E</mi><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+y_f=\begin{cases}1,&amp;E=1,\\a\land b,&amp;E=0.\end{cases}
+</annotation></semantics></math></p>
+<p>这样的布尔描述可进一步编码成多路选择器或 SAT 条件，便于调用数字故障模拟与生成方法。实际条件来自单元内部缺陷分析，不能只凭正常单元真值表猜测。</p>
+<h3 id="单元感知模型生成流程">9.4 单元感知模型生成流程</h3>
+<p>通常先从单元版图和晶体管网表提取候选缺陷，在不同输入、转换和电气条件下进行仿真，再把引起异常输出的条件整理成数字测试模型。芯片级 ATPG 随后负责在整个电路中建立这些单元输入条件，并将异常传到观察端。模型生成、芯片级求解和制造执行是三个不同计算阶段。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#b09">B09</a></p>
+<h2 id="覆盖率的分母与分类计算">10. 覆盖率的分母与分类计算</h2>
+<h3 id="明确本章使用的两个指标">10.1 明确本章使用的两个指标</h3>
+<p>设原始目标集合为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>，已检测集合为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>，在指定合法测试条件下被证明不可测试的集合为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>。本章定义：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{all}}=\frac{|D|}{|F|},\qquad
+C_{\mathrm{testable}}=\frac{|D|}{|F|-|U|}.
+</annotation></semantics></math></p>
+<p>工具中的 fault coverage、test coverage 等名称应根据具体报告定义解释。对于可能检测、随机检测、等价故障和故障合并的权重，宜给出计算式或原始分类数量。</p>
+<h3 id="一万故障的手算例子">10.2 一万故障的手算例子</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>分类</th>
+<th style="text-align: right;">数量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>已检测</td>
+<td style="text-align: right;">9600</td>
+</tr>
+<tr class="even">
+<td>逻辑冗余且已证明不可测试</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr class="odd">
+<td>在所列合法模式下已证明不可测试</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td>达到搜索资源限制</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td>其他尚未检测目标</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td>合计</td>
+<td style="text-align: right;">10000</td>
+</tr>
+</tbody>
+</table></div>
+<p>于是：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mn>9600</mn><mi>/</mi><mn>10000</mn><mo>=</mo><mn>96.00</mn><mi>%</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{all}}=9600/10000=96.00\%,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mn>9600</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>10000</mn><mo>−</mo><mn>160</mn><mo>−</mo><mn>40</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>97.9592</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{testable}}=9600/(10000-160-40)
+\approx97.9592\%.
+</annotation></semantics></math></p>
+<p>若继续求解检测了其中 90 个资源受限目标，其余条件不变，则两个指标分别变为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9690</mn><mi>/</mi><mn>10000</mn><mo>=</mo><mn>96.90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">9690/10000=96.90\%</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9690</mn><mi>/</mi><mn>9800</mn><mo>≈</mo><mn>98.8776</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">9690/9800\approx98.8776\%</annotation></semantics></math>。这直接反映检测数量增加。</p>
+<p>若只更改分类，把尚未证明的 120 个资源受限目标从分母移除，数值也会变化，但对应的检测结果没有增加。报告分类应由求解结果和模式条件决定。</p>
+<h3 id="跨版本比较">10.3 跨版本比较</h3>
+<p>加入测试点或修改电路后，新增逻辑也可能带来新故障。推荐同时保存两个统计集合：原始功能逻辑目标，以及修改后整个设计的目标。前者便于分析原有问题改善多少，后者反映新设计需要承担的完整测试任务。</p>
+<p>对于更换标准单元库、改变故障合并方法或增加故障模型的实验，也应重新列出分母。这样可以在测试更加严格时正确解释覆盖率的变化。</p>
+<h2 id="多次检测与激励多样性">11. 多次检测与激励多样性</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 次检测要求每个目标至少具有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 个满足规定差异条件的测试。最简单的条件是使用不同二进制输入；进一步的规则可以要求不同传播路径、不同邻近输入背景或不同捕获条件。</p>
+<p>对本章 <code>n1/sa0</code>，全部不同检测输入只有 <code>1100</code>、<code>1101</code>、<code>1111</code> 三个。因此在四输入静态模型中，要求四个不同输入检测该故障不可实现。</p>
+<p>这三条输入还体现了传播多样性：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> 是否出错</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> 是否出错</th>
+<th>观察特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1100</td>
+<td>是</td>
+<td>否</td>
+<td>通过 OR、XOR 路径</td>
+</tr>
+<tr class="even">
+<td>1101</td>
+<td>是</td>
+<td>是</td>
+<td>两个输出均有差异</td>
+</tr>
+<tr class="odd">
+<td>1111</td>
+<td>否</td>
+<td>是</td>
+<td>OR 路径被 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math> 遮蔽，只经 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> 观察</td>
+</tr>
+</tbody>
+</table></div>
+<p>若目标是扩大物理缺陷的激励条件，可以在这些不同背景下进一步模拟更细致的缺陷模型。重复应用同一条输入适合检查间歇失败或稳定性，其计数应与不同激励条件下的多次检测分开记录。</p>
+<h2 id="测试质量还需要哪些指标">12. 测试质量还需要哪些指标</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>计算或记录内容</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>结构覆盖</td>
+<td>各模型的已检测数与目标数</td>
+<td>检查模型目标完成程度</td>
+</tr>
+<tr class="even">
+<td>测试数据量</td>
+<td>输入、输出、屏蔽和控制数据的实际总位数</td>
+<td>估计测试机存储与传输需求</td>
+</tr>
+<tr class="odd">
+<td>测试时间</td>
+<td>装入、捕获、卸出、配置和等待时间</td>
+<td>评价制造成本</td>
+</tr>
+<tr class="even">
+<td>捕获条件</td>
+<td>频率、电压、温度、时钟模式</td>
+<td>解释时间相关缺陷灵敏度</td>
+</tr>
+<tr class="odd">
+<td>诊断分辨能力</td>
+<td>候选数量、等价类、失败响应区分度</td>
+<td>评价失败分析能力</td>
+</tr>
+<tr class="even">
+<td>制造统计</td>
+<td>按产品、批次和复测方法记录的缺陷结果</td>
+<td>评价实际出货质量</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，在一个明确抽样方法下，对 100000 颗已通过测试的器件进行补充检测，确认其中 20 颗存在目标缺陷，则该样本的缺陷比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>100000</mn><mo>=</mo><mn>200</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">20/100000=200\times10^{-6}</annotation></semantics></math>。这个计算依赖实际样本和缺陷确认，结构覆盖率本身没有提供其中的缺陷发生概率。</p>
+<p>测试质量提升可以表现为检测了更多故障、降低时间相关缺陷逃逸、获得更好的诊断信息，或在保持同样质量时减少执行时间。报告应说明优化目标及其相应测量方法。</p>
+<h2 id="至-2026-年研究补充">13. 2025 至 2026 年研究补充</h2>
+<h3 id="在模拟前处理单元内部缺陷等价关系">13.1 在模拟前处理单元内部缺陷等价关系</h3>
+<p>Khoshzaban 等在 VTS 2026 的工作研究单元内部缺陷与功能故障的等价预处理，利用结构与传播规则减少需要电气表征的候选，并保留诊断对应信息。作者机构提供正式摘要和接受稿入口，DOI 为 <code>10.1109/VTS69484.2026.11563207</code>。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#b01">B01</a></p>
+<p>与第 6 节的联系在于：先证明某些候选具有可替代的测试行为，再减少重复计算。阅读这类方法时，应检查等价关系使用了哪些输入、时间和电气条件，以及处理后的候选如何恢复到原始缺陷统计。</p>
+<h3 id="自动建立条件固定故障模型">13.2 自动建立条件固定故障模型</h3>
+<p>LATS 2026 的 <em>Automatic Enhancement of Cell Models to Enable Conditional Stuck-at Fault Simulation and Pattern Generation</em> 讨论自动增强单元模型，以支持条件固定故障模拟和向量生成；正式作者记录给出 DOI <code>10.1109/LATS70329.2026.11480285</code>。本教程依据机构出版记录介绍研究对象，算法细节以论文原文为准。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#b02">B02</a></p>
+<p>第 9 节的四行真值表可以作为理解这类模型的起点：首先写清异常条件，再把条件加入数字求解。随后可检查同一条件在门级模型、故障模拟和向量文件中是否一致。</p>
+<h2 id="工程应用与练习">14. 工程应用与练习</h2>
+<h3 id="覆盖率分析的执行顺序">14.1 覆盖率分析的执行顺序</h3>
+<p>先读取故障分类数量与计算式，检查扫描模式、时钟、复位和未知值来源；然后抽取代表性未检测目标，查看激活条件及传播阻塞位置。对于求解中止目标，可尝试更充分的搜索或 SAT；对于结构性不可控制、不可观察问题，可检查测试点和模式选择。修改后对原始目标与新设计目标分别执行故障模拟，并重新统计数据量和测试时间。</p>
+<h3 id="练习与答案">14.2 练习与答案</h3>
+<p><strong>练习 1：</strong> 对 AND 门 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=a\land b</annotation></semantics></math>，向量 <code>10</code> 检测哪些干线固定故障？</p>
+<p><strong>答案：</strong> 正常输出为零。<code>b/sa1</code> 使输出为一，<code>y/sa1</code> 直接使输出为一；其余四个故障不改变输出。因此检测集合为这两个目标。</p>
+<p><strong>练习 2：</strong> 四门电路的 <code>1110</code> 能否检测 <code>n1/sa0</code>？</p>
+<p><strong>答案：</strong> 正常和故障 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math> 都因 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math> 为一，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math> 使正常和故障 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> 都为零，因此两个输出均无差异。检测条件 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn><mo>∨</mo><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=0\lor d=1</annotation></semantics></math> 在此输入下不成立。</p>
+<p><strong>练习 3：</strong> 总故障 5000 个，检测 4800 个，证明不可测试 100 个，资源受限 60 个，其余 40 个未检测，计算本章两个覆盖指标。</p>
+<p><strong>答案：</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mn>4800</mn><mi>/</mi><mn>5000</mn><mo>=</mo><mn>96</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">C_{\mathrm{all}}=4800/5000=96\%</annotation></semantics></math>；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mn>4800</mn><mi>/</mi><mn>4900</mn><mo>≈</mo><mn>97.9592</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">C_{\mathrm{testable}}=4800/4900\approx97.9592\%</annotation></semantics></math>。</p>
+<p><strong>练习 4：</strong> 较慢路径延迟为 0.72 ns，可用组合时间为 0.80 ns。缺陷增加 0.06 ns 和 0.12 ns 时，本例的捕获结果如何？</p>
+<p><strong>答案：</strong> 前者为 0.78 ns，尚未超过可用时间；后者为 0.84 ns，超出 0.04 ns。计算以本章给出的时间参数和路径敏化条件为前提。</p>
+<p><strong>练习 5：</strong> 第 9 节条件故障能否由 <code>00</code> 检测？应选择什么输入？</p>
+<p><strong>答案：</strong> <code>00</code> 不满足异常条件，正常与故障输出均为零；应使用 <code>01</code>，此时正常输出为零、故障输出为一。</p>
+<p>本章计算可运行 <code>python src/examples_algorithms.py</code>，结果保存在 <code>checks/algorithms_results.json</code>；程序检查故障集合、等价关系、条件真值表和覆盖率数值。</p>
 <hr />
 <p><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">上一篇</a> · <a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">下一篇</a></p>
-<div class="footer">资料检索截止：2026-10-17。此页为 Markdown 的离线阅读副本；编辑后需重新生成。图示、算例模型与论文证据范围分别说明。</div></main></div></body></html>
+<div class="footer">资料检索截止：2026-11-19。公式使用原生 MathML，图片与公式均可离线阅读。教学算例的运行方式见第 14 章。</div></main></div></body></html>

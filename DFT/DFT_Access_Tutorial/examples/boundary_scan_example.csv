@@ -1,0 +1,5 @@
+drive,stuck_at_0,capture,mismatch
+0,False,0,False
+0,True,0,False
+1,False,1,False
+1,True,0,True

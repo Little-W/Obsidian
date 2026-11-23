@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-18",
+  "date": "2026-11-19",
   "scope": "Specified digital memory and fault models, sequence counts, access trace exports, search examples, local documentation consistency, formula conversion and figure geometry.",
   "march": {
     "sequence_count": 21,
@@ -59,18 +59,18 @@
   },
   "documents": {
     "markdown_documents": 17,
-    "reference_count": 90,
+    "numbered_chapters": 16,
+    "reference_count": 105,
     "svg_count": 54,
-    "math_expressions": 527,
-    "passed": true,
-    "numbered_chapters": 16
+    "math_expressions": 535,
+    "passed": true
   },
   "mathjax": {
     "engine": "MathJax full",
     "version": "3.2.2",
-    "total": 527,
+    "total": 535,
     "display": 94,
-    "inline": 433,
+    "inline": 441,
     "errors": [],
     "passed": true,
     "scope": "Offline TeX-to-SVG conversion; not an Obsidian UI test."
@@ -78,7 +78,7 @@
   "html": {
     "scope": "Static HTML file, fragment and image references; duplicate identifiers and rendered-math markers. Browser layout checks are a separate command.",
     "pages": 21,
-    "local_links": 1564,
+    "local_links": 1699,
     "export_hash_checks": 36,
     "passed": true,
     "errors": []
@@ -124,5 +124,19 @@
     "html_regenerated": true,
     "passed": true,
     "details": "checks/run_checks_results.json"
+  },
+  "march_backgrounds": {
+    "chapters": [
+      "03",
+      "04",
+      "05",
+      "08",
+      "11"
+    ],
+    "source_index": "90_参考文献与研究进展索引.md",
+    "algorithm_index": "14_故障模型与测试序列索引.md",
+    "background_reference_identifiers": 15,
+    "worked_examples_checked": 23,
+    "passed": true
   }
 }

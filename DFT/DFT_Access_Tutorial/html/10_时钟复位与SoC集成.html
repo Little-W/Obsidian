@@ -1,0 +1,265 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10_时钟复位与SoC集成</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="时钟复位与soc集成">10 时钟、复位与SoC集成</h1>
+<p><a href="09_MBIST_LBIST与边界扫描综合控制.html">上一章：MBIST、LBIST与边界扫描综合控制</a> · <a href="../阅读入口.html">文档入口</a> · <a href="11_验证工具流程与可运行算例.html">下一章：验证工具流程与可运行算例</a></p>
+<h2 id="学习目标">1. 学习目标</h2>
+<p>本章讨论测试访问结构与SoC其他电路相连时需要处理的问题：时钟频率不同、测试资源独占、复位范围不同、结果跨时钟传送、低功耗状态以及中途终止。先修知识包括触发器、同步电路和第09章的BIST控制过程。</p>
+<p>串行移位结束后，目标仪器通常还需要接收请求、执行测试并产生结果。设计者需要为这几个阶段分别规定完成条件。IEEE1687描述仪器访问接口与网络；仪器自身的行为和与被测对象之间的操作关系由仪器设计确定。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h2 id="区分四类时钟">2. 区分四类时钟</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>时钟</th>
+<th>驱动对象</th>
+<th>典型作用</th>
+<th>设计时检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TCK</code></td>
+<td>TAP、IR、所选扫描访问结构</td>
+<td>传送指令、配置与状态</td>
+<td>外部频率、占空比、输入建立保持时间和TDO输出时间</td>
+</tr>
+<tr class="even">
+<td><code>WRCK</code></td>
+<td>IEEE1500封装串行接口</td>
+<td>执行封装Capture、Shift、Update</td>
+<td>与TAP控制关系、上升沿/下降沿操作和实际WSP模式</td>
+</tr>
+<tr class="odd">
+<td><code>mbist_clk</code></td>
+<td>MBIST算法执行器及相关存储器接口</td>
+<td>执行读写、比较和记录</td>
+<td>存储器时序、读延迟、访问节拍、完成时刻</td>
+</tr>
+<tr class="even">
+<td><code>lbist_shift_clk</code>、捕获时钟</td>
+<td>LBIST扫描通道和被测逻辑</td>
+<td>移入状态、按要求捕获、压缩响应</td>
+<td>移位/捕获切换、脉冲数量、时钟域关系和功率</td>
+</tr>
+</tbody>
+</table>
+<p>某些实现可共享这些时钟源，另一些实现使用独立时钟。电路文档应明确说明选择关系。片上时钟控制器（On-Chip Clock Controller，OCC）常用于安排测试所需的时钟脉冲；其具体控制、脉冲数量和使能操作需要与目标逻辑的测试方法一致。LBIST公开实现资料给出了扫描、捕获和时钟配置的配合方式。<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<h3 id="tck暂停时应该发生什么">2.1 TCK暂停时应该发生什么</h3>
+<p>TAP暂停移位或主机停止提供TCK时，访问寄存器保持其数字状态。独立运行的MBIST/LBIST能否继续执行，应检查三个条件：执行时钟仍然存在，必要配置已被接受，当前网络选择或测试模式不会关闭执行器。满足这些条件时，自测试可以继续；否则主机需要按照IP规定保持相应控制和时钟。</p>
+<p>同样，<code>Run-Test/Idle</code> 是TAP状态名称。某个BIST是否在该状态执行、需要多少周期，应由当前指令和仪器过程规定。软件不应仅依据该状态的名称推测测试已经开始或完成。</p>
+<h2 id="单周期启动信号的跨时钟问题">3. 单周期启动信号的跨时钟问题</h2>
+<p>设TCK为10 MHz，目标执行时钟为3 MHz。如果在TCK域产生一个持续100 ns的启动脉冲，目标时钟的相邻有效沿相隔约333 ns，某些相位关系下可能完全未采到该脉冲。提高同步器级数只改变采样处理方式，脉冲保持时间和事件传递方法仍需正确设计。</p>
+<p>一种常用方法是使用<strong>请求与确认握手</strong>。主机写入稳定配置后，改变请求状态；目标域检测到同步后的请求变化，锁存配置并返回确认。发送端收到确认后才允许发送下一次请求。多位数据通过稳定保持和有效控制信号一起传送，或者采用异步FIFO。厂商跨时钟库提供了类似的完整握手总线同步结构。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<figure>
+<img src="../assets/svg/19_cdc_handshake.svg" alt="图19：稳定配置与翻转请求跨时钟传送" />
+<figcaption aria-hidden="true">图19：稳定配置与翻转请求跨时钟传送</figcaption>
+</figure>
+<p><em>图19 请求和确认分别经过目标时钟域的同步器。配置数据保持稳定，接收端在确认有效请求后整体采集。图示为本教程采用的翻转握手结构，具体同步器级数与物理约束按实现要求选择。</em></p>
+<h3 id="翻转请求的逐步行为">3.1 翻转请求的逐步行为</h3>
+<ol type="1">
+<li>初始 <code>req=ack=0</code>，表示没有待处理请求。</li>
+<li>TCK域保存本次配置，将 <code>req</code> 从0变为1。</li>
+<li>执行域同步 <code>req</code>；当同步值与已处理值不同，接收本次请求并整体采集配置。</li>
+<li>执行域把 <code>ack</code> 更新为1；TCK域同步并观察到确认。</li>
+<li>下一次请求把 <code>req</code> 从1变为0，采用相同过程。</li>
+</ol>
+<p>请求值本身代表交替的事件编号。重复写入同一值不会产生新的事件。复位时必须使两端对已处理请求的初始认识一致，否则复位释放后可能把初始差异当作新请求。</p>
+<h3 id="多位配置的采集条件">3.2 多位配置的采集条件</h3>
+<p>配置总线在请求发出前已经存入源域寄存器，并保持至确认返回。接收端使用同步后的控制信号使能本地配置寄存器，在适当时刻整体采集。实现时还需要约束数据路径延迟、确认同步器结构和检查源域保持时间。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>将每个配置位分别经过同步器并直接组合使用，可能使接收端在过渡期间看到不同次配置的位。对于需要整体一致的算法编号、地址范围、种子和图案数量，应使用上述整体传送方法。</p>
+<p>配套 <code>ToggleHandshake</code> 类以两个独立时钟事件序列模拟请求和确认，检查不同频率比例下每个请求只接收一次。亚稳态概率、实现工艺和物理路径时序属于硬件实现分析范围，数字模型用于检查事件及数据保持规则。</p>
+<h2 id="让完成状态与多位结果对应同一次运行">4. 让完成状态与多位结果对应同一次运行</h2>
+<p>一个仪器可能同时返回 <code>done</code>、32位签名和64位失效地址。读取结果时需要保持三者属于同一次测试。可采用以下过程：</p>
+<ol type="1">
+<li>执行域完成最后一个响应的处理。</li>
+<li>将状态、签名、地址和运行序号存入结果寄存器。</li>
+<li>结果寄存器保持不变，再发送结果有效通知。</li>
+<li>访问域接收通知后捕获一组稳定结果，随后通过扫描移出。</li>
+<li>外部确认已读取，或按接口规定清除结果，之后才允许覆盖。</li>
+</ol>
+<p>如果还要查询运行中的计数器，可增加显式快照请求：访问域提出请求，执行域保存计数和相关状态，再返回快照完成通知。Capture-DR应捕获已经稳定的快照。多位异步结果的整体传送可采用与配置总线相同的握手或FIFO原则。<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<h3 id="粘滞状态的使用">4.1 粘滞状态的使用</h3>
+<p><code>done</code>或<code>fail</code>采用保持型状态时，主机即使查询间隔较长也能读到结果。该状态需要明确清除条件。本教程选择空闲时响应清除请求，并在新的运行开始时建立新的完成状态。</p>
+<p>对于首次失败地址，还应规定结果是否有效。例如本例仅在<code>fail=1</code>时使用<code>FAIL_ADDR</code>。如果需要保存多条失败记录，应进一步定义容量、溢出位和读取顺序，避免把记录不足解释为只发生了少量故障。</p>
+<h2 id="复位按对象分别定义">5. 复位按对象分别定义</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>复位对象</th>
+<th>应明确初始化什么</th>
+<th>需要确认的副作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>芯片级TAP</td>
+<td>TAP状态和默认指令</td>
+<td>是否连带复位其他访问网络</td>
+</tr>
+<tr class="even">
+<td>IEEE1500封装</td>
+<td>封装模式及规定的复位行为</td>
+<td>内核功能状态是否保留、WRCK是否需要运行</td>
+</tr>
+<tr class="odd">
+<td>IJTAG网络</td>
+<td>SIB和相关选择寄存器</td>
+<td>当前扫描长度恢复成多少位</td>
+</tr>
+<tr class="even">
+<td>MBIST/LBIST仪器</td>
+<td>请求状态、执行状态和本地结果</td>
+<td>是否终止测试、是否清除失效记录与签名</td>
+</tr>
+<tr class="odd">
+<td>被测逻辑或存储器</td>
+<td>测试规定的初始化状态</td>
+<td>正常功能数据、软件状态和外部接口是否受影响</td>
+</tr>
+</tbody>
+</table>
+<p>IEEE1149.1的TAP复位、1500封装复位和产品功能复位应分别说明作用范围。1500复位行为还需参考相应接口要求。第04章已给出 <code>WRSTN</code> 与 <code>WRCK</code> 的说明。<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>本教程的Python模型定义：TAP进入Test-Logic-Reset时关闭两个SIB，保留仪器业务控制与运行状态；显式仪器请求负责清除或终止。这个策略用于演示访问状态和测试执行状态的分别管理。真实芯片可以选择其他复位关系，并应在ICL、仪器过程和验证用例中一致描述。</p>
+<h3 id="从移位中间状态返回复位">5.1 从移位中间状态返回复位</h3>
+<p>连续五个TMS=1可以使TAP进入Test-Logic-Reset。某些起点到复位的路径会经过Update状态。例如从Shift-DR出发，路径依次为Exit1-DR、Update-DR、Select-DR-Scan、Select-IR-Scan、Test-Logic-Reset，因此已经移入的部分数据可能先经历一次提交。其影响由当前寄存器和复位行为决定。<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>正常测试过程应在完整事务结束后复位。对于主机异常中断，需要定义恢复策略，包括可写寄存器的安全默认行为、命令校验、仪器复位或测试会话重新初始化。启动控制采用明确的请求接受条件，也有助于避免无效移位内容触发测试。</p>
+<h2 id="低功耗状态与访问可达性">6. 低功耗状态与访问可达性</h2>
+<p>一个SIB控制的分支可能位于可关闭电源的区域。设计者需要确保，在该区域断电时，仍有一条可预测的扫描返回路径。可将必要的选择和旁路电路保留在始终供电的区域，并使断电分支不参与当前串行路径。控制器打开分支前，先建立电源和隔离条件，再确认仪器接口可用。</p>
+<p>此处应分别检查扫描路径与测试对象。某个寄存器仍可访问，不意味着其对应的SRAM已上电；某个BIST执行域有时钟，也不意味着外部接口允许接管存储器。ICL及芯片测试过程应描述实际访问结构，电源模式控制和执行许可由SoC系统设计补充。</p>
+<h2 id="mbist与lbist共享资源时如何安排控制">7. MBIST与LBIST共享资源时如何安排控制</h2>
+<p>两个测试可以同时存在于扫描网络中，执行安排仍要遵守资源要求。例如LBIST测试区域包含某个MBIST控制器，或LBIST需要控制其输出时，二者可能不能同时运行。相反，互不影响的存储器组和逻辑分区，在时钟、功率与系统状态允许时可以并行测试。</p>
+<table>
+<thead>
+<tr class="header">
+<th>共享对象</th>
+<th>并行运行前的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>存储器接口</td>
+<td>是否存在多个控制器同时驱动地址、写使能和数据</td>
+</tr>
+<tr class="even">
+<td>时钟生成与选择电路</td>
+<td>两项测试所需频率和捕获脉冲是否兼容</td>
+</tr>
+<tr class="odd">
+<td>复位和隔离控制</td>
+<td>一项测试是否会复位或改变另一项测试的状态</td>
+</tr>
+<tr class="even">
+<td>功率预算</td>
+<td>同时运行的峰值活动是否满足供电与热条件</td>
+</tr>
+<tr class="odd">
+<td>诊断记录空间</td>
+<td>并行产生的结果是否能被分别保存并正确读取</td>
+</tr>
+<tr class="even">
+<td>正常功能软件</td>
+<td>测试期间哪些服务必须暂停，恢复时需要初始化什么</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="../assets/svg/20_control_timeline.svg" alt="图20：访问操作与内部执行在时间上的关系" />
+<figcaption aria-hidden="true">图20：访问操作与内部执行在时间上的关系</figcaption>
+</figure>
+<p><em>图20 展示两项互不冲突测试的一种时间安排。TAP在不同阶段配置和读取仪器，MBIST与LBIST执行器按自己的时钟运行。图为过程示意，时间段宽度不代表测量值。</em></p>
+<h2 id="设计集成时的检查顺序">8. 设计集成时的检查顺序</h2>
+<p>首先列出测试资源、访问入口、时钟、电源、复位和寄存器定义。然后确定标准结构之间的连接关系，保证BSDL、CTL或ICL描述与实际结构相符。之后编写仪器级测试过程，并在芯片级仿真中检查控制和结果。</p>
+<p>对每个BIST资源至少执行正常完成、注入故障完成、重复查询、重复请求、主动终止、超时恢复和重新运行。对需要跨时钟传送的请求与结果，改变时钟频率和相位关系，再进行CDC结构检查及相应时序分析。官方EDA产品提供网络描述提取、过程转换与仿真支持，具体命令以安装版本为准。<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<h2 id="常见现象与检查措施">9. 常见现象与检查措施</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>观察到的现象</th>
+<th>优先读取或观察</th>
+<th>处理方向</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>写入启动后一直空闲</td>
+<td>请求位、确认位、目标时钟、复位、执行许可</td>
+<td>检查请求是否被接收及所需时钟是否存在</td>
+</tr>
+<tr class="even">
+<td>一次查询又开始一次测试</td>
+<td>状态读取时的串行输入、Update后控制值</td>
+<td>检查读取过程是否改写了启动字段</td>
+</tr>
+<tr class="odd">
+<td>完成状态正确但签名偶尔变化</td>
+<td>初始化、未知值来源、捕获时钟、结果快照</td>
+<td>核对测试条件和多位结果的采集过程</td>
+</tr>
+<tr class="even">
+<td>开启某分支后TDO固定</td>
+<td>SIB更新值、实际扫描长度、电源状态</td>
+<td>重新计算当前路径，并验证旁路及供电隔离</td>
+</tr>
+<tr class="odd">
+<td>主机复位后测试状态难以解释</td>
+<td>各复位域、请求确认初始值、保留结果</td>
+<td>按规定初始化测试会话，明确哪些结果仍有效</td>
+</tr>
+<tr class="even">
+<td>终止后立即读到通过</td>
+<td><code>aborted/done/error</code>及运行序号</td>
+<td>检查完成条件和上一轮状态的清除时机</td>
+</tr>
+</tbody>
+</table>
+<h2 id="练习与参考答案">10. 练习与参考答案</h2>
+<p><strong>练习1</strong>：为什么把<code>done</code>做成一个执行周期的脉冲，可能不适合慢速扫描读取？</p>
+<p>答案：主机查询时可能已经错过该脉冲。可以采用保持型完成状态，并规定读取确认或清除条件。</p>
+<p><strong>练习2</strong>：两个SIB都已开启，是否可以同时启动MBIST与LBIST？</p>
+<p>答案：还需检查测试区域、时钟、复位、存储器访问和功率资源。SIB配置只决定访问路径，执行并发由资源兼容性和系统控制决定。</p>
+<p><strong>练习3</strong>：怎样可靠读取一个正在变化的64位计数器？</p>
+<p>答案：向计数器所属域发出快照请求，整体保存计数值并返回完成通知，访问域再捕获保存值并串行移出。</p>
+<p><strong>练习4</strong>：复位TAP后希望BIST继续运行，应在规格中写清楚什么？</p>
+<p>答案：明确TAP、SIB和仪器执行器的复位范围，说明配置与结果是否保留，以及恢复访问后怎样识别当前运行并读取结果。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>IEEE SA. IEEE 1687-2014. <a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a> 。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>AMD. XPM_CDC_HANDSHAKE, XPM CDC Generator Product Guide PG382. <a href="https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_HANDSHAKE" class="uri">https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_HANDSHAKE</a> 。参考其总线握手、数据保持和CDC检查方法；本章翻转握手为教学结构。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>AMD. XPM_CDC_HANDSHAKE, XPM CDC Generator Product Guide PG382. <a href="https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_HANDSHAKE" class="uri">https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_HANDSHAKE</a> 。参考其总线握手、数据保持和CDC检查方法；本章翻转握手为教学结构。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>AMD. XPM_CDC_HANDSHAKE, XPM CDC Generator Product Guide PG382. <a href="https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_HANDSHAKE" class="uri">https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_HANDSHAKE</a> 。参考其总线握手、数据保持和CDC检查方法；本章翻转握手为教学结构。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Texas Instruments. IEEE 1149.1 (JTAG) Testability Primer. <a href="https://www.ti.com/lit/an/ssya002c/ssya002c.pdf" class="uri">https://www.ti.com/lit/an/ssya002c/ssya002c.pdf</a> 。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>IEEE SA. IEEE 1500-2022. <a href="https://standards.ieee.org/ieee/1500/7704/" class="uri">https://standards.ieee.org/ieee/1500/7704/</a> 。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Texas Instruments. IEEE 1149.1 (JTAG) Testability Primer. <a href="https://www.ti.com/lit/an/ssya002c/ssya002c.pdf" class="uri">https://www.ti.com/lit/an/ssya002c/ssya002c.pdf</a> 。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Siemens. Tessent IJTAG. <a href="https://www.siemens.com/en-us/products/ic/tessent/test/ijtag/" class="uri">https://www.siemens.com/en-us/products/ic/tessent/test/ijtag/</a> ；Synopsys. TestMAX Access. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html</a> 。<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

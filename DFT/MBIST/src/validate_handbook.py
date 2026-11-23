@@ -15,6 +15,8 @@ def main() -> None:
     expressions, referenced_images = [], set()
     manifests = json.loads((ROOT / 'checks/book_manifest.json').read_text(encoding='utf-8'))
     refs = json.loads((ROOT / 'checks/reference_index.json').read_text(encoding='utf-8'))
+    if manifests['reference_count'] != len(refs):
+        errors.append('Reference count differs from the reference index')
     # Each document defines its own reference identifiers.
     for path in sorted(ROOT.glob('*.md')):
         text = path.read_text(encoding='utf-8')
@@ -24,8 +26,8 @@ def main() -> None:
         counts['code_blocks'] += len(fences) // 2
         if len(fences) % 2:
             errors.append(f'{path.name}: unbalanced code fences')
-        used = re.findall(r'\[\^([A-Z]+\d+)\](?!:)', prose)
-        defs = re.findall(r'^\[\^([A-Z]+\d+)\]:', prose, re.M)
+        used = re.findall(r'\[\^([A-Za-z][A-Za-z0-9_]*)\](?!:)', prose)
+        defs = re.findall(r'^\[\^([A-Za-z][A-Za-z0-9_]*)\]:', prose, re.M)
         for key in set(used) - set(defs):
             errors.append(f'{path.name}: missing footnote {key}')
         if len(defs) != len(set(defs)):

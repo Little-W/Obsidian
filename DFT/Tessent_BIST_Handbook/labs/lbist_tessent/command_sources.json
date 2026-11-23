@@ -1,0 +1,901 @@
+{
+  "scope": "Command spelling and documented interface locations; not commercial-tool execution results.",
+  "sources": [
+    {
+      "id": "LB_T01",
+      "title": "Hybrid TK/LBIST Flow User’s Manual",
+      "version": "2025.1",
+      "revision": "36",
+      "url": "https://studylib.net/doc/28387858/tshell-lbist-user"
+    },
+    {
+      "id": "LB_T02",
+      "title": "Tessent Shell User’s Manual",
+      "version": "2021.3",
+      "revision": "23",
+      "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_user.pdf"
+    },
+    {
+      "id": "LB_T03",
+      "title": "Tessent Shell Reference Manual",
+      "version": "2021.3",
+      "revision": "24",
+      "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+    }
+  ],
+  "commands": [
+    {
+      "command": "add_clocks",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 137,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "examples/"
+      ]
+    },
+    {
+      "command": "add_core_instances",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 158,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "add_dft_signals",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 196,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "examples/"
+      ]
+    },
+    {
+      "command": "add_faults",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 254,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "add_input_constraints",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 290,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "examples/"
+      ]
+    },
+    {
+      "command": "add_notest_points",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 319,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "examples/"
+      ]
+    },
+    {
+      "command": "add_scan_mode",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 354,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "analyze_scan_chains",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 446,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "analyze_test_points",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 456,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "analyze_xbounding",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 464,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "check_design_rules",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 478,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "check_testbench_simulations",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 483,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "create_dft_specification",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 530,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "create_patterns",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 581,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "docs/lbist/06_故障仿真与测试点优化.md §6.10"
+      ],
+      "scope": "Controller Chain Mode 的独立 ATPG 示例。"
+    },
+    {
+      "command": "create_patterns_specification",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 589,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "dofile",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 773,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "extract_icl",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 812,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "get_instances",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1035,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ],
+      "syntax_note": "Reference Manual lists -of_modules; Hybrid examples use its -of_module abbreviation."
+    },
+    {
+      "command": "get_name_list",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1084,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "get_ports",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1121,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "help",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1210,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "import_scan_mode",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1245,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "insert_test_logic",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1256,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "open_tsdb",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1340,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "process_dft_specification",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1352,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "process_patterns_specification",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1357,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "read_cell_library",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1379,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "read_config_data",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1380,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "read_core_descriptions",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1383,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "read_design",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1391,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "read_procfile",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1453,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "read_sdc",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1457,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "read_verilog",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1469,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "report_clocks",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1615,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "report_config_data",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1623,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "report_config_syntax",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1631,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "report_dft_signals",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 1667,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "report_static_dft_signal_settings",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2013,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "report_statistics",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2015,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "run_testbench_simulations",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2112,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_context",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2254,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_current_design",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2273,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_current_mode",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2286,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_design_level",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2305,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_dft_specification_requirements",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2322,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_external_capture_options",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2393,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_fault_type",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2408,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_lbist_controller_options",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2511,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ],
+      "additional_reference": {
+        "source_id": "LB_T01",
+        "pages": "30–32,81–85",
+        "option": "-capture_procedures"
+      }
+    },
+    {
+      "command": "set_random_patterns",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2660,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_simulation_library_sources",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2694,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ],
+      "integration_note": "All -v files, -y directories and -extensions are submitted in one invocation."
+    },
+    {
+      "command": "set_static_dft_signal_values",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2714,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_system_mode",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2720,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_test_point_analysis_options",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2729,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ],
+      "additional_reference": {
+        "source_id": "LB_T01",
+        "pages": "175–176",
+        "option": "-capture_per_cycle_observe_points"
+      }
+    },
+    {
+      "command": "set_test_point_types",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2744,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "set_tsdb_output_directory",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2781,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "simulate_patterns",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2812,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "write_design_import_script",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2876,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "write_patterns",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2934,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    },
+    {
+      "command": "write_test_point_dofile",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2982,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ],
+      "forms": [
+        {
+          "project_value": "positional",
+          "syntax": "write_test_point_dofile filename -replace",
+          "source_id": "LB_T03",
+          "page": 2982
+        },
+        {
+          "project_value": "output_file",
+          "syntax": "write_test_point_dofile -replace -output_file filename",
+          "source_id": "LB_T01",
+          "page": 176
+        }
+      ]
+    },
+    {
+      "command": "write_tsdb_data",
+      "reference": {
+        "source_id": "LB_T03",
+        "version": "2021.3",
+        "revision": "24",
+        "page": 2984,
+        "url": "https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_ref.pdf"
+      },
+      "used_in": [
+        "scripts/run_lbist.tcl"
+      ]
+    }
+  ],
+  "configuration_groups": [
+    {
+      "path": "DftSpecification/LogicBist",
+      "items": [
+        "Controller",
+        "pre_post_shift_dead_cycles",
+        "ShiftCycles/max",
+        "ShiftCycles/hardware_default",
+        "CaptureCycles/max",
+        "PatternCount/max",
+        "PatternCount/hardware_default",
+        "WarmupPatternCount/max",
+        "SingleChainForDiagnosis/present",
+        "Connections/shift_clock_src",
+        "NcpIndexDecoder/Ncp/cycle"
+      ],
+      "source_id": "LB_T02",
+      "pages": "237–241",
+      "additional_source_id": "LB_T01",
+      "additional_pages": "30–38,56–60"
+    },
+    {
+      "path": "DftSpecification/EDT/Controller",
+      "items": [
+        "longest_chain_range",
+        "scan_chain_count",
+        "input_channel_count",
+        "output_channel_count",
+        "LogicBistOptions/misr_input_ratio",
+        "LogicBistOptions/chain_mask_register_ratio"
+      ],
+      "source_id": "LB_T02",
+      "pages": "237–241",
+      "additional_source_id": "LB_T03",
+      "additional_pages": "3684"
+    },
+    {
+      "path": "DftSpecification/OCC",
+      "items": [
+        "ijtag_host_interface",
+        "capture_trigger",
+        "static_clock_control",
+        "Controller/clock_intercept_node"
+      ],
+      "source_id": "LB_T02",
+      "pages": "237–241"
+    },
+    {
+      "path": "PatternsSpecification",
+      "items": [
+        "AdvancedOptions/ConstantPortSettings",
+        "Patterns/ClockPeriods",
+        "Patterns/SimulationOptions/logic_bist_debug",
+        "Patterns/TestStep/LogicBist/CoreInstance",
+        "run_mode",
+        "mode_name",
+        "begin_pattern",
+        "end_pattern",
+        "misr_compares"
+      ],
+      "source_id": "LB_T02",
+      "pages": "293–294",
+      "additional_source_id": "LB_T01",
+      "additional_pages": "91–99"
+    }
+  ]
+}

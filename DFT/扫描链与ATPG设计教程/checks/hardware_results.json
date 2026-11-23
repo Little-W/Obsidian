@@ -1,0 +1,787 @@
+{
+  "date": "2026-11-19",
+  "chapters": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ],
+  "result": "passed",
+  "named_checks": 67,
+  "checks": [
+    {
+      "name": "four_stage_load",
+      "result": "passed",
+      "value": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "old_state_unload",
+      "result": "passed",
+      "value": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "four_stage_load_trace",
+      "result": "passed",
+      "value": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "functional_capture",
+      "result": "passed",
+      "value": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "overlap_next_state",
+      "result": "passed",
+      "value": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "good_response",
+      "result": "passed",
+      "value": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "faulty_response",
+      "result": "passed",
+      "value": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "failure_cycle",
+      "result": "passed",
+      "value": [
+        3
+      ]
+    },
+    {
+      "name": "single_marker_output",
+      "result": "passed",
+      "value": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "short_chain_last_positions",
+      "result": "passed",
+      "value": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "exhaustive_scan_cases",
+      "result": "passed",
+      "value": 5460
+    },
+    {
+      "name": "shift_cycles",
+      "result": "passed",
+      "value": 200200
+    },
+    {
+      "name": "total_test_time_ms",
+      "result": "passed",
+      "value": 10.124
+    },
+    {
+      "name": "unbalanced_chain_factor",
+      "result": "passed",
+      "value": 1.75
+    },
+    {
+      "name": "chapter1_time_exercise_ms",
+      "result": "passed",
+      "value": 4.02
+    },
+    {
+      "name": "six_chains_optimum",
+      "result": "passed",
+      "value": [
+        250,
+        [
+          2,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "seven_chains_optimum",
+      "result": "passed",
+      "value": [
+        200,
+        [
+          3,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "five_chains_exercise",
+      "result": "passed",
+      "value": [
+        250,
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "initial_scan_wire_length",
+      "result": "passed",
+      "value": 120
+    },
+    {
+      "name": "reordered_scan_wire_length",
+      "result": "passed",
+      "value": 50
+    },
+    {
+      "name": "exact_minimum_over_720_orders",
+      "result": "passed",
+      "value": 50
+    },
+    {
+      "name": "single_scan_feedback_removal",
+      "result": "passed",
+      "value": [
+        [
+          "r2"
+        ]
+      ]
+    },
+    {
+      "name": "partial_scan_exercise",
+      "result": "passed",
+      "value": [
+        [
+          "r0",
+          "r3"
+        ],
+        [
+          "r1",
+          "r3"
+        ]
+      ]
+    },
+    {
+      "name": "original_scan_stream",
+      "result": "passed",
+      "value": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "reordered_scan_stream",
+      "result": "passed",
+      "value": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "independent_compression_positions",
+      "result": "passed",
+      "value": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "conflicting_compression_positions",
+      "result": "passed",
+      "value": []
+    },
+    {
+      "name": "full_scan_shift_cycles",
+      "result": "passed",
+      "value": 200200
+    },
+    {
+      "name": "partial_scan_shift_cycles",
+      "result": "passed",
+      "value": 240060
+    },
+    {
+      "name": "chapter2_pattern_tradeoff",
+      "result": "passed",
+      "value": 224160
+    },
+    {
+      "name": "loc_states",
+      "result": "passed",
+      "value": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "los_launch_state",
+      "result": "passed",
+      "value": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "los_capture_state",
+      "result": "passed",
+      "value": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "setup_slack_ns",
+      "result": "passed",
+      "value": 0.05
+    },
+    {
+      "name": "setup_slack_with_defect_ns",
+      "result": "passed",
+      "value": -0.15
+    },
+    {
+      "name": "hold_slack_ns",
+      "result": "passed",
+      "value": -0.1
+    },
+    {
+      "name": "hold_slack_with_delay_ns",
+      "result": "passed",
+      "value": 0.03
+    },
+    {
+      "name": "los_latest_enable_change_ns",
+      "result": "passed",
+      "value": 101.3
+    },
+    {
+      "name": "reset_recovery_slack_ns",
+      "result": "passed",
+      "value": 0.5
+    },
+    {
+      "name": "reset_removal_slack_ns",
+      "result": "passed",
+      "value": 1.05
+    },
+    {
+      "name": "late_reset_recovery_slack_ns",
+      "result": "passed",
+      "value": -0.15
+    },
+    {
+      "name": "chapter3_setup_exercise_ns",
+      "result": "passed",
+      "value": 0.07
+    },
+    {
+      "name": "chapter3_enable_exercise_ns",
+      "result": "passed",
+      "value": 11.05
+    },
+    {
+      "name": "tap_reset_initial_states",
+      "result": "passed",
+      "value": 16
+    },
+    {
+      "name": "ir_loaded",
+      "result": "passed",
+      "value": 2
+    },
+    {
+      "name": "ir_cycles",
+      "result": "passed",
+      "value": 10
+    },
+    {
+      "name": "ir_tms_sequence",
+      "result": "passed",
+      "value": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "dr_loaded",
+      "result": "passed",
+      "value": 165
+    },
+    {
+      "name": "dr_cycles",
+      "result": "passed",
+      "value": 13
+    },
+    {
+      "name": "dr_response_bits",
+      "result": "passed",
+      "value": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tap_register_widths_checked",
+      "result": "passed",
+      "value": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "reset_ir_dr_cycles",
+      "result": "passed",
+      "value": 29
+    },
+    {
+      "name": "two_tap_ir_dr_total",
+      "result": "passed",
+      "value": 59
+    },
+    {
+      "name": "sib_single_access_cycles",
+      "result": "passed",
+      "value": 20
+    },
+    {
+      "name": "sib_repeated_open_cycles",
+      "result": "passed",
+      "value": 200
+    },
+    {
+      "name": "sib_persistent_open_cycles",
+      "result": "passed",
+      "value": 146
+    },
+    {
+      "name": "sib_transmitted_bits",
+      "result": "passed",
+      "value": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "sib_control_after_loading",
+      "result": "passed",
+      "value": 1
+    },
+    {
+      "name": "sib_instrument_after_loading",
+      "result": "passed",
+      "value": 150
+    },
+    {
+      "name": "serial_transfer_s",
+      "result": "passed",
+      "value": 50.0
+    },
+    {
+      "name": "parallel_transfer_s",
+      "result": "passed",
+      "value": 2.5
+    },
+    {
+      "name": "effective_parallel_transfer_s",
+      "result": "passed",
+      "value": 3.125
+    },
+    {
+      "name": "two_core_fixed_bandwidth_s",
+      "result": "passed",
+      "value": 16.0
+    },
+    {
+      "name": "two_core_reassigned_bandwidth_s",
+      "result": "passed",
+      "value": 10.0
+    },
+    {
+      "name": "chapter4_ir_dr_exercise",
+      "result": "passed",
+      "value": 33
+    },
+    {
+      "name": "chapter4_three_tap_exercise",
+      "result": "passed",
+      "value": 92
+    },
+    {
+      "name": "chapter4_sib_exercise",
+      "result": "passed",
+      "value": 28
+    }
+  ],
+  "scan_load_trace": [
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ]
+  ],
+  "scan_overlap_trace": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ]
+  ],
+  "chain_allocation_candidates": [
+    {
+      "longest": 500,
+      "chains_per_group": [
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "longest": 500,
+      "chains_per_group": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "longest": 500,
+      "chains_per_group": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "longest": 500,
+      "chains_per_group": [
+        1,
+        4,
+        1
+      ]
+    },
+    {
+      "longest": 400,
+      "chains_per_group": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "longest": 250,
+      "chains_per_group": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "longest": 300,
+      "chains_per_group": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "longest": 400,
+      "chains_per_group": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "longest": 300,
+      "chains_per_group": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "longest": 400,
+      "chains_per_group": [
+        4,
+        1,
+        1
+      ]
+    }
+  ],
+  "ir_transaction": [
+    {
+      "before": "Run-Test/Idle",
+      "tms": 1,
+      "after": "Select-DR-Scan"
+    },
+    {
+      "before": "Select-DR-Scan",
+      "tms": 1,
+      "after": "Select-IR-Scan"
+    },
+    {
+      "before": "Select-IR-Scan",
+      "tms": 0,
+      "after": "Capture-IR"
+    },
+    {
+      "before": "Capture-IR",
+      "tms": 0,
+      "after": "Shift-IR"
+    },
+    {
+      "before": "Shift-IR",
+      "tms": 0,
+      "after": "Shift-IR",
+      "tdi": 0
+    },
+    {
+      "before": "Shift-IR",
+      "tms": 0,
+      "after": "Shift-IR",
+      "tdi": 1
+    },
+    {
+      "before": "Shift-IR",
+      "tms": 0,
+      "after": "Shift-IR",
+      "tdi": 0
+    },
+    {
+      "before": "Shift-IR",
+      "tms": 1,
+      "after": "Exit1-IR",
+      "tdi": 0
+    },
+    {
+      "before": "Exit1-IR",
+      "tms": 1,
+      "after": "Update-IR"
+    },
+    {
+      "before": "Update-IR",
+      "tms": 0,
+      "after": "Run-Test/Idle"
+    }
+  ],
+  "dr_transaction": [
+    {
+      "before": "Run-Test/Idle",
+      "tms": 1,
+      "after": "Select-DR-Scan"
+    },
+    {
+      "before": "Select-DR-Scan",
+      "tms": 0,
+      "after": "Capture-DR"
+    },
+    {
+      "before": "Capture-DR",
+      "tms": 0,
+      "after": "Shift-DR"
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 0,
+      "after": "Shift-DR",
+      "tdi": 1
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 0,
+      "after": "Shift-DR",
+      "tdi": 0
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 0,
+      "after": "Shift-DR",
+      "tdi": 1
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 0,
+      "after": "Shift-DR",
+      "tdi": 0
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 0,
+      "after": "Shift-DR",
+      "tdi": 0
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 0,
+      "after": "Shift-DR",
+      "tdi": 1
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 0,
+      "after": "Shift-DR",
+      "tdi": 0
+    },
+    {
+      "before": "Shift-DR",
+      "tms": 1,
+      "after": "Exit1-DR",
+      "tdi": 1
+    },
+    {
+      "before": "Exit1-DR",
+      "tms": 1,
+      "after": "Update-DR"
+    },
+    {
+      "before": "Update-DR",
+      "tms": 0,
+      "after": "Run-Test/Idle"
+    }
+  ],
+  "scope": "Deterministic teaching models and arithmetic; electrical timing inputs are illustrative."
+}

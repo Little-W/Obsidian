@@ -1,0 +1,291 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>00_DFT测试访问总体架构与阅读导航</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="dft测试访问总体架构与阅读导航">00 DFT测试访问总体架构与阅读导航</h1>
+<p><a href="../阅读入口.html">文档入口</a> · <a href="01_IEEE1149.1与边界扫描.html">下一章：IEEE 1149.1与边界扫描</a></p>
+<h2 id="学习目标与先修知识">1. 学习目标与先修知识</h2>
+<p>本教程介绍 IEEE 1149.1、IEEE 1500 和 IEEE 1687 在可测性设计（Design for Testability，DFT）中的作用，并通过边界扫描、存储器内建自测试（MBIST）和逻辑内建自测试（LBIST）解释一项测试怎样从外部命令变成芯片内部操作。</p>
+<p>读者需要了解寄存器、移位寄存器、多路选择器和时钟沿。关于 March 测试的读写序列、故障模型与存储器分组，可以结合上传的《MBIST 设计架构与方法》教材阅读。本套教材重点展开测试资源的选择、配置、执行控制和结果访问。</p>
+<p>完成学习后，应能独立回答以下问题：</p>
+<ol type="1">
+<li>外部只有 <code>TCK/TMS/TDI/TDO</code> 时，怎样选择一个测试寄存器并完成读写？</li>
+<li>如何在不改变其他输出的情况下移入一组新配置？</li>
+<li>一个嵌入式 IP 怎样接受自己的测试向量，并与周围电路保持适当的隔离？</li>
+<li>多个 MBIST、LBIST 和监测单元怎样共享外部访问端口？</li>
+<li>如何确认启动请求被接受，区分测试完成、测试失败、控制错误与主动终止？</li>
+</ol>
+<h2 id="从测试目标到访问电路">2. 从测试目标到访问电路</h2>
+<p>一项完整测试同时需要<strong>产生测试操作的电路</strong>和<strong>访问这些电路的方法</strong>。例如，MBIST 控制器生成地址、数据与读写命令，比较器检查返回数据；外部访问电路负责写入算法选择和存储器组配置，发出启动请求，并读回状态。LBIST 则在芯片内部生成逻辑测试图案、施加扫描和捕获时钟、压缩响应，再提供状态或签名供外部读取。厂商公开实现中可以看到 IEEE 1500、IEEE 1687 与这些自测试电路的组合。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<figure>
+<img src="../assets/svg/01_system_layers.svg" alt="图01：测试入口、内核封装、仪器访问与执行电路的关系" />
+<figcaption aria-hidden="true">图01：测试入口、内核封装、仪器访问与执行电路的关系</figcaption>
+</figure>
+<p><em>图01 三类标准分别规范不同的访问对象与行为。蓝色表示芯片外部测试入口，紫色表示内核封装，绿色表示仪器访问，橙色表示真正执行测试的电路。图中各支路可以按芯片需求组合。</em></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>需要完成的工作</th>
+<th>典型电路或文件</th>
+<th>本教程的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>从少量引脚串行传送命令和数据</td>
+<td>TAP、IR、DR、TDI、TDO</td>
+<td>第01～03章</td>
+</tr>
+<tr class="even">
+<td>控制和观察芯片封装引脚</td>
+<td>边界扫描寄存器 BSR、BSDL、EXTEST</td>
+<td>第01、03章</td>
+</tr>
+<tr class="odd">
+<td>封装嵌入式内核，组织内核测试与互连测试</td>
+<td>WIR、WBR、WBY、TAM、CTL</td>
+<td>第04～05章</td>
+</tr>
+<tr class="even">
+<td>描述和访问多个内部测试仪器</td>
+<td>TDR、SIB、ScanMux、ICL、PDL</td>
+<td>第06～08章</td>
+</tr>
+<tr class="odd">
+<td>执行存储器读写测试</td>
+<td>MBIST 控制器、比较器、失效记录</td>
+<td>第09章及 MBIST 教材</td>
+</tr>
+<tr class="even">
+<td>执行逻辑自测试</td>
+<td>PRPG、扫描通道、捕获控制、MISR</td>
+<td>第09章</td>
+</tr>
+<tr class="odd">
+<td>处理跨时钟请求、状态与系统恢复</td>
+<td>请求确认电路、状态快照、时钟复位控制</td>
+<td>第10章</td>
+</tr>
+<tr class="even">
+<td>生成并核对访问序列</td>
+<td>工具描述文件、仿真、数字行为算例</td>
+<td>第11章</td>
+</tr>
+</tbody>
+</table>
+<p>表中 BSR 和 WBR 都采用扫描存储结构，但它们包围的对象不同：BSR 面向芯片引脚，WBR 面向芯片内部的内核接口。IEEE 1687 的 TDR 则通常连接仪器的配置、状态和结果信号，具体寄存器字段由仪器提供者定义。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<h2 id="三类标准分别规定什么">3. 三类标准分别规定什么</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>IEEE 1149.1</th>
+<th>IEEE 1500</th>
+<th>IEEE 1687</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>核心对象</td>
+<td>芯片的测试访问端口和边界扫描结构</td>
+<td>嵌入式内核的测试封装</td>
+<td>芯片内部仪器的访问网络和操作描述</td>
+</tr>
+<tr class="even">
+<td>典型控制入口</td>
+<td><code>TCK/TMS/TDI/TDO</code>，可选 <code>TRST</code></td>
+<td>WSP 及封装控制信号</td>
+<td>Capture、Shift、Update、Select 等网络接口，经访问控制器连接外部</td>
+</tr>
+<tr class="odd">
+<td>选择结构</td>
+<td>TAP 状态机与 IR 指令译码</td>
+<td>WIR 选择封装模式和数据寄存器</td>
+<td>ScanMux、SIB 等选择需要访问的网络部分</td>
+</tr>
+<tr class="even">
+<td>常见数据寄存器</td>
+<td>BSR、BYPASS、可选 IDCODE、产品扩展 DR</td>
+<td>WBR、WBY、内核相关数据寄存器</td>
+<td>仪器 TDR、网络配置寄存器</td>
+</tr>
+<tr class="odd">
+<td>结构或过程描述</td>
+<td>BSDL；2013版还包括过程描述能力</td>
+<td>CTL，关联 IEEE 1450.6</td>
+<td>ICL 与 PDL</td>
+</tr>
+<tr class="even">
+<td>典型 DFT 用途</td>
+<td>板级互连测试、芯片识别、内部测试入口</td>
+<td>IP 内部测试、内核间互连测试、测试复用</td>
+<td>MBIST/LBIST 配置和状态访问、监测与诊断资源访问</td>
+</tr>
+</tbody>
+</table>
+<p>IEEE 1500 的封装可以由芯片级 TAP 的适配电路驱动；IEEE 1687 网络也可以置于 TAP 的一个数据访问分支上。一个 SoC 可以同时使用这两种方式，也可以把带 1500 接口的测试资源接入更高层次的仪器访问组织。具体结构由芯片级测试架构决定。<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<h3 id="对上传示意图的延伸阅读">3.1 对上传示意图的延伸阅读</h3>
+<p>上传图片左侧展示多个芯片通过边界扫描连接，右侧展示 TAP 访问片内仪器的结构。它提出的可扩展性、访问灵活性、硬件开销和描述方法问题，可以通过以下四个设计问题继续学习：</p>
+<ol type="1">
+<li><strong>访问时间</strong>：访问一个短状态寄存器时，需要经过多少其他寄存器？</li>
+<li><strong>硬件组织</strong>：每个仪器是否需要单独分配芯片级指令和长距离控制信号？</li>
+<li><strong>IP 复用</strong>：同一仪器移入另一颗芯片后，原有测试过程需要修改多少内容？</li>
+<li><strong>结构描述</strong>：工具如何知道当前扫描路径的长度、选择条件和寄存器含义？</li>
+</ol>
+<p>IEEE 1687 对可重配置网络以及 ICL、PDL 的规定，为这些问题提供了系统化的描述方法。IEEE 1149.1 已有 BSDL，IEEE 1500 使用 CTL，1149.1-2013 也包含过程描述能力，因此阅读简化演示材料时，应结合其发表时间和具体比较范围理解。<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a><a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<h2 id="用一次-mbist-说明协议与执行器的分工">4. 用一次 MBIST 说明协议与执行器的分工</h2>
+<p>假设芯片内有两个存储器组，各自有 MBIST 控制器。主机通过 JTAG 选择仪器访问指令，再开启连接目标 MBIST 的 SIB，写入算法和组选择字段。配置提交后，启动请求跨入 MBIST 执行时钟域；控制器随后独立执行测试。</p>
+<p>测试运行期间，主机可以保留访问路径，也可以在系统允许时关闭该分支去访问其他仪器。完成后，主机重新访问状态与失效记录，并依据 <code>done/fail/error/aborted</code> 组合解释结果。关闭 SIB 只改变扫描路径；是否停止某个仪器，应由该仪器的停止控制明确决定。<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>主机或访问控制器完成的动作</th>
+<th>内部 MBIST 电路完成的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>准备</td>
+<td>识别芯片、确认目标资源、选择访问指令</td>
+<td>保持未启动状态，提供当前状态</td>
+</tr>
+<tr class="even">
+<td>配置</td>
+<td>开通网络、移入算法与组选择、提交配置</td>
+<td>接收稳定配置</td>
+</tr>
+<tr class="odd">
+<td>启动</td>
+<td>发出一次启动请求并等待确认</td>
+<td>检查资源条件，锁存配置，进入执行状态</td>
+</tr>
+<tr class="even">
+<td>执行</td>
+<td>按计划等待或查询状态</td>
+<td>按测试时钟执行读写、比较、保存失效信息</td>
+</tr>
+<tr class="odd">
+<td>读取</td>
+<td>捕获并移出状态和结果</td>
+<td>保持完成结果，直到明确清除或开始下一次运行</td>
+</tr>
+<tr class="even">
+<td>恢复</td>
+<td>结束访问并恢复系统使用条件</td>
+<td>退出测试模式，恢复存储器访问控制</td>
+</tr>
+</tbody>
+</table>
+<p>MBIST 的故障检测能力由测试算法、故障模型、存储器接口和比较行为决定。访问协议的作用是正确控制这些测试条件并可靠读回结果。对 LBIST，图案、种子、扫描结构、捕获时钟和响应压缩共同决定测试效果。<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a><a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></p>
+<h2 id="边界扫描内核扫描mbist-和-lbist-的数据量">5. 边界扫描、内核扫描、MBIST 和 LBIST 的数据量</h2>
+<p>这些测试对访问端口的使用方式不同。边界扫描需要不断移入板级测试图案并读回引脚响应；传统扫描 ATPG 往往需要通过专用测试数据通道加载大量扫描图案；MBIST 和 LBIST 可以在芯片内部执行许多操作，串行端口主要承担配置与结果传送。<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a><a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></p>
+<p>因此，设计时应分别估算配置时间、扫描数据传输时间、内部测试时间和结果读出时间。若某个内核需要很高的图案输入带宽，可以通过并行 TAM、扫描压缩通道或其他产品支持的测试数据通道传送大批量数据，同时使用 1500 或 1687 配置模式与控制执行。<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<h2 id="本教程的两个贯穿算例">6. 本教程的两个贯穿算例</h2>
+<h3 id="短寄存器网络">6.1 短寄存器网络</h3>
+<p>第06～08章使用两个 SIB 和两个数据寄存器：MBIST 侧 <code>M[7:0]</code> 为8位，LBIST侧 <code>L[4:0]</code> 为5位。它们只承担移位与长度计算示例。全部关闭时扫描长度为2位；仅开启 MBIST 分支为10位；两个分支都开启为15位。每次移位使用开始该次扫描时已生效的结构，新结构在 Update 后用于下一次扫描。</p>
+<h3 id="dft-综合控制系统">6.2 DFT 综合控制系统</h3>
+<p>第09～11章将控制、状态、失效地址和签名分别建成32位寄存器。MBIST 仪器占128位，LBIST 仪器占160位，配套程序通过同一套 TAP 和 SIB 行为模型完成配置与读回。寄存器字段、私有指令码、存储器大小和 LBIST 逻辑函数均为本教程的教学定义。</p>
+<p>本例中的 MBIST 执行8个8位单元的 March C−，共80次读写操作；LBIST 使用4位 PRPG、4位 MISR 和12次响应采集。它们用于观察控制与结果传送过程，模型的数值与图表均由配套程序导出。</p>
+<h2 id="标准版本与资料使用">7. 标准版本与资料使用</h2>
+<p>本教材资料核对日期为 <strong>2026年11月20日</strong>。IEEE 官方页面列出的版本与状态如下：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>标准或项目</th>
+<th>官方页面状态</th>
+<th>本教程采用的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IEEE 1149.1-2013</td>
+<td>Inactive-Reserved；另有 P1149.1 修订项目</td>
+<td>通用 TAP、边界扫描、指令及描述方法</td>
+</tr>
+<tr class="even">
+<td>IEEE 1500-2022</td>
+<td>Active Standard，替代1500-2005</td>
+<td>内核测试封装基础，以及明确标注的版本相关内容</td>
+</tr>
+<tr class="odd">
+<td>IEEE 1687-2014</td>
+<td>Inactive-Reserved；另有 P1687 修订项目</td>
+<td>仪器访问网络、ICL、PDL和重配置原理</td>
+</tr>
+<tr class="even">
+<td>P1687.1</td>
+<td>Active PAR</td>
+<td>作为接口扩展方向介绍，标明其项目身份</td>
+</tr>
+</tbody>
+</table>
+<p>状态名称用于说明 IEEE 页面中的标准管理状态。工程项目应在规格书中明确采用的标准版次，并结合 IP 提供者和工具版本规定开展符合性检查。详细来源见<a href="90_参考资料与标准版本.html">参考资料与标准版本</a>。<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a><a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a><a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a><a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
+<h2 id="推荐学习顺序">8. 推荐学习顺序</h2>
+<p><strong>理解协议基础</strong>：第01章 → 第02章 → 第03章 → 第04章 → 第06章。学习过程中，先手算一次 IR 扫描和 DR 扫描，再核对逐周期表。</p>
+<p><strong>面向 MBIST/LBIST 集成</strong>：完成基础后，阅读第05、07、08、09、10、11章。重点检查配置提交、请求确认、测试时钟、结果保持和异常终止的处理。</p>
+<p><strong>面向 DFT Agent 流程设计</strong>：先阅读第00、09、10、11章，再查阅各标准专题。将实例、描述文件、访问操作与检查结果组织成机器可读取的数据，并在生成测试向量后进行仿真比较。</p>
+<h2 id="练习与参考答案">9. 练习与参考答案</h2>
+<p><strong>练习1</strong>：某芯片用 JTAG 启动 MBIST 后关闭 TCK，MBIST 是否继续运行？</p>
+<p>参考答案：检查 MBIST 的执行时钟来源。如果执行器使用独立且持续运行的测试时钟，并已接收启动请求，它可以继续执行；若执行时钟来自 TCK 或被当前访问模式关闭，就需要继续提供相应时钟。第10章给出检查步骤。</p>
+<p><strong>练习2</strong>：芯片已具备 IEEE 1500 封装，再加入 IEEE 1687，哪些原有结构可以继续使用？</p>
+<p>参考答案：原有内核封装、扫描接口和测试过程仍可作为芯片测试资源。集成者描述它们与新增访问网络之间的连接和控制关系，选择合适的访问控制器及转换方法，再验证内核测试过程在芯片级的执行结果。</p>
+<p><strong>练习3</strong>：读到 <code>done=1</code>，还需要读取什么？</p>
+<p>参考答案：至少同时读取 <code>fail</code>、<code>error</code>、<code>aborted</code>，并确认结果属于当前运行。按测试目标继续读取失效地址、错误数据、最终签名、完成图案数等信息。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Siemens. Tessent MemoryBIST. <a href="https://www.siemens.com/en-us/products/ic/tessent/test/memorybist/" class="uri">https://www.siemens.com/en-us/products/ic/tessent/test/memorybist/</a> 。用于说明存储器测试控制和运行配置。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Synopsys. TestMAX Access: IEEE 1687 and IEEE 1500 Automation Support. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html</a> 。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>IEEE SA. IEEE 1149.1-2013. <a href="https://standards.ieee.org/ieee/1149.1/4484/" class="uri">https://standards.ieee.org/ieee/1149.1/4484/</a> 。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>IEEE SA. IEEE 1500-2022. <a href="https://standards.ieee.org/ieee/1500/7704/" class="uri">https://standards.ieee.org/ieee/1500/7704/</a> 。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>IEEE SA. IEEE 1687-2014. <a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a> ；ASSET InterTech. IEEE 1687 IJTAG Tutorial, Second Edition. <a href="https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf" class="uri">https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf</a> 。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Synopsys. TestMAX Access: IEEE 1687 and IEEE 1500 Automation Support. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html</a> 。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Siemens. Tessent IJTAG course description. <a href="https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184" class="uri">https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184</a> 。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>IEEE SA. IEEE 1149.1-2013. <a href="https://standards.ieee.org/ieee/1149.1/4484/" class="uri">https://standards.ieee.org/ieee/1149.1/4484/</a> 。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>IEEE SA. IEEE 1500-2022. <a href="https://standards.ieee.org/ieee/1500/7704/" class="uri">https://standards.ieee.org/ieee/1500/7704/</a> 。<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>IEEE SA. IEEE 1687-2014. <a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a> ；ASSET InterTech. IEEE 1687 IJTAG Tutorial, Second Edition. <a href="https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf" class="uri">https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf</a> 。<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>IEEE SA. IEEE 1687-2014. <a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a> ；ASSET InterTech. IEEE 1687 IJTAG Tutorial, Second Edition. <a href="https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf" class="uri">https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf</a> 。<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Siemens. Tessent MemoryBIST. <a href="https://www.siemens.com/en-us/products/ic/tessent/test/memorybist/" class="uri">https://www.siemens.com/en-us/products/ic/tessent/test/memorybist/</a> 。用于说明存储器测试控制和运行配置。<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>IEEE SA. IEEE 1149.1-2013. <a href="https://standards.ieee.org/ieee/1149.1/4484/" class="uri">https://standards.ieee.org/ieee/1149.1/4484/</a> 。<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Siemens. Tessent IJTAG course description. <a href="https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184" class="uri">https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184</a> 。<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>IEEE SA. IEEE 1149.1-2013. <a href="https://standards.ieee.org/ieee/1149.1/4484/" class="uri">https://standards.ieee.org/ieee/1149.1/4484/</a> 。<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>IEEE SA. IEEE 1500-2022. <a href="https://standards.ieee.org/ieee/1500/7704/" class="uri">https://standards.ieee.org/ieee/1500/7704/</a> 。<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>IEEE SA. IEEE 1687-2014. <a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a> ；ASSET InterTech. IEEE 1687 IJTAG Tutorial, Second Edition. <a href="https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf" class="uri">https://www.asset-intertech.com/wp-content/uploads/2020/09/ieee-1687-ijtag-tutorial-second-edition.pdf</a> 。<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>IEEE SA. P1687.1. <a href="https://standards.ieee.org/ieee/1687.1/11961/" class="uri">https://standards.ieee.org/ieee/1687.1/11961/</a> 。<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

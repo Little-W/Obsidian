@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" width="1280" height="1080" role="img" aria-labelledby="title desc"><title id="title">14  ICL 与 PDL 如何形成具体测试访问</title><desc id="desc">结构描述与仪器操作由软件工具处理；生成结果再由测试设备执行。</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="1080" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">14  ICL 与 PDL 如何形成具体测试访问</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">结构描述与仪器操作由软件工具处理；生成结果再由测试设备执行。</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="55" y="160" width="350" height="145" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="230.0" y="205.0" text-anchor="middle" font-size="25" font-weight="700" fill="#17324D">ICL</text>
+<text x="230.0" y="242.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">寄存器、选择条件</text>
+<text x="230.0" y="279.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">模块与实例连接</text>
+<rect x="465" y="160" width="350" height="145" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="640.0" y="205.0" text-anchor="middle" font-size="25" font-weight="700" fill="#17324D">RTL / 网表</text>
+<text x="640.0" y="242.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">实际访问电路</text>
+<text x="640.0" y="279.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">捕获与更新行为</text>
+<rect x="875" y="160" width="350" height="145" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="1050.0" y="205.0" text-anchor="middle" font-size="25" font-weight="700" fill="#17324D">PDL</text>
+<text x="1050.0" y="242.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">配置、读取、比较</text>
+<text x="1050.0" y="279.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">等待与操作顺序</text>
+<rect x="240" y="405" width="450" height="120" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="465.0" y="456.0" text-anchor="middle" font-size="25" font-weight="700" fill="#17324D">网络一致性检查</text>
+<text x="465.0" y="493.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">比较 ICL 与实现结构</text>
+<rect x="780" y="405" width="445" height="120" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="1002.5" y="456.0" text-anchor="middle" font-size="25" font-weight="700" fill="#17324D">访问序列转换</text>
+<text x="1002.5" y="493.0" text-anchor="middle" font-size="25" font-weight="400" fill="#17324D">结合仪器操作与当前状态</text>
+<polyline points="230,305 230,355 350,355 350,405" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="640,305 640,355 565,355 565,405" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="1050,305 1050,405" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<polyline points="690,465 780,465" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="310" y="630" width="660" height="120" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="640.0" y="681.0" text-anchor="middle" font-size="26" font-weight="700" fill="#17324D">具体访问序列</text>
+<text x="640.0" y="719.0" text-anchor="middle" font-size="26" font-weight="400" fill="#17324D">TMS / TDI、TDO 比较和等待</text>
+<polyline points="1002,525 1002,580 640,580 640,630" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<rect x="310" y="850" width="660" height="120" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="640.0" y="901.0" text-anchor="middle" font-size="26" font-weight="700" fill="#17324D">外部执行器与芯片入口</text>
+<text x="640.0" y="939.0" text-anchor="middle" font-size="26" font-weight="400" fill="#17324D">选择并访问 MBIST、LBIST 等资源</text>
+<polyline points="640,750 640,850" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="547.0" y="781" width="186.0" height="31" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="640" y="805" text-anchor="middle" font-size="22" font-weight="400" fill="#B75D11">执行已生成的操作</text>
+<text x="44" y="1052" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">ICL 和 PDL 是描述文件；片上功能由访问电路、测试控制器和目标测试资源实现。</text></g></svg>

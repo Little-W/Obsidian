@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "selftest_methods": 30,
+  "single_bit_fault_instances": 512,
+  "independent_exact_partition_comparisons": 20,
+  "tcl_lexical_files": 7,
+  "tessent_execution": "not_run"
+}

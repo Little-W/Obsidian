@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deliberately corrupt measured geometry to test that layout checks detect errors.
-Run validate_precise_figures.py first. These tests never modify the actual SVGs.
+Run validate_figures.py first. These tests never modify the actual SVGs.
 """
 import copy,json
 from pathlib import Path

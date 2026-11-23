@@ -1,0 +1,432 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "lfsr4_sequence",
+      "actual": [
+        1,
+        2,
+        4,
+        8,
+        3,
+        6,
+        12,
+        11,
+        5,
+        10,
+        7,
+        14,
+        15,
+        13,
+        9
+      ],
+      "expected": [
+        1,
+        2,
+        4,
+        8,
+        3,
+        6,
+        12,
+        11,
+        5,
+        10,
+        7,
+        14,
+        15,
+        13,
+        9
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "lfsr4_return",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "zero_state",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "phase_table",
+      "actual": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "linear_seed_solutions",
+      "actual": [
+        11,
+        14
+      ],
+      "expected": [
+        11,
+        14
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "phase_identity",
+      "actual": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "misr_zero_initial",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "misr_initial_two",
+      "actual": 7,
+      "expected": 7,
+      "status": "PASS"
+    },
+    {
+      "name": "concrete_alias",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "zero_signatures",
+      "actual": 16,
+      "expected": 16,
+      "status": "PASS"
+    },
+    {
+      "name": "nonzero_aliases",
+      "actual": 15,
+      "expected": 15,
+      "status": "PASS"
+    },
+    {
+      "name": "all_signature_counts",
+      "actual": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "expected": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "conditional_alias_probability",
+      "actual": 0.058823529411764705,
+      "expected": 0.058823529411764705,
+      "status": "PASS"
+    },
+    {
+      "name": "scan_shift_example",
+      "actual": [
+        1,
+        2,
+        5,
+        11
+      ],
+      "expected": [
+        1,
+        2,
+        5,
+        11
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "first_capture",
+      "actual": 62,
+      "expected": 62,
+      "status": "PASS"
+    },
+    {
+      "name": "exercise_logic",
+      "actual": 205,
+      "expected": 205,
+      "status": "PASS"
+    },
+    {
+      "name": "cycles_16_patterns",
+      "actual": 84,
+      "expected": 84,
+      "status": "PASS"
+    },
+    {
+      "name": "cycles_32_patterns",
+      "actual": 164,
+      "expected": 164,
+      "status": "PASS"
+    },
+    {
+      "name": "cycles_short_run",
+      "actual": 44,
+      "expected": 44,
+      "status": "PASS"
+    },
+    {
+      "name": "cycles_long_chain",
+      "actual": 296,
+      "expected": 296,
+      "status": "PASS"
+    },
+    {
+      "name": "different_frequencies",
+      "actual": 0.20032,
+      "expected": 0.20032,
+      "status": "PASS"
+    },
+    {
+      "name": "mbist_1024_one_cycle_us",
+      "actual": 102.39999999999999,
+      "expected": 102.4,
+      "status": "PASS"
+    },
+    {
+      "name": "mbist_1024_read_wait_us",
+      "actual": 153.6,
+      "expected": 153.6,
+      "status": "PASS"
+    },
+    {
+      "name": "mbist_exercise_operations",
+      "actual": 20480,
+      "expected": 20480,
+      "status": "PASS"
+    },
+    {
+      "name": "mbist_exercise_time_one_us",
+      "actual": 256.0,
+      "expected": 256.0,
+      "status": "PASS"
+    },
+    {
+      "name": "mbist_exercise_time_wait_us",
+      "actual": 384.0,
+      "expected": 384.0,
+      "status": "PASS"
+    },
+    {
+      "name": "scan_128_chains_shift",
+      "actual": 2048500,
+      "expected": 2048500,
+      "status": "PASS"
+    },
+    {
+      "name": "scan_128_chains_capture",
+      "actual": 8192,
+      "expected": 8192,
+      "status": "PASS"
+    },
+    {
+      "name": "and8_patterns_99",
+      "actual": 1177,
+      "expected": 1177,
+      "status": "PASS"
+    },
+    {
+      "name": "and4_control_patterns_99",
+      "actual": 72,
+      "expected": 72,
+      "status": "PASS"
+    },
+    {
+      "name": "and6_patterns_99",
+      "actual": 293,
+      "expected": 293,
+      "status": "PASS"
+    },
+    {
+      "name": "activity_reduction",
+      "actual": 0.16000000000000003,
+      "expected": 0.16,
+      "status": "PASS"
+    },
+    {
+      "name": "integrated_test_time_us",
+      "actual": 1420,
+      "expected": 1420,
+      "status": "PASS"
+    },
+    {
+      "name": "weighted_specified_bits",
+      "actual": 0.75,
+      "expected": 0.75,
+      "status": "PASS"
+    },
+    {
+      "name": "coverage_all",
+      "actual": 91.0,
+      "expected": 91.0,
+      "status": "PASS"
+    },
+    {
+      "name": "coverage_testable",
+      "actual": 95.78947368421052,
+      "expected": 95.78947368421052,
+      "status": "PASS"
+    }
+  ],
+  "check_count": 36,
+  "and8_probabilities": {
+    "32": 0.1177190870502508,
+    "256": 0.6328402451084638,
+    "1024": 0.9818272653594924,
+    "1177": 0.9900148820651016
+  }
+}

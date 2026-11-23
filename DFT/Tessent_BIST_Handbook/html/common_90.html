@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>资料来源与工具版本 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="current" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../docs/common/90_%E8%B5%84%E6%96%99%E6%9D%A5%E6%BA%90%E4%B8%8E%E5%B7%A5%E5%85%B7%E7%89%88%E6%9C%AC.md" download>下载本页 Markdown 源文件</a></p><h1 id="资料来源与工具版本">资料来源与工具版本</h1>
+<p><a href="index.html">总目录</a> · <a href="common_04.html">近期研究与方法扩展</a></p>
+<h2 id="1-工具资料的使用范围">1. 工具资料的使用范围</h2>
+<p>本手册将原厂接口资料、算法研究和自编教学计算分别引用。Tessent 命令和配置路径采用对应手册的名称；数学示例明确给出递推和故障模型；实验目录保存实际运行参数及结果。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>资料</th>
+  <th>版本或日期</th>
+  <th>支持的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><em>Tessent MemoryBIST User’s Manual: For Use With Tessent Shell</em></td>
+  <td>2025.1，Revision 36</td>
+  <td>MemoryBIST 输入、配置树、UDA、可编程资源、图形及仿真流程</td>
+</tr>
+<tr>
+  <td><em>Hybrid TK/LBIST Flow User’s Manual</em></td>
+  <td>2025.1，Revision 36</td>
+  <td>LogicBist/EDT/OCC 配置、扫描、捕获过程、故障分析与 IJTAG 图形</td>
+</tr>
+<tr>
+  <td><em>Tessent Shell User’s Manual</em></td>
+  <td>2021.3，Revision 23</td>
+  <td>context、设计数据库、测试点与扫描流程的完整说明</td>
+</tr>
+<tr>
+  <td><em>Tessent Shell Reference Manual</em></td>
+  <td>2021.3</td>
+  <td>脚本所用命令的参数与对象定义</td>
+</tr>
+<tr>
+  <td>Siemens ASP-DAC MBIST Tutorial</td>
+  <td>2025</td>
+  <td>存储器测试结构、算法、分组、测试访问与验证背景</td>
+</tr>
+<tr>
+  <td>Siemens LogicBIST/MemoryBIST 官方资料</td>
+  <td>访问日期 2026-11-20</td>
+  <td>产品结构和用途的概述</td>
+</tr>
+<tr>
+  <td>XAPP052</td>
+  <td>1996-07-07，1.1</td>
+  <td>LFSR 与长周期伪随机序列的基础资料</td>
+</tr>
+</tbody>
+</table></div>
+<p>不同发行版可能改变命令参数、自动生成对象和配置树。每次工程运行保存安装版本的帮助与实际报告，按本书的对象检查阶段选择正确实例和字段。旧版命令资料用于说明有原厂来源的接口，运行适配由实际安装版本完成。</p>
+<h2 id="2-原厂文档与官方链接">2. 原厂文档与官方链接</h2>
+<h3 id="21-memorybist">2.1 MemoryBIST</h3>
+<ol>
+<li>Siemens EDA. <em>Tessent MemoryBIST User’s Manual: For Use With Tessent Shell</em>, 2025.1, Revision 36。<a href="https://www.scribd.com/document/917659691/tshell-mbist-user-1">原厂手册公开副本</a>。各 MBIST 章节脚注提供相应章节和页码。</li>
+<li>P. Seetharaman. <em>Memory Built-In Self-Test (MBIST): Advanced Techniques for SoC Design and Verification</em>. ASP-DAC 2025 Tutorial。<a href="https://www.aspdac.com/aspdac2025/archive/pdf/T3-1.pdf">会议发布的原厂 PDF</a>。</li>
+<li>Siemens EDA. <em>Diverse Ways to Use Algorithms with Programmable Controllers in Tessent Memory BIST</em>, 2024-05-31。<a href="https://blogs.sw.siemens.com/eda-support/2024/05/31/diverse-ways-to-use-algorithms-with-programmable-controllers-in-tessent-memory-bist/">官方说明</a>。</li>
+<li>Siemens EDA. <em>The Roles of Fusebox and Its Interface as Part of Tessent Memory BIST Repair Solution</em>, 2024-05-14。<a href="https://blogs.sw.siemens.com/eda-support/2024/05/14/the-roles-of-fusebox-and-its-interface-as-part-of-tessent-memory-bist-repair-solution/">官方说明</a>。</li>
+<li>Siemens EDA. <a href="https://www.siemens.com/en-us/products/ic/tessent/test/memorybist/">Tessent MemoryBIST 产品说明</a>。</li>
+</ol>
+<h3 id="22-logicbist-与-tessent-shell">2.2 LogicBIST 与 Tessent Shell</h3>
+<ol>
+<li>Siemens EDA. <em>Hybrid TK/LBIST Flow User’s Manual</em>, 2025.1, Revision 36。<a href="https://studylib.net/doc/28387858/tshell-lbist-user">原厂手册公开副本</a>。</li>
+<li>Siemens EDA. <em>Tessent Shell User’s Manual</em>, 2021.3, Revision 23。<a href="https://www.lirmm.fr/~virazel/COURS/M2%20-%20HAE926E/Labs/tshell_user.pdf">大学教学站保存的原厂 PDF</a>。</li>
+<li>本书实际使用的命令、配置对象和来源页码集中列在 <a href="../labs/lbist_tessent/command_sources.json">LBIST command_sources.json</a>。Reference Manual 的取得地址及使用位置也在该表中记录。</li>
+<li>Siemens Xcelerator Academy. <em>Enhance Test Time and Quality with Tessent Hybrid TestKompress/LogicBIST</em>, 2024-01-30。<a href="https://blogs.sw.siemens.com/xcelerator-academy/2024/01/30/enhance-test-time-and-quality-with-tessent-hybrid-testkompress-logicbis/">官方说明</a>。</li>
+<li>L. Harrison. <em>Tessent LogicBIST with Observation Scan Technology</em>, 82989-C5, 2020。<a href="https://static.sw.cdn.siemens.com/siemens-disw-assets/public/2IJXIZKhBf093W1APtNQrn/en-US/Siemens-SW-LBIST-OST-optimizes-in-system-test-time-WP-82989-C5.pdf">原厂白皮书</a>。</li>
+<li>Siemens EDA. <a href="https://www.siemens.com/en-gb/products/ic/tessent/test/logicbist/">Tessent LogicBIST 产品说明</a>；<a href="https://static.sw.cdn.siemens.com/siemens-disw-assets/public/7kVdJZfTR9JCxdNplREEpY/en-US/Siemens-SW-tessent-logicbist-FS-82711-C2.pdf">LogicBIST Fact Sheet</a>。</li>
+<li>P. Alfke. <em>Efficient Shift Registers, LFSR Counters, and Long Pseudo-Random Sequence Generators</em>, XAPP052, 1.1。<a href="https://docs.amd.com/v/u/en-US/xapp052">AMD 官方资料</a>。</li>
+</ol>
+<h2 id="3-学术研究的组织">3. 学术研究的组织</h2>
+<p>研究章节选取 9 篇 2024—2026 年原始工作，分别覆盖邻域故障、译码器缺陷、分组与执行、非破坏性测试、多周期测试点、权重调整、低功率、综合与诊断。每一项先交代研究动机，再说明公开方法及可开展的教材实验。完整书目信息与 DOI 见 <a href="common_04.html">近期研究与方法扩展</a>。</p>
+<p>原厂白皮书和产品页面用于解释产品架构；期刊与会议论文用于介绍研究方法。资料的年份不自动决定工程采用顺序。工程选择需要对应宏技术、故障集合、测试时间、功率与可实现资源。</p>
+<h2 id="4-自编案例的模型定义">4. 自编案例的模型定义</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>案例</th>
+  <th>定义</th>
+  <th>可检查的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>四位 LFSR</td>
+  <td>左移 Galois、反馈常数 3、种子 1</td>
+  <td>状态周期、相位输出和线性方程</td>
+</tr>
+<tr>
+  <td>四位 MISR</td>
+  <td>相同线性反馈，响应注入 bit 0 与 bit 2</td>
+  <td>逐周期签名、零空间和具体别名</td>
+</tr>
+<tr>
+  <td>主 LBIST</td>
+  <td>八位反馈常数 <code>0x1D</code>、两条四位链、32 次捕获</td>
+  <td>移位/捕获/最后卸载、32 个功能网固定型故障</td>
+</tr>
+<tr>
+  <td>三值响应</td>
+  <td>位值为 0、1 或未知；屏蔽后使用指定常数</td>
+  <td>未知值传播与响应选择</td>
+</tr>
+<tr>
+  <td>同步读 MBIST</td>
+  <td>16×8，读命令后单独比较周期</td>
+  <td>160 次操作、240 个执行周期、512 个故障实例</td>
+</tr>
+<tr>
+  <td>存储器分组</td>
+  <td>六宏示例及小规模完整枚举</td>
+  <td>贪心与精确方案、功率/距离/步骤限制</td>
+</tr>
+<tr>
+  <td>行列修复</td>
+  <td>明确的故障地址与备用资源</td>
+  <td>选择覆盖全部故障的行列组合</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些定义在源码中直接实现。测试结果保存了模型范围；真实存储宏缺陷、模拟时序和物理功率需要项目对应的模型。</p>
+<h2 id="5-验证结果在哪里">5. 验证结果在哪里</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>结果文件</th>
+  <th>检查内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="../checks/verification_summary.json">统一验证汇总</a></td>
+  <td>全书各项检查的执行状态、范围和文件位置</td>
+</tr>
+<tr>
+  <td><a href="../labs/bist_reference/results/summary.json">参考模型与RTL结果</a></td>
+  <td>Python 与 RTL 逐周期比较、签名和故障检测</td>
+</tr>
+<tr>
+  <td><a href="../labs/mbist_tessent/checks/verification.json">MBIST脚本检查</a></td>
+  <td>算法、分组、配置编辑、数值计算与 Tcl 检查</td>
+</tr>
+<tr>
+  <td><a href="../labs/lbist_tessent/results/driver_selftest.json">LBIST脚本检查</a></td>
+  <td>阶段驱动、参数、调用顺序及配置检查</td>
+</tr>
+<tr>
+  <td><a href="../checks/handbook_math.json">基础数值复算</a></td>
+  <td>总论与 LBIST 01—03 的数值、公式及练习答案</td>
+</tr>
+<tr>
+  <td><a href="../checks/document_checks.json">文档检查</a></td>
+  <td>内部链接、公式、HTML、图形与文件完整性</td>
+</tr>
+</tbody>
+</table></div>
+<p>工具脚本的本地检查和教学 RTL 仿真均按对应结果文件说明执行。商业 Tessent 流程需要许可及项目库，交付记录中将该项标为 <code>not_run</code>。教程提供真实工具接口与完整工程步骤，便于在具备项目条件后执行。</p>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

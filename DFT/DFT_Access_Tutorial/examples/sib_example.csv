@@ -1,0 +1,5 @@
+operation,old_length,tdi_time_order,captured,cycles,next_length
+open_M,2,01,"{""SM"": 0, ""SL"": 0}",7,10
+write_M,10,0101001011,"{""SM"": 1, ""M"": 0, ""SL"": 0}",15,10
+read_M,10,0101001011,"{""SM"": 1, ""M"": 165, ""SL"": 0}",15,10
+close_M,10,0101001010,"{""SM"": 1, ""M"": 165, ""SL"": 0}",15,2

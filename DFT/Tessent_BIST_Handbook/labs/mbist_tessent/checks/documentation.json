@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": {
+    "markdown_files": 11,
+    "links_checked": 125,
+    "tcl_blocks": 27,
+    "python_blocks": 3,
+    "json_blocks": 2,
+    "embedded_files": {
+      "scripts/site_setup.tcl": true,
+      "scripts/run_mbist.tcl": true,
+      "algorithms/lab_march_cminus.tcd_mem_lib": true,
+      "scripts/grouping_defaults.tcl": true
+    }
+  },
+  "errors": [],
+  "markdown_bytes": 180341
+}

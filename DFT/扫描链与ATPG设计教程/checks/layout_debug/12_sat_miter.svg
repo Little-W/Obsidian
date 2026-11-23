@@ -61,37 +61,37 @@
     <circle id="split" cx="600" cy="510" r="4.5" fill="#1967A4" data-kind="junction" />
   </g>
   <g id="review-only-overlay" pointer-events="none">
-    <rect x="54" y="35" width="665.46875" height="90" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="64" y="45" width="645.46875" height="70" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="54" y="113" width="710" height="64" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="64" y="123" width="690" height="44" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="503.796875" y="252" width="192.40625" height="72" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="513.796875" y="262" width="172.40625" height="52" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="461.9921875" y="313" width="276.015625" height="66" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="471.9921875" y="323" width="256.015625" height="46" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="178.375" y="662" width="243.25" height="72" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="188.375" y="672" width="223.25" height="52" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="145.9921875" y="723" width="308.015625" height="66" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="155.9921875" y="733" width="288.015625" height="46" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="771.6796875" y="662" width="256.640625" height="72" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="781.6796875" y="672" width="236.640625" height="52" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="745.9921875" y="723" width="308.015625" height="66" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="755.9921875" y="733" width="288.015625" height="46" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="463.9921875" y="1132" width="272.015625" height="72" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="473.9921875" y="1142" width="252.015625" height="52" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="458.65625" y="1194" width="282.6875" height="64" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="468.65625" y="1204" width="262.6875" height="44" fill="none" stroke="#E08617" stroke-width="1" />
-    <rect x="461.9921875" y="1472" width="276.015625" height="66" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
-    <rect x="471.9921875" y="1482" width="256.015625" height="46" fill="none" stroke="#E08617" stroke-width="1" />
-    <circle cx="500" cy="1120" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="700" cy="1120" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="600" cy="1450" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="900" cy="860" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="300" cy="860" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="600" cy="430" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="300" cy="650" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="600" cy="510" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="600" cy="1310" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
-    <circle cx="900" cy="650" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <rect x="57.456" y="47.104" width="661.328" height="65.456" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="67.456" y="57.104" width="641.328" height="45.456" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="56.64" y="120.99000000000001" width="687.77" height="50.239999999999995" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="66.64" y="130.99" width="667.77" height="30.24" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="505.38199999999995" y="260.828" width="190.244" height="54.0971" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="515.382" y="270.828" width="170.244" height="34.0971" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="462.896" y="321.184" width="272.8" height="49.6" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="472.896" y="331.184" width="252.8" height="29.6" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="179.966" y="671.08" width="238.592" height="57.872" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="189.966" y="681.08" width="218.592" height="37.872" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="147.248" y="731.088" width="304.704" height="49.6333" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="157.248" y="741.088" width="284.704" height="29.6333" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="772.802" y="670.828" width="252.452" height="58.124" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="782.802" y="680.828" width="232.452" height="38.124" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="747.568" y="731.056" width="304.672" height="49.760000000000005" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="757.568" y="741.056" width="284.672" height="29.76" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="465.98" y="1140.76" width="266.78" height="54.272" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="475.98" y="1150.76" width="246.78" height="34.272" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="459.8" y="1201.99" width="280.7" height="48.620000000000005" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="469.8" y="1211.99" width="260.7" height="28.62" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="463.408" y="1479.51" width="272.256" height="50.56" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="473.408" y="1489.51" width="252.256" height="30.56" fill="none" stroke="#E08617" stroke-width="1" />
+    <circle cx="500.0" cy="1120.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="700.0" cy="1120.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="1450.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="900.0" cy="860.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="300.0" cy="860.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="430.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="300.0" cy="650.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="510.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="600.0" cy="1310.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
+    <circle cx="900.0" cy="650.0" r="7" fill="none" stroke="#079CAE" stroke-width="2" />
   </g>
 </svg>

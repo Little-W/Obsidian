@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 880" width="1280" height="880" role="img" aria-labelledby="title desc"><title id="title">图 06  EXTEST 怎样检查板级互连</title><desc id="desc">A 提供测试电平，B 捕获接收到的值；先预装载输出数据与输出使能。</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="880" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="880" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">图 06  EXTEST 怎样检查板级互连</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">A 提供测试电平，B 捕获接收到的值；先预装载输出数据与输出使能。</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="65" y="170" width="440" height="410" rx="16" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="85" y="206" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">芯片 A：驱动端</text>
+<rect x="775" y="170" width="440" height="410" rx="16" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="795" y="206" text-anchor="start" font-size="24" font-weight="700" fill="#007F7A">芯片 B：接收端</text>
+<rect x="90" y="275" width="180" height="140" rx="12" fill="#F0F4F8" stroke="#50657A" stroke-width="2"/>
+<text x="180.0" y="336.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">功能逻辑</text>
+<text x="180.0" y="371.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">测试时隔离</text>
+<rect x="315" y="290" width="150" height="130" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="390.0" y="346.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">输出单元</text>
+<text x="390.0" y="381.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">Update</text>
+<polyline points="270,345 315,345" fill="none" stroke="#50657A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c50657A)" stroke-dasharray="6 5"/>
+<rect x="305" y="470" width="170" height="75" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="390.0" y="515.5" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">输出使能 = 1</text>
+<polyline points="390,470 390,420" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="815" y="290" width="160" height="130" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="895.0" y="346.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">输入单元</text>
+<text x="895.0" y="381.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">Capture</text>
+<rect x="1010" y="275" width="180" height="140" rx="12" fill="#F0F4F8" stroke="#50657A" stroke-width="2"/>
+<text x="1100.0" y="336.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">功能逻辑</text>
+<text x="1100.0" y="370.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">引脚保持输入</text>
+<polyline points="975,345 1010,345" fill="none" stroke="#50657A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c50657A)" stroke-dasharray="6 5"/>
+<polyline points="465,355 815,355" fill="none" stroke="#B75D11" stroke-width="4" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="567.640625" y="303" width="144.71875" height="34" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="640" y="330" text-anchor="middle" font-size="25" font-weight="400" fill="#B75D11">待测信号 n0</text>
+<rect x="525" y="410" width="230" height="190" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="640.0" y="464.0" text-anchor="middle" font-size="20" font-weight="700" fill="#17324D">驱动 1 时的响应</text>
+<text x="640.0" y="496.0" text-anchor="middle" font-size="20" font-weight="400" fill="#17324D">正常连接：1</text>
+<text x="640.0" y="528.0" text-anchor="middle" font-size="20" font-weight="400" fill="#17324D">固定为 0：0</text>
+<text x="640.0" y="560.0" text-anchor="middle" font-size="20" font-weight="400" fill="#17324D">比较结果可检出差异</text>
+<text x="815" y="500" text-anchor="start" font-size="23" font-weight="400" fill="#007F7A">信号稳定后再捕获</text>
+<rect x="185" y="655" width="290" height="85" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="330.0" y="706.5" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">A 的 BSR</text>
+<rect x="805" y="655" width="290" height="85" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="950.0" y="706.5" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">B 的 BSR</text>
+<polyline points="330,655 330,580" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<polyline points="950,655 950,580" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<text x="64" y="675" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">TDI</text>
+<polyline points="65,700 185,700" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="475,700 805,700" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<text x="1165" y="675" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">TDO</text>
+<polyline points="1095,700 1215,700" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<rect x="569.0" y="651" width="142.0" height="31" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="640" y="675" text-anchor="middle" font-size="22" font-weight="400" fill="#145DA0">串行扫描数据</text>
+<text x="65" y="802" text-anchor="start" font-size="22" font-weight="400" fill="#145DA0">蓝色：扫描数据</text>
+<text x="450" y="802" text-anchor="start" font-size="22" font-weight="400" fill="#B75D11">橙色：测试信号与使能</text>
+<text x="900" y="802" text-anchor="start" font-size="22" font-weight="400" fill="#7251A2">紫色：寄存器访问</text>
+<text x="44" y="852" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">TCK 与 TMS 共同控制两颗芯片的 TAP；本图采用输入固定为 0 的数字故障模型。</text></g></svg>

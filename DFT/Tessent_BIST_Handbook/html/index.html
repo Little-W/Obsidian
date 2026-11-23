@@ -1,0 +1,253 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIST 原理与 Tessent 实操手册 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../README.md" download>下载本页 Markdown 源文件</a></p><h1 id="bist-原理与-tessent-实操手册">BIST 原理与 Tessent 实操手册</h1>
+<p><strong>MemoryBIST · LogicBIST · 原理推导 · 工程脚本 · 可运行案例</strong></p>
+<p>本手册围绕存储器内建自测试与逻辑内建自测试编写。先介绍测试背景、硬件结构与工程环境，再分别展开 MBIST 和 LBIST 的算法、Tessent 配置、设计生成、故障分析、仿真和实现检查。研究资料检索截至 <strong>2026 年 11 月 20 日</strong>。</p>
+<p>正文采用一章一个 Markdown 文件的组织方式，本文件提供总目录。各章包含相应的原理、公式、案例、脚本说明和参考资料，可分别阅读与编辑。浏览器阅读请打开 <a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">阅读入口.html</a>，每个章节对应独立的离线 HTML 页面。</p>
+<h2 id="文件组织">文件组织</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>位置</th>
+  <th>文件内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>docs/common/</code></td>
+  <td>背景、实验环境、协同集成、近期研究和资料来源，共 5 个独立文件</td>
+</tr>
+<tr>
+  <td><code>docs/mbist/</code></td>
+  <td>10 个 MBIST 章节文件及本部分的 <code>README.md</code> 目录</td>
+</tr>
+<tr>
+  <td><code>docs/lbist/</code></td>
+  <td>8 个 LBIST 章节文件及本部分的 <code>README.md</code> 目录</td>
+</tr>
+<tr>
+  <td><code>html/</code></td>
+  <td>各章节、目录和实验说明对应的独立 HTML 页面</td>
+</tr>
+<tr>
+  <td><code>assets/</code></td>
+  <td>SVG、PNG 和插图生成脚本</td>
+</tr>
+<tr>
+  <td><code>labs/</code></td>
+  <td>Tcl、Python、SystemVerilog、案例输入和实验结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>按照下方目录打开对应 <code>.md</code> 文件即可编辑正文。章节之间通过相对路径连接；复制教材时保留目录结构，便可继续访问相关章节、插图和实验脚本。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>完成本书实验后，应能从故障激活和响应观察条件解释测试算法；计算 March 操作数、PRPG 状态、MISR 签名和测试时间；组织 Tessent 的项目输入与分阶段脚本；读取实际配置、故障报告和仿真结果；将 MBIST、LBIST 与系统模式、时钟、功率和物理实现连接起来。</p>
+<h2 id="第一部分背景与实验准备">第一部分：背景与实验准备</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>章节</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="common_01.html">总论 01 背景与系统结构</a></td>
+  <td>BIST 的需求、模块职责、故障检测条件、时间与功率计算</td>
+</tr>
+<tr>
+  <td><a href="common_02.html">总论 02 工程环境与实验路线</a></td>
+  <td>Python、RTL、Tessent 三个实验层次，项目库和配置准备</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="第二部分mbist">第二部分：MBIST</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>章节</th>
+  <th>原理与实操重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="mbist_01.html">MBIST 01 背景与硬件结构</a></td>
+  <td>BAP、Controller、MemoryInterface，时间和面积估算</td>
+</tr>
+<tr>
+  <td><a href="mbist_02.html">MBIST 02 工程输入与存储器识别</a></td>
+  <td>RTL、库、TCD、端口、容量、地址和读写时序</td>
+</tr>
+<tr>
+  <td><a href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a></td>
+  <td>配置树、规则检查、最小完整流程与分阶段 Tcl</td>
+</tr>
+<tr>
+  <td><a href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a></td>
+  <td>背景与故障目标、March C− 推导、地址轨迹、UDA 实现</td>
+</tr>
+<tr>
+  <td><a href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a></td>
+  <td>程序资源、装载时间、宏操作周期和比较时刻</td>
+</tr>
+<tr>
+  <td><a href="mbist_06.html">MBIST 06 控制器分组与功率规划</a></td>
+  <td>控制器与步骤、物理距离、功率约束和候选方案</td>
+</tr>
+<tr>
+  <td><a href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a></td>
+  <td>贪心、精确划分、JSON 方案与配置树编辑</td>
+</tr>
+<tr>
+  <td><a href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a></td>
+  <td>图形、完整地址仿真、错误记录、冗余行列选择</td>
+</tr>
+<tr>
+  <td><a href="mbist_09.html">MBIST 09 综合时序与物理实现</a></td>
+  <td>模式约束、读延迟、控制距离、测试功率与物理分析</td>
+</tr>
+<tr>
+  <td><a href="mbist_10.html">MBIST 10 实验与问题定位</a></td>
+  <td>递进实验、具体报告、失败现象与检查步骤</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="第三部分lbist">第三部分：LBIST</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>章节</th>
+  <th>原理与实操重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="lbist_01.html">LBIST 01 背景与结构</a></td>
+  <td>扫描式 LBIST、PRPG、Phase Shifter、MISR、Hybrid</td>
+</tr>
+<tr>
+  <td><a href="lbist_02.html">LBIST 02 PRPG扫描移位与MISR计算</a></td>
+  <td>完整 LFSR 状态表、线性种子求解、逐周期签名与别名</td>
+</tr>
+<tr>
+  <td><a href="lbist_03.html">LBIST 03 故障覆盖未知值与功耗</a></td>
+  <td>难测故障概率、测试点、X-bounding、屏蔽和翻转活动</td>
+</tr>
+<tr>
+  <td><a href="lbist_04.html">LBIST 04 Tessent工程准备与规则检查</a></td>
+  <td>库、设计标识、时钟和 DFT 信号、真实对象查询</td>
+</tr>
+<tr>
+  <td><a href="lbist_05.html">LBIST 05 控制器与扫描结构插入</a></td>
+  <td>LogicBist/EDT/OCC 生成、外部综合、测试点与扫描连接</td>
+</tr>
+<tr>
+  <td><a href="lbist_06.html">LBIST 06 故障仿真与测试点优化</a></td>
+  <td>捕获过程、LBIST 故障源、覆盖率、OST 与低功率比较</td>
+</tr>
+<tr>
+  <td><a href="lbist_07.html">LBIST 07 测试生成仿真与芯片运行</a></td>
+  <td>IJTAG 图形、PatDB、金标准签名、测试平台和运行状态</td>
+</tr>
+<tr>
+  <td><a href="lbist_08.html">LBIST 08 综合实现与完整实验</a></td>
+  <td>时序与功率、生成文件检查、完整项目步骤和练习</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="第四部分联合设计与研究">第四部分：联合设计与研究</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>章节</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="common_03.html">总论 03 MBIST与LBIST协同集成</a></td>
+  <td>设计数据库、综合、共享资源、存储器边界、系统控制</td>
+</tr>
+<tr>
+  <td><a href="common_04.html">总论 04 近期研究与方法扩展</a></td>
+  <td>9 篇 2024—2026 原始研究，问题背景、方法与扩展实验</td>
+</tr>
+<tr>
+  <td><a href="common_90.html">资料来源与工具版本</a></td>
+  <td>原厂手册、接口版本、研究材料及验证范围</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="实验文件与运行入口">实验文件与运行入口</h2>
+<p>下面三个实验入口的 <code>cd labs/...</code> 命令均以手册根目录为当前目录。</p>
+<h3 id="1-算法与-rtl-教学实验">1. 算法与 RTL 教学实验</h3>
+<p>进入 <a href="lab_bist_reference.html">labs/bist_reference</a>。仅运行 Python 计算时：</p>
+<pre><code class="language-bash">cd labs/bist_reference
+python3 run_examples.py --python-only
+</code></pre>
+<p>安装 Icarus Verilog 后，运行 Python 与 RTL 联合验证：</p>
+<pre><code class="language-bash">python3 run_examples.py
+</code></pre>
+<p>本例提供两条四位扫描链、八位 PRPG 与 MISR、32 次功能捕获，以及 16×8 同步读 SRAM 的 March C− 控制器。输出包含逐周期轨迹、故障字典、签名和真实 RTL 比较结果。</p>
+<h3 id="2-tessent-memorybist-工程">2. Tessent MemoryBIST 工程</h3>
+<p>进入 <a href="lab_mbist_tessent.html">labs/mbist_tessent</a>，先运行计算、配置和 Tcl 检查：</p>
+<pre><code class="language-bash">cd labs/mbist_tessent
+python3 tools/run_local_checks.py
+</code></pre>
+<p>然后按正文填写 <code>scripts/site_setup.tcl</code>，在 Tessent 中执行 <code>plan</code>、<code>insert</code>、<code>patterns</code> 和 <code>simulate</code>。自定义算法文件、宏分组示例和配置编辑程序均在该目录中。</p>
+<h3 id="3-tessent-logicbist-工程">3. Tessent LogicBIST 工程</h3>
+<p>进入 <a href="lab_lbist_tessent.html">labs/lbist_tessent</a>，先运行本地检查：</p>
+<pre><code class="language-bash">cd labs/lbist_tessent
+python3 tools/selftest.py
+python3 tools/engineering_examples.py
+BIST_STAGE=environment tclsh scripts/run_lbist.tcl
+</code></pre>
+<p>填写项目库、RTL、综合后网表和配置设置文件后，再在 Tessent 中执行 IP、扫描、故障仿真和 IJTAG 图形阶段。每一阶段有对应的检查入口，便于查看当前设计和对象。</p>
+<h2 id="已提供的代表性结果">已提供的代表性结果</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>实验</th>
+  <th>配置与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>四位 LFSR</td>
+  <td>非零种子 1，完整周期 15</td>
+</tr>
+<tr>
+  <td>四位 MISR</td>
+  <td>响应 <code>(1,0),(0,1),(1,1),(0,0)</code>，状态 <code>0→1→6→9→1</code></td>
+</tr>
+<tr>
+  <td>MISR 别名枚举</td>
+  <td>四周期、每周期两位，共 256 个响应差向量；15 个非零向量得到零签名差</td>
+</tr>
+<tr>
+  <td>主 LBIST</td>
+  <td>种子 <code>0x01</code>，32 次捕获，164 个周期，最终签名 <code>0xE6</code></td>
+</tr>
+<tr>
+  <td>LBIST 固定型故障</td>
+  <td>16 个位置、32 个故障，默认配置最终签名检测 32/32</td>
+</tr>
+<tr>
+  <td>LBIST 响应屏蔽</td>
+  <td>屏蔽通道 1 后签名 <code>0x6C</code>，最终签名检测 24/32</td>
+</tr>
+<tr>
+  <td>同步读 MBIST</td>
+  <td>16×8，160 次基本操作、80 个读比较周期，总计 240 个执行周期</td>
+</tr>
+<tr>
+  <td>MBIST 故障注入</td>
+  <td>SA0、SA1、TF01、TF10 遍历 128 位，共 512 项检测</td>
+</tr>
+<tr>
+  <td>存储器分组</td>
+  <td>六宏案例的贪心方案为 3 步、300 μs；精确方案为 2 步、200 μs</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整运行参数和检查状态见 <a href="../checks/verification_summary.json">验证汇总</a> 与各实验目录的结果文件。本包中的商业工具脚本依据所引版本的原厂接口编写；实际 Tessent 插入、真实宏仿真和工艺实现需要项目输入与许可。Python、Tcl 和教学 RTL 的执行状态在对应结果中分别记录。</p>
+<h2 id="编辑与重新构建">编辑与重新构建</h2>
+<p>修改 Markdown 后，执行 <code>tools/build_handbook.py</code> 生成离线页面。构建需要 Mistune 3.x、Node.js 与 <code>mathjax-full</code> 3.x；PNG 导出使用 <code>sharp</code>。已生成页面的阅读不依赖这些构建工具。</p>
+<pre><code class="language-bash">python3 tools/handbook_math.py
+python3 tools/build_handbook.py
+python3 tools/check_handbook.py
+</code></pre>
+<p>插图源文件和生成程序在 <code>assets/</code>；<a href="../%E6%8F%92%E5%9B%BE%E7%B4%A2%E5%BC%95.html">插图索引.html</a> 可集中查看全部图形。重新运行实验会按所选模式更新相应结果目录，Tessent 项目输出应使用自己的独立路径。</p>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 810" width="1280" height="810" role="img" aria-labelledby="title desc"><title id="title">访问操作与内部测试可以分时进行</title><desc id="desc">两项测试已确认资源互不冲突，图中时间长度为过程示意</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="810" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="810" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">访问操作与内部测试可以分时进行</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">两项测试已确认资源互不冲突，图中时间长度为过程示意</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="245,185 1220,185" fill="none" stroke="#50657A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c50657A)"/>
+<text x="45" y="192" text-anchor="start" font-size="24" font-weight="700" fill="#17324D">时间顺序</text>
+<text x="45" y="308" text-anchor="start" font-size="24" font-weight="700" fill="#17324D">TAP访问</text>
+<polyline points="245,313 1220,313" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linejoin="round"/>
+<text x="45" y="473" text-anchor="start" font-size="24" font-weight="700" fill="#17324D">MBIST执行</text>
+<polyline points="245,478 1220,478" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linejoin="round"/>
+<text x="45" y="638" text-anchor="start" font-size="24" font-weight="700" fill="#17324D">LBIST执行</text>
+<polyline points="245,643 1220,643" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linejoin="round"/>
+<rect x="245" y="270" width="184.79999999999998" height="85" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="337.4" y="320.0" text-anchor="middle" font-size="21" font-weight="700" fill="#17324D">配置并启动M</text>
+<rect x="452.20000000000005" y="270" width="184.79999999999998" height="85" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="544.6" y="320.0" text-anchor="middle" font-size="21" font-weight="700" fill="#17324D">配置并启动L</text>
+<rect x="838.6" y="270" width="134.4" height="85" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="905.8000000000001" y="320.0" text-anchor="middle" font-size="21" font-weight="700" fill="#17324D">读取M</text>
+<rect x="1029.0" y="270" width="134.4" height="85" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="1096.2" y="320.0" text-anchor="middle" font-size="21" font-weight="700" fill="#17324D">读取L</text>
+<rect x="407.4" y="435" width="397.59999999999997" height="85" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="606.1999999999999" y="485.0" text-anchor="middle" font-size="21" font-weight="700" fill="#17324D">MBIST读写与比较</text>
+<rect x="614.5999999999999" y="600" width="380.8" height="85" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="804.9999999999999" y="650.0" text-anchor="middle" font-size="21" font-weight="700" fill="#17324D">LBIST图案与签名</text>
+<polyline points="805,478 1215,478" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="935.0" y="520" width="150.0" height="29" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1010.0" y="542" text-anchor="middle" font-size="20" font-weight="400" fill="#007F7A">完成后保持结果</text>
+<polyline points="995.4,643 1215,643" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="1030.2" y="685" width="150.0" height="29" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1105.2" y="707" text-anchor="middle" font-size="20" font-weight="400" fill="#007F7A">完成后保持结果</text>
+<text x="44" y="782" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">访问分支的选择决定扫描路径；同时运行哪些测试，还需满足时钟、存储器使用和功率条件。</text></g></svg>

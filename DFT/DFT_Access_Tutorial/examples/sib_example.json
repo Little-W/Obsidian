@@ -1,0 +1,49 @@
+[
+  {
+    "operation": "open_M",
+    "old_length": 2,
+    "tdi_time_order": "01",
+    "captured": {
+      "SM": 0,
+      "SL": 0
+    },
+    "cycles": 7,
+    "next_length": 10
+  },
+  {
+    "operation": "write_M",
+    "old_length": 10,
+    "tdi_time_order": "0101001011",
+    "captured": {
+      "SM": 1,
+      "M": 0,
+      "SL": 0
+    },
+    "cycles": 15,
+    "next_length": 10
+  },
+  {
+    "operation": "read_M",
+    "old_length": 10,
+    "tdi_time_order": "0101001011",
+    "captured": {
+      "SM": 1,
+      "M": 165,
+      "SL": 0
+    },
+    "cycles": 15,
+    "next_length": 10
+  },
+  {
+    "operation": "close_M",
+    "old_length": 10,
+    "tdi_time_order": "0101001010",
+    "captured": {
+      "SM": 1,
+      "M": 165,
+      "SL": 0
+    },
+    "cycles": 15,
+    "next_length": 2
+  }
+]

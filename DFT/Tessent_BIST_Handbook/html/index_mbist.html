@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tessent MemoryBIST 实操教程导读 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../docs/mbist/README.md" download>下载本页 Markdown 源文件</a></p><h1 id="tessent-memorybist-实操教程导读">Tessent MemoryBIST 实操教程导读</h1>
+<p><a href="index.html">大手册总目录</a> · <a href="common_04.html">近期研究与方法扩展</a> · <a href="lab_mbist_tessent.html">配套实验目录</a></p>
+<p>本部分从 SRAM 测试原理开始，说明 Tessent 如何识别存储器、建立 DftSpecification、插入控制器和接口，再通过 IJTAG 运行算法、生成测试图形及执行验证。教程还包含软算法、分组优化、修复和物理实现，适合按章节完成一个工程，也可以按问题查阅。</p>
+<h2 id="1-章节与学习成果">1. 章节与学习成果</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>章节</th>
+  <th>学习内容</th>
+  <th>可以完成的工作与例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="mbist_01.html">01 MBIST背景与硬件结构</a></td>
+  <td>BAP、Controller、MemoryInterface、模式转换</td>
+  <td>计算 1024×32 宏的运行及访问时间，比较控制器共享面积</td>
+</tr>
+<tr>
+  <td><a href="mbist_02.html">02 工程输入与存储器识别</a></td>
+  <td>RTL、TCD、库、宏模型、地址和时钟</td>
+  <td>建立实例清单，计算行列地址，检查写掩码和两周期读延迟</td>
+</tr>
+<tr>
+  <td><a href="mbist_03.html">03 DftSpecification与最小插入流程</a></td>
+  <td>配置树、生成顺序、四份阶段配置、完整 Tcl</td>
+  <td>使用自动规划或完整配置导入入口，执行 plan/insert/patterns/simulate</td>
+</tr>
+<tr>
+  <td><a href="mbist_04.html">04 March算法与硬编码UDA</a></td>
+  <td>故障激励、March C−、六指令 UDA、硬编码算法</td>
+  <td>推导 160 次访问及首错索引，检查 512 个故障位置实例</td>
+</tr>
+<tr>
+  <td><a href="mbist_05.html">05 软可编程算法与OperationSet</a></td>
+  <td>指令资源、装载、周期展开、保持和多端口</td>
+  <td>计算下载开销，检查读请求与返回，构造保持测试预算</td>
+</tr>
+<tr>
+  <td><a href="mbist_06.html">06 控制器分组与功率规划</a></td>
+  <td>相容性、功率限制、物理簇、芯片级调度</td>
+  <td>构造 220 μs 并行调度，解释混合行列尺寸的计数开销</td>
+</tr>
+<tr>
+  <td><a href="mbist_07.html">07 外部优化与精确配置导入</a></td>
+  <td>贪心、子集动态规划、JSON 计划、配置编辑</td>
+  <td>运行三步与两步方案，核对时间、功率和 HPWL，并检查接口保存</td>
+</tr>
+<tr>
+  <td><a href="mbist_08.html">08 IJTAG测试图形与BISR修复</a></td>
+  <td>ICL、PDL、Patterns、诊断、BIRA、BISR</td>
+  <td>计算访问时间，求解备用行列覆盖，估算上电和系统内测试时间</td>
+</tr>
+<tr>
+  <td><a href="mbist_09.html">09 综合时序与物理实现</a></td>
+  <td>功能与测试模式、建立/保持、流水、物理反馈</td>
+  <td>核算时序余量，评估增加流水及共享控制器的面积速度变化</td>
+</tr>
+<tr>
+  <td><a href="mbist_10.html">10 实验与问题定位</a></td>
+  <td>六项工程实验、实际本地结果、问题定位和 DFT Agent</td>
+  <td>按首个差异检查故障，保存每个阶段的状态和产物</td>
+</tr>
+</tbody>
+</table></div>
+<p>各章先说明工作对象和原理，再给出参数、公式、操作和结果检查。March C− 在给出序列之前解释故障目标和读写作用，后文逐步推导具体地址上的激励与观察过程。</p>
+<h2 id="2-按目标选择阅读顺序">2. 按目标选择阅读顺序</h2>
+<p>首次使用 Tessent MemoryBIST，可以依次学习第 01 至 03 章，先取得可靠的宏识别和库默认运行结果，再进入算法修改。需要自定义算法时，接着阅读第 04、05 章，把数学操作、微程序和宏时序分开检查。</p>
+<p>研究分组优化，可以先完成第 02 章的输入表，再学习第 06、07 章，运行六个宏的具体例子。优化器的结果通过完整配置交给 Tessent，在生成和仿真后比较实际运行结果。</p>
+<p>负责芯片集成、产品测试或系统内自测时，重点阅读第 08、09 章，同时保留第 03 章的配置和文件对应关系。IJTAG 访问、修复加载、宏运行和功能恢复各自有不同的时间与状态要求。</p>
+<h2 id="3-一次运行全部本地实验">3. 一次运行全部本地实验</h2>
+<p>从大手册根目录进入实验目录：</p>
+<pre><code class="language-bash">cd labs/mbist_tessent
+python tools/run_local_checks.py
+</code></pre>
+<p>程序使用 Python 标准库以及 <code>tclsh</code>，生成 March 访问轨迹、故障结果、贪心与精确分组、配置改写结果、正文数值和检查日志。本次已执行的结果包括：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>检查</th>
+  <th>结果与范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>程序自测</td>
+  <td>30 个方法通过</td>
+</tr>
+<tr>
+  <td>单比特故障</td>
+  <td>16 地址×8 bit×4 种故障，共 512 个实例均可检测</td>
+</tr>
+<tr>
+  <td>精确优化核对</td>
+  <td>20 组小实例与独立集合划分枚举一致</td>
+</tr>
+<tr>
+  <td>Tcl 检查</td>
+  <td>七份文本通过 <code>info complete</code>，标签字面值传递另有检查</td>
+</tr>
+<tr>
+  <td>正文数值</td>
+  <td>25 个模型、47 项数值检查通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>查看 <a href="../labs/mbist_tessent/checks/verification.json">运行汇总</a>、<a href="../labs/mbist_tessent/checks/handbook_calculations.json">正文计算结果</a> 和 <a href="lab_mbist_tessent.html">实验说明</a> 可以取得完整输入、命令及输出。Tessent 工程运行状态在汇总中单独记录为 <code>not_run</code>。</p>
+<h2 id="4-tessent-工程需要准备的输入">4. Tessent 工程需要准备的输入</h2>
+<p>工程输入包括设计 RTL 或对应网表、Tessent 标准单元库、Memory TCD、SRAM 与标准单元仿真模型、时钟与测试访问设置。使用物理规划和电源感知测试时，再提供相应 DEF、UPF 及模式说明。可修复宏还需要修复资源、接口和非易失存储说明。</p>
+<p>将 <code>scripts/site_setup.tcl</code> 复制为 <code>scripts/site_local.tcl</code>，按第 02、03 章填写实际文件和对象。主脚本根据 <code>RUN_STAGE</code> 完成规划、插入、图形或仿真阶段；每次运行使用独立的 <code>MBIST_WORK</code> 目录，保存配置、TSDB 与日志。</p>
+<p>工具命令和配置树采用 <em>Tessent MemoryBIST User’s Manual</em> 2025.1 Revision 36 的流程。<sup class="footnote-ref" id="fnref-1"><a href="#fn-1">1</a></sup> 原厂 2024 年文章用于说明算法编程方式，2025 年 ASP-DAC 教程用于补充结构与实现概念。<sup class="footnote-ref" id="fnref-2"><a href="#fn-2">2</a></sup><sup class="footnote-ref" id="fnref-3"><a href="#fn-3">3</a></sup> 2026 年 IJTAG 课程仅在第 08 章说明访问描述与图形转换概念，具体命令仍按本教材的 2025.1 版本检查。</p>
+<h2 id="5-共同使用的术语和单位">5. 共同使用的术语和单位</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>名称</th>
+  <th>本部分含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>N</td>
+  <td>当前算法访问的有效字地址数</td>
+</tr>
+<tr>
+  <td>字访问</td>
+  <td>对一个地址执行一次抽象读或写</td>
+</tr>
+<tr>
+  <td>Instruction</td>
+  <td>微程序中的一条控制指令，可能遍历许多地址</td>
+</tr>
+<tr>
+  <td>Controller Step</td>
+  <td>一个控制器内同时运行的一组存储器</td>
+</tr>
+<tr>
+  <td>Patterns TestStep</td>
+  <td>一次测试图形中的执行阶段</td>
+</tr>
+<tr>
+  <td>OperationSet</td>
+  <td>将抽象操作展开成宏接口周期和信号的集合</td>
+</tr>
+<tr>
+  <td>mW、MHz、μs</td>
+  <td>功率、频率和时间的主要计算单位</td>
+</tr>
+<tr>
+  <td>HPWL</td>
+  <td>几何包围矩形的半周长，用作早期布线代价指标</td>
+</tr>
+<tr>
+  <td>BIRA / BISR</td>
+  <td>修复方案分析 / 修复信息应用及相关管理</td>
+</tr>
+</tbody>
+</table></div>
+<p>本文采用从零开始的访问索引。正文时间、功率、面积和几何例子均在公式附近列出参数和假设，计算程序输出同一组输入条件。最终工程指标采用实际生成、仿真和物理分析结果。</p>
+<h2 id="参考资料">参考资料</h2>
+<hr />
+<p><a href="mbist_01.html">开始阅读：MBIST背景与硬件结构</a> · <a href="index.html">大手册总目录</a></p>
+<section class="footnotes">
+<ol>
+<li id="fn-1"><p>SIEMENS EDA. <em>Tessent MemoryBIST User’s Manual: For Use With Tessent Shell</em>. Software Version 2025.1, Revision 36, March 2025. 第1–7章、附录A和B。<a href="https://www.scribd.com/document/917659691/tshell-mbist-user-1">原厂文档公开副本</a>。<a href="#fnref-1" class="footnote">&#8617;</a></p></li>
+<li id="fn-2"><p>WALUGEMBE J. <em>Diverse Ways To use Algorithms With Programmable Controllers in Tessent Memory BIST</em>. Siemens EDA Support Blogs, 2024-05-31。<a href="https://blogs.sw.siemens.com/eda-support/2024/05/31/diverse-ways-to-use-algorithms-with-programmable-controllers-in-tessent-memory-bist/">官方文章</a>。<a href="#fnref-2" class="footnote">&#8617;</a></p></li>
+<li id="fn-3"><p>SEETHARAMAN P. <em>Memory Built-In Self-Test (MBIST): Advanced Techniques for SoC Design and Verification</em>. Siemens EDA, ASP-DAC 2025 Tutorial。幻灯片16–22、26–30和38。<a href="https://www.aspdac.com/aspdac2025/archive/pdf/T3-1.pdf">会议公开教程</a>。<a href="#fnref-3" class="footnote">&#8617;</a></p></li>
+</ol>
+</section>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

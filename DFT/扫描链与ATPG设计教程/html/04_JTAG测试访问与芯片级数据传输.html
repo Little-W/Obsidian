@@ -1,64 +1,570 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JTAG 测试访问与芯片级数据传输 · 扫描链与 ATPG 设计</title><link rel="stylesheet" href="book.css"></head>
-<body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">从内部状态访问到制造测试<br>硬件 · 算法 · 质量 · 验证</div><a class="home" href="../阅读入口.html">← 资料库首页</a><details class="mobile-index"><summary>展开文档目录</summary></details><nav><a class="" href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a class="" href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a class="" href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a class="" href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a class="current" href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a class="" href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a class="" href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a class="" href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a class="" href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a class="" href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a class="" href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a class="" href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a class="" href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a class="" href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a class="" href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a class="" href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">90 · 参考文献与材料证据索引</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">SCAN · ATPG · 设计原理</div><h1 id="04 JTAG 测试访问与芯片级数据传输">04 JTAG 测试访问与芯片级数据传输</h1>
-<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
-<h2 id="1. 测试访问标准">1. 测试访问标准</h2>
-<p>扫描链是内部状态串行传输结构。测试访问端口（Test Access Port，TAP）是一个访问控制与寄存器选择接口。IEEE 1149.1 通常与 JTAG TAP 和边界扫描联系在一起；边界扫描主要在芯片输入输出附近提供测试单元，不等于把全部内部逻辑寄存器都接成了制造扫描链。ATPG 则是在这些可用结构之上生成故障检测激励的软件过程。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s01">S01</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s07">S07</a></p>
-<p>IEEE 1500 常用于嵌入核测试包装；IEEE 1687 关注片内仪器访问；IEEE 1838 关注三维堆叠器件测试访问。这些标准处于不同设计层次，不应被理解为四种互相替代的故障模型。这里只说明用途，不将正在讨论的标准扩展或某个厂商实现写成所有芯片已采用的标准版本。</p>
-<h2 id="2. 封装引脚信号">2. 封装引脚信号</h2>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JTAG 测试访问与芯片级数据传输</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">原理、计算、实例与学术研究<br>2026 年 11 月</div><a class="home" href="../阅读入口.html">阅读导航</a><details class="mobile-index"><summary>展开章节目录</summary></details><nav><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a class="current" href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">90 · 参考文献与资料索引</a></nav></aside><div class="reading"><main class="paper"><h1 id="jtag-测试访问与芯片级数据传输">04 JTAG 测试访问与芯片级数据传输</h1>
+<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
+<p>本章从封装外部的测试端口出发，说明如何选择内部测试功能、移入控制数据、读取响应，以及怎样计算访问时间。重点算例包括 TAP 状态转移、IR/DR 操作、多个 TAP 串接、IJTAG 的 SIB 动态路径和扫描数据带宽。</p>
+<h2 id="四类标准及其分工">1. 四类标准及其分工</h2>
+<p>扫描链用于访问内部状态。测试访问端口（Test Access Port，TAP）提供指令选择、数据寄存器访问和状态控制。核包装、片内仪器网络和多裸片访问架构则在不同层次组织测试资源。</p>
 <div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
 <thead>
-<tr>
-  <th>信号或功能</th>
-  <th>芯片内部用途</th>
-  <th>外部访问可能方式</th>
+<tr class="header">
+<th>标准及本章引用版本</th>
+<th>主要对象</th>
+<th>典型内容</th>
+<th>在芯片中的用途</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-  <td>串行数据输入／输出</td>
-  <td>装入状态、卸出响应</td>
-  <td>独立通道、功能引脚复用、压缩接口或数据总线</td>
+<tr class="odd">
+<td>IEEE 1149.1-2013</td>
+<td>测试访问端口和边界扫描</td>
+<td>TAP、指令寄存器、数据寄存器、封装附近的边界单元</td>
+<td>从芯片引脚选择测试功能，测试板级互连等</td>
 </tr>
-<tr>
-  <td>扫描使能</td>
-  <td>选择移位与功能数据</td>
-  <td>专用信号、片上控制器产生或寄存器配置后控制</td>
+<tr class="even">
+<td>IEEE 1500-2022</td>
+<td>SoC 内嵌核</td>
+<td>核包装和核测试信息</td>
+<td>复用核级测试，控制和观察核接口</td>
 </tr>
-<tr>
-  <td>测试时钟</td>
-  <td>移位、启动捕获协议</td>
-  <td>外部测试时钟加片上高速时钟控制</td>
+<tr class="odd">
+<td>IEEE 1687-2014</td>
+<td>片内测试仪器</td>
+<td>可配置访问结构、ICL、PDL</td>
+<td>访问 MBIST、监控器及其他测试寄存器</td>
 </tr>
-<tr>
-  <td>测试模式</td>
-  <td>门控、复位、隔离和压缩模式选择</td>
-  <td>启动配置、TAP 指令、测试控制寄存器等</td>
-</tr>
-<tr>
-  <td>JTAG 信号</td>
-  <td>TAP 状态与寄存器传输</td>
-  <td>常见 TCK、TMS、TDI、TDO，复位配置依实现</td>
+<tr class="even">
+<td>IEEE 1838-2019</td>
+<td>三维堆叠器件中的裸片</td>
+<td>裸片级及堆叠级测试访问</td>
+<td>支持堆叠前后裸片内部和裸片间互连测试</td>
 </tr>
 </tbody>
 </table></div>
-<p>逻辑端口不应直接按数量换算为封装引脚。数据和控制也未必走同一接口：JTAG 可以负责配置某个高速扫描数据通路，而大量向量数据通过并行引脚或片上总线传输。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s06">S06</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s07">S07</a></p>
-<p><a href="../assets/08_access.svg" target="_blank" rel="noopener" title="打开原生插图"><img src="../assets/08_access.svg" alt="图8 测试配置与扫描数据分开" /></a></p>
-<h2 id="3. JTAG 与制造测试">3. JTAG 与制造测试</h2>
-<p><strong>复用一个 TAP。</strong> 在允许修改 TAP 的条件下，增加独立指令与数据寄存器选择，接到测试控制器；需要避免指令冲突并验证复位、旁路和访问权限。不能把内部扫描链直接替换调试数据寄存器而不修改协议。</p>
-<p><strong>多个 TAP 串接。</strong> 让外部 TDI/TDO 依次经过多个 TAP；非目标 TAP 可以按协议进入旁路。串行长度、复位与指令装入都必须正确计算。多个 TAP 串接不等于各自可以在同一组时钟下无条件独立调试。</p>
-<p><strong>按模式选择 TAP。</strong> 外部 JTAG 引脚通过受控选择连接到调试 TAP 或制造测试 TAP；结构更独立，但不被选中的 TAP 不同时取得那组引脚。选择控制必须可靠，不能在传输途中意外切换。</p>
-<p>这些方案都可能实现，但哪一个适合已有系统，要看 TAP 是否可修改、生命周期状态、调试授权和测试数据带宽。厂商工具能够自动加入 TAP，并不代表它有权任意改写既有调试模块的协议。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s23">S23</a></p>
-<h2 id="4. OpenTitan 实例">4. OpenTitan 实例</h2>
-<p>OpenTitan 的 pinmux 文档明确描述了 DFT 模式配置脚和 TAP 选择脚；根据生命周期状态，外部 JTAG 接口可以选择生命周期控制、RISC-V 或 DFT TAP。文档还说明 DFT 控制器可由工具插入，以及 pad 的 <code>ScanRole</code> 可以标记扫描输入或输出。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s07">S07</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s08">S08</a></p>
-<p>这证明“测试信号可以复用引脚、调试与制造访问需要选择及权限控制”是公开设计中实际出现的机制。但公开内容不足以完整重建生产版本所有内部扫描链和每个制造引脚连接，不补写未公开的链号、并发能力和精确引脚表。</p>
-<h2 id="5. 压缩与传输网络">5. 压缩与传输网络</h2>
-<p>解压缩器把较少输入变量转换成较多扫描位，解决编码与数据量问题。扫描数据传输网络把比特送到不同核，解决带宽共享、目的核选择和核之间的调度问题。两者可以同时存在。Tessent Streaming Scan Network 是厂商提供的芯片级扫描数据传输方案示例，其说明强调核级测试与芯片级数据传输之间的解耦。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s05">S05</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s06">S06</a></p>
-<p><strong>分析。</strong> 如果核 A 要 10000 条模式而核 B 只要 500 条，把它们固定绑成相同完成进度可能浪费 B 的通道；数据分发与局部链组织分开后，可以按阶段调整资源。但重新配置也有开销，响应比较与未知值屏蔽仍必须保持核和周期的准确对应。</p>
-<h2 id="6. 近期相关工作">6. 近期相关工作</h2>
-<p>ITC 2025 有 Persistent High-Bandwidth IJTAG Data Delivery 和 Holistic Validation Pattern Generation for IEEE 1687 and Streaming Scan Networks。前者讨论访问数据传输，后者讨论测试基础设施本身的验证。它们不能只根据题目被归为“新的逻辑 ATPG 求解器”。现有材料包含正式摘要，未复现完整实现。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s17">S17</a></p>
-<p>对于多芯片和三维集成，先测试裸片、再测试装配连接、最后测试完整系统是不同阶段。已知健康裸片不能保证封装连接无缺陷；裸片扫描覆盖也不能代替微凸点和高速接口的专项测试。生命周期安全同样需要考虑：制造访问能够读写大量内部状态，功能密钥与正常软件数据不能无保护地暴露。</p>
+<p>标准用途依据 IEEE 官方说明。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a03">A03</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a04">A04</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a05">A05</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a06">A06</a></p>
+<p>以上按已出版版本说明结构概念。检索截止 2026-11-19，IEEE 官方目录将 1149.1-2013 和 1687-2014 标为 <code>Inactive-Reserved</code>，并分别列出 P1149.1、P1687 修订项目。工程交付应明确所采用的标准版本和工具支持范围。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a03">A03</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a05">A05</a></p>
+<p>例如一个 SoC 可由外部 JTAG 选择片内仪器访问指令，再经 IJTAG 配置某个 MBIST 控制器；处理器核内部则使用扫描链完成逻辑测试。MBIST 的 March 操作由控制器在存储器接口执行，外部通常只负责配置、启动和读取结果。</p>
+<h2 id="引脚信号采样与寄存器选择">2. 引脚信号、采样与寄存器选择</h2>
+<h3 id="常见-tap-信号">2.1 常见 TAP 信号</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>信号</th>
+<th>方向</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TCK</code></td>
+<td>输入</td>
+<td>TAP 时钟</td>
+</tr>
+<tr class="even">
+<td><code>TMS</code></td>
+<td>输入</td>
+<td>选择 TAP 的下一个状态</td>
+</tr>
+<tr class="odd">
+<td><code>TDI</code></td>
+<td>输入</td>
+<td>串行输入指令或数据</td>
+</tr>
+<tr class="even">
+<td><code>TDO</code></td>
+<td>输出</td>
+<td>串行输出指令或数据</td>
+</tr>
+<tr class="odd">
+<td><code>TRSTn</code></td>
+<td>可选输入</td>
+<td>异步复位 TAP，是否提供依设计而定</td>
+</tr>
+</tbody>
+</table></div>
+<p>在常见实现中，TAP 状态和串行输入于 <code>TCK</code> 上升沿采样，<code>TDO</code> 在下降沿更新，使外部接收器可以在后续规定时刻采样。具体建立保持和输出有效时间以目标器件说明为准。Microchip 的 TAP 文档给出了 16 状态控制及移位时的输出行为。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a09">A09</a></p>
+<h3 id="ir-与-dr">2.2 IR 与 DR</h3>
+<p>指令寄存器（Instruction Register，IR）决定当前要访问哪一个测试功能；数据寄存器（Data Register，DR）承载该功能的数据。不同指令可以选择不同长度的 DR。常见的 <code>BYPASS</code> 选择一位旁路寄存器，<code>IDCODE</code> 用于读取器件标识；具体支持的指令由器件定义。</p>
+<p>IR 与 DR 都通常区分移位状态和更新状态。移位时串行寄存器中的中间值不断变化，真正控制测试功能的值在更新阶段生效。这样可以避免输入一半时就改变工作模式。</p>
+<p>边界扫描寄存器、调试数据寄存器、测试控制寄存器和 IJTAG 入口都可能由不同 IR 指令选择。内部逻辑扫描是否直接经过 <code>TDI/TDO</code>，则由芯片测试架构决定。</p>
+<figure>
+<img src="../assets/08_access.svg" alt="图8 测试配置与扫描数据分开" />
+<figcaption aria-hidden="true">图8 测试配置与扫描数据分开</figcaption>
+</figure>
+<h2 id="tap-的-16-个状态">3. TAP 的 16 个状态</h2>
+<p>下表使用上升沿到达前的当前状态，并列出该沿采样 <code>TMS</code> 后进入的状态。DR 和 IR 分支具有相同的捕获、移位、暂停、退出、更新结构。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>当前状态</th>
+<th><code>TMS=0</code> 后进入</th>
+<th><code>TMS=1</code> 后进入</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Test-Logic-Reset</td>
+<td>Run-Test/Idle</td>
+<td>Test-Logic-Reset</td>
+</tr>
+<tr class="even">
+<td>Run-Test/Idle</td>
+<td>Run-Test/Idle</td>
+<td>Select-DR-Scan</td>
+</tr>
+<tr class="odd">
+<td>Select-DR-Scan</td>
+<td>Capture-DR</td>
+<td>Select-IR-Scan</td>
+</tr>
+<tr class="even">
+<td>Capture-DR</td>
+<td>Shift-DR</td>
+<td>Exit1-DR</td>
+</tr>
+<tr class="odd">
+<td>Shift-DR</td>
+<td>Shift-DR</td>
+<td>Exit1-DR</td>
+</tr>
+<tr class="even">
+<td>Exit1-DR</td>
+<td>Pause-DR</td>
+<td>Update-DR</td>
+</tr>
+<tr class="odd">
+<td>Pause-DR</td>
+<td>Pause-DR</td>
+<td>Exit2-DR</td>
+</tr>
+<tr class="even">
+<td>Exit2-DR</td>
+<td>Shift-DR</td>
+<td>Update-DR</td>
+</tr>
+<tr class="odd">
+<td>Update-DR</td>
+<td>Run-Test/Idle</td>
+<td>Select-DR-Scan</td>
+</tr>
+<tr class="even">
+<td>Select-IR-Scan</td>
+<td>Capture-IR</td>
+<td>Test-Logic-Reset</td>
+</tr>
+<tr class="odd">
+<td>Capture-IR</td>
+<td>Shift-IR</td>
+<td>Exit1-IR</td>
+</tr>
+<tr class="even">
+<td>Shift-IR</td>
+<td>Shift-IR</td>
+<td>Exit1-IR</td>
+</tr>
+<tr class="odd">
+<td>Exit1-IR</td>
+<td>Pause-IR</td>
+<td>Update-IR</td>
+</tr>
+<tr class="even">
+<td>Pause-IR</td>
+<td>Pause-IR</td>
+<td>Exit2-IR</td>
+</tr>
+<tr class="odd">
+<td>Exit2-IR</td>
+<td>Shift-IR</td>
+<td>Update-IR</td>
+</tr>
+<tr class="even">
+<td>Update-IR</td>
+<td>Run-Test/Idle</td>
+<td>Select-DR-Scan</td>
+</tr>
+</tbody>
+</table></div>
+<p>标准状态和厂商实现文档见 <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a03">A03</a>、<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a09">A09</a>。</p>
+<p>几个直接推论有助于编写访问程序：</p>
+<ol type="1">
+<li>连续五个时钟保持 <code>TMS=1</code>，可从任意上述状态进入 Test-Logic-Reset。</li>
+<li>从 Test-Logic-Reset 输入一个 <code>TMS=0</code>，进入 Run-Test/Idle。</li>
+<li>只要处于 Shift-DR 或 Shift-IR，当前时钟沿就执行相应移位；最后一位的那个沿可以同时令 <code>TMS=1</code>，在移位后退出。</li>
+<li>从 Capture 进入 Shift 的时钟用于完成捕获并转入移位阶段，数据位数应按后续实际移位沿统计。</li>
+<li>Pause 状态允许暂时停止移位而保留已移入的数据；恢复时经过 Exit2 返回 Shift。</li>
+</ol>
+<p>本章的周期计算将状态转移和寄存器操作分开记录，并按完整 TCK 周期计数。更新寄存器的具体有效边沿由硬件实现和标准要求决定，不能把一次进入 Update 状态的上升沿等同于全部更新时序。</p>
+<h2 id="ir-操作的逐周期计算">4. IR 操作的逐周期计算</h2>
+<h3 id="装入四位教学指令">4.1 装入四位教学指令</h3>
+<p>假设 TAP 的 IR 长度为 4，自定义指令 <code>TEST_CTRL=0b0010</code>，本例规定按 IR 最低位先输入。该指令编码仅用于教学。开始时处于 Run-Test/Idle。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">周期</th>
+<th>沿前状态</th>
+<th style="text-align: right;"><code>TMS</code></th>
+<th style="text-align: right;"><code>TDI</code></th>
+<th>沿后状态及动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Run-Test/Idle</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">不使用</td>
+<td>Select-DR-Scan</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Select-DR-Scan</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">不使用</td>
+<td>Select-IR-Scan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Select-IR-Scan</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">不使用</td>
+<td>Capture-IR</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Capture-IR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">不使用</td>
+<td>Shift-IR，完成捕获阶段</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Shift-IR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>R</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">IR[0]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Shift-IR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>R</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">IR[1]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Shift-IR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>R</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">IR[2]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Shift-IR</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>R</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">IR[3]</annotation></semantics></math>，进入 Exit1-IR</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Exit1-IR</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">不使用</td>
+<td>Update-IR，按规定边沿更新</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>Update-IR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">不使用</td>
+<td>Run-Test/Idle</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以 <code>TMS</code> 序列是 <code>1,1,0,0,0,0,0,1,1,0</code>，有效 <code>TDI</code> 序列是 <code>0,1,0,0</code>。</p>
+<h3 id="一般-ir-长度">4.2 一般 IR 长度</h3>
+<p>从 Idle 进入 Shift-IR 需要 4 个状态转移周期，移位 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 位需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 个周期，退出并回到 Idle 需要 2 个周期，故</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>I</mi><mi>R</mi></mrow></msub><mo>=</mo><mi>n</mi><mo>+</mo><mn>6</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{IR}=n+6.
+</annotation></semantics></math></p>
+<p>这个公式包含最后一位移出 Shift 的那个周期，不再额外为退出增加一次移位。若程序从其他状态开始，或者结束于 Pause，需要重新按状态表计算。</p>
+<h2 id="dr-操作读取和总访问时间">5. DR 操作、读取和总访问时间</h2>
+<h3 id="写入八位数据">5.1 写入八位数据</h3>
+<p>假设当前 <code>TEST_CTRL</code> 指令选择 8 位控制寄存器，需写入 <code>0xA5</code>，从 Run-Test/Idle 开始。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th><code>TMS</code></th>
+<th style="text-align: right;">周期数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>进入 Shift-DR</td>
+<td><code>1,0,0</code></td>
+<td style="text-align: right;">3</td>
+<td>经过 Select-DR、Capture-DR</td>
+</tr>
+<tr class="even">
+<td>移位前七位</td>
+<td><code>0,0,0,0,0,0,0</code></td>
+<td style="text-align: right;">7</td>
+<td><code>TDI=1,0,1,0,0,1,0</code></td>
+</tr>
+<tr class="odd">
+<td>移位最后一位</td>
+<td><code>1</code></td>
+<td style="text-align: right;">1</td>
+<td><code>TDI=1</code>，进入 Exit1-DR</td>
+</tr>
+<tr class="even">
+<td>更新并返回 Idle</td>
+<td><code>1,0</code></td>
+<td style="text-align: right;">2</td>
+<td>进入 Update-DR 后返回</td>
+</tr>
+</tbody>
+</table></div>
+<p>总周期数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">3+8+2=13</annotation></semantics></math>。一般长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 的 DR，从 Idle 出发并回到 Idle：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>D</mi><mi>R</mi></mrow></msub><mo>=</mo><mi>m</mi><mo>+</mo><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{DR}=m+5.
+</annotation></semantics></math></p>
+<p>移入新数据的同时，<code>TDO</code> 可输出捕获阶段得到的旧状态或响应。它输出的是哪一种内容，需要查看被选 DR 的定义。写入控制字后的执行结果通常需要等待，再发起另一次捕获和读取。</p>
+<h3 id="从未知状态开始的完整操作">5.2 从未知状态开始的完整操作</h3>
+<p>先保持五次 <code>TMS=1</code> 复位，再用一次 <code>TMS=0</code> 进入 Idle，之后执行四位 IR 和八位 DR 操作：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>5</mn><mo>+</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>29</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{total}=5+1+(4+6)+(8+5)=29.
+</annotation></semantics></math></p>
+<p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>T</mi><mi>C</mi><mi>K</mi></mrow></msub><mo>=</mo><mn>10</mn><mspace width="0.167em"></mspace><mi>M</mi><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">f_{TCK}=10\,MHz</annotation></semantics></math>，仅 TAP 时钟时间为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>29</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2.9</mn><mspace width="0.167em"></mspace><mi>μ</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T=29/(10\times10^6)=2.9\,\mu s.
+</annotation></semantics></math></p>
+<p>这个值不含上位机通信延迟、目标操作等待和其他协议要求。若测试控制寄存器启动了耗时 1 ms 的 MBIST，完成时间应包含该执行时间，不能只计算写寄存器所用的几微秒。</p>
+<h3 id="小数据块的状态开销">5.3 小数据块的状态开销</h3>
+<p>连续访问相同 DR 时，IR 无需每次重写。若每次传输 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 位且都回到 Idle，有效移位比例为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mrow><mi>D</mi><mi>R</mi></mrow></msub><mo>=</mo><mfrac><mi>m</mi><mrow><mi>m</mi><mo>+</mo><mn>5</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\eta_{DR}=\frac m{m+5}.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">m=32</annotation></semantics></math> 时为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mi>/</mi><mn>37</mn><mo>≈</mo><mn>86.49</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">32/37\approx86.49\%</annotation></semantics></math>；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">m=4096</annotation></semantics></math> 时为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4096</mn><mi>/</mi><mn>4101</mn><mo>≈</mo><mn>99.88</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4096/4101\approx99.88\%</annotation></semantics></math>。实际应用还可能在 Idle 等待，或通过其他允许的状态序列减少开销，应以最终向量为准。</p>
+<h2 id="多个-tap-串接时怎样计算长度">6. 多个 TAP 串接时怎样计算长度</h2>
+<p>两个 TAP 串接，IR 长度分别为 5 和 4。一次 IR 操作必须经过两者，总长度为 9，因此从 Idle 到 Idle 需要</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>I</mi><mi>R</mi></mrow></msub><mo>=</mo><mn>9</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>15</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{IR}=9+6=15.
+</annotation></semantics></math></p>
+<p>若目标 TAP 选择 32 位 DR，另一个 TAP 选择一位 BYPASS，数据总长度为 33，需要</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>D</mi><mi>R</mi></mrow></msub><mo>=</mo><mn>33</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>38</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{DR}=33+5=38.
+</annotation></semantics></math></p>
+<p>从任意状态复位、装入指令再访问数据，总计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>15</mn><mo>+</mo><mn>38</mn><mo>=</mo><mn>59</mn></mrow><annotation encoding="application/x-tex">6+15+38=59</annotation></semantics></math> 个 TCK。若两个 TAP 都保持较长数据寄存器，传输长度随之增加。</p>
+<p>串行位顺序也需要按芯片连接次序展开。最先发送的数据最终到达离外部 TDI 最远的寄存器位置。调试器中配置的 TAP 次序、IR 长度与设备列表必须和实际电路一致，否则后续 DR 的长度和含义会改变。</p>
+<p>多个 TAP 共享 TCK/TMS 时，其状态机同步接受相同转移。为一个器件选择目标指令、为其他器件选择 BYPASS，是隔离访问对象的常用方法。</p>
+<h2 id="ijtagsib-如何改变扫描路径">7. IJTAG：SIB 如何改变扫描路径</h2>
+<h3 id="移位级和更新级">7.1 移位级和更新级</h3>
+<p>分段插入位（Segment Insertion Bit，SIB）用于决定某个内部扫描段是否参与当前访问。典型 SIB 包含移位级和更新级：移位级接收下一个配置值，更新级控制当前路径。只有更新发生后，下一次扫描的路径才改变。ICL 描述网络连接和控制关系，PDL 描述对仪器的读写及执行操作。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a11">A11</a></p>
+<p>这种双级设计使路径在一次移位过程中保持稳定。若每移入一位就立即改变路径长度，控制程序将难以确定后续比特进入哪个寄存器。</p>
+<h3 id="一个-sib-和八位仪器的例子">7.2 一个 SIB 和八位仪器的例子</h3>
+<p>设 SIB=0 时，活动路径只有一位 SIB；SIB=1 时，插入一个八位仪器寄存器，总长为九位。假设 IJTAG 指令已经选中，TAP 从 Idle 开始。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>操作</th>
+<th style="text-align: right;">操作开始时的活动长度</th>
+<th>移入数据</th>
+<th>更新后的路径</th>
+<th style="text-align: right;">TCK 数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>打开 SIB</td>
+<td style="text-align: right;">1</td>
+<td><code>1</code></td>
+<td>九位路径</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1+5=6</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>访问仪器并保持打开</td>
+<td style="text-align: right;">9</td>
+<td>仪器八位与 SIB=1</td>
+<td>九位路径</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">9+5=14</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>访问仪器并关闭</td>
+<td style="text-align: right;">9</td>
+<td>仪器八位与 SIB=0</td>
+<td>一位路径</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">9+5=14</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>若目标只是完成一次仪器写入后关闭，可在第二次九位扫描中同时写入数据和 SIB=0，总计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>14</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">6+14=20</annotation></semantics></math> 个 TCK。仪器操作在本次更新阶段完成，路径在随后访问时变短。</p>
+<h3 id="具体比特序列">7.3 具体比特序列</h3>
+<p>为说明位序，本例规定打开后的物理次序从 TDI 到 TDO 依次是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>7</mn></msub><mo>,</mo><msub><mi>I</mi><mn>6</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>I</mi><mn>0</mn></msub><mo>,</mo><mi>S</mi><mi>I</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">I_7,I_6,\ldots,I_0,SIB</annotation></semantics></math>。要写入仪器值 <code>0x96</code> 并保持 SIB 打开，按时间发送</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mi>I</mi><mi>B</mi><mo>,</mo><msub><mi>I</mi><mn>0</mn></msub><mo>,</mo><msub><mi>I</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>I</mi><mn>7</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+[SIB,I_0,I_1,\ldots,I_7]=[1,0,1,1,0,1,0,0,1].
+</annotation></semantics></math></p>
+<p>最先发送的 1 最终到达靠近 TDO 的 SIB，后续八位按仪器最低位到最高位进入。其他结构的 SIB 位置可能不同，应由 ICL 和实际连接计算。</p>
+<h3 id="重复访问的开销">7.4 重复访问的开销</h3>
+<p>需要连续访问该八位仪器十次时：</p>
+<ul>
+<li>每次都打开、访问并关闭：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>+</mo><mn>14</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">10(6+14)=200</annotation></semantics></math> 个 TCK。</li>
+<li>只在第一次打开，连续访问十次，在最后一次顺便关闭：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>10</mn><mo>×</mo><mn>14</mn><mo>=</mo><mn>146</mn></mrow><annotation encoding="application/x-tex">6+10\times14=146</annotation></semantics></math> 个 TCK。</li>
+</ul>
+<p>第二种方式减少 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>54</mn><mi>/</mi><mn>200</mn><mo>=</mo><mn>27</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">54/200=27\%</annotation></semantics></math> 的 TAP 周期。这个结果来自本例固定拓扑和状态路径。更复杂网络还包括上级 SIB、其他活动段和等待时间。</p>
+<h3 id="icl-与-pdl-怎样配合">7.5 ICL 与 PDL 怎样配合</h3>
+<p>ICL 给出可访问寄存器的位置、长度、选择条件和扫描连接。PDL 可以描述对一个仪器的操作次序，例如写入算法选择、启动测试、等待完成、读取失败标志。工具根据芯片级访问网络，把仪器级操作展开为实际 TAP 状态、SIB 配置和比特传输。</p>
+<p>对一个 MBIST 仪器，操作表可以写为：</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">顺序</th>
+<th>仪器操作</th>
+<th>芯片级需要完成的工作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>选择测试算法及存储器组</td>
+<td>选中访问指令，打开相关 SIB，写控制寄存器</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>写启动位</td>
+<td>更新控制寄存器，满足启动时钟要求</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>等待完成</td>
+<td>提供运行时钟或按规定读取状态</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>读取 <code>done</code>、<code>fail</code> 和诊断寄存器</td>
+<td>捕获状态并串行读出</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>恢复空闲</td>
+<td>清除控制，关闭不再使用的访问段</td>
+</tr>
+</tbody>
+</table></div>
+<p>仪器内部执行算法和外部数据访问应分别计算时间。访问软件还应处理忙状态、超时及结果寄存器清除方式。</p>
+<h2 id="已有-risc-v-调试-jtag-怎样加入测试访问">8. 已有 RISC-V 调试 JTAG 怎样加入测试访问</h2>
+<h3 id="先区分-dmdtm-和-tap">8.1 先区分 DM、DTM 和 TAP</h3>
+<p>RISC-V Debug Module（DM）提供调试功能；Debug Transport Module（DTM）把外部传输转换成对 DM 的访问；采用 JTAG 的 DTM 使用 TAP 的 IR/DR 机制。RISC-V Debug 1.0 规定 JTAG DTM 的 IR 至少为五位，并定义 <code>IDCODE</code>、<code>dtmcs</code>、<code>dmi</code>、<code>BYPASS</code> 等编码。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a10">A10</a></p>
+<p>已有 DM 不会自动提供制造扫描访问。若工程需要新增测试控制寄存器，可根据可修改范围选择以下结构。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>主要修改</th>
+<th>需要验证的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>同一 TAP 新增测试指令</td>
+<td>增加指令译码和独立 DR 选择</td>
+<td>保留原指令行为，检查复位、旁路和所有编码</td>
+</tr>
+<tr class="even">
+<td>独立制造 TAP 串接</td>
+<td>增加 TAP 及串行连接</td>
+<td>总 IR/DR 长度、BYPASS、链顺序和调试配置</td>
+</tr>
+<tr class="odd">
+<td>引脚按模式连接不同 TAP</td>
+<td>增加受控选择</td>
+<td>选择时刻、未选 TAP 状态、生命周期控制</td>
+</tr>
+<tr class="even">
+<td>TAP 只负责配置高速扫描通道</td>
+<td>增加测试控制寄存器和数据接口</td>
+<td>配置生效、数据方向、捕获与响应对应关系</td>
+</tr>
+</tbody>
+</table></div>
+<p>自定义指令可以命名为 <code>MBIST_ACCESS</code> 或 <code>DFT_ACCESS</code>，具体编码需要检查已有指令表和架构保留范围。指令名称本身不规定后面的 DR、IJTAG 网络或控制器行为。</p>
+<h3 id="opentitan-的公开实现例子">8.2 OpenTitan 的公开实现例子</h3>
+<p>OpenTitan pinmux 文档描述根据生命周期及配置脚在不同 TAP 之间选择，并提供 DFT 模式相关控制。它展示了测试访问、调试访问和引脚复用如何协同组织。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#s07">S07</a></p>
+<p>借鉴这一类结构时，可先列出芯片各生命周期允许的访问对象，再定义选择和复位行为。访问测试寄存器、处理器调试寄存器和安全状态的权限应分别控制，并检查退出制造模式后外部接口的实际行为。</p>
+<h2 id="大规模扫描数据为何需要单独考虑带宽">9. 大规模扫描数据为何需要单独考虑带宽</h2>
+<h3 id="理想下限">9.1 理想下限</h3>
+<p>设待传输的输入数据量为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> 位，拥有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> 条每周期传送一位的通道，频率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>，则理想输入传输时间至少为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi></mrow></msub><mo>≥</mo><mfrac><mi>V</mi><mrow><mi>W</mi><mi>f</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_{data}\ge\frac V{Wf}.
+</annotation></semantics></math></p>
+<p>实际还要计入协议效率、控制信息、捕获等待、响应数据和并发限制。若有效利用率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>，近似写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mi>f</mi><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V/(Wf\eta)</annotation></semantics></math>。</p>
+<p>假设经过编码后仍有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>9</mn></msup><annotation encoding="application/x-tex">10^9</annotation></semantics></math> 位输入数据：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>传输方式</th>
+<th style="text-align: right;">理想输入带宽</th>
+<th style="text-align: right;">理想输入时间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>单路 20 MHz 串行</td>
+<td style="text-align: right;">20 Mbit/s</td>
+<td style="text-align: right;">50 s</td>
+</tr>
+<tr class="even">
+<td>八路 50 MHz 并行</td>
+<td style="text-align: right;">400 Mbit/s</td>
+<td style="text-align: right;">2.5 s</td>
+</tr>
+<tr class="odd">
+<td>八路 50 MHz，并考虑 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\eta=0.8</annotation></semantics></math></td>
+<td style="text-align: right;">320 Mbit/s</td>
+<td style="text-align: right;">3.125 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些都是固定数据量下的算例。压缩配置改变后，数据量、向量数、内部链长和运行频率都可能变化，应重新计算完整测试时间。</p>
+<h3 id="配置与大量数据传输可以分工">9.2 配置与大量数据传输可以分工</h3>
+<p>JTAG 适合少引脚配置和仪器访问。对于大量逻辑扫描数据，可以由 JTAG 先配置测试模式，再通过并行扫描端口或片上数据总线传送。核内部使用自己的扫描链及解压缩器，芯片级传输结构负责把数据送到目标核。厂商的 Streaming Scan Network 是这类组织方式的一个实例。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#s06">S06</a></p>
+<p>假设核 A 需要传输 800 Mbit，核 B 需要 200 Mbit，两者共享总带宽 100 Mbit/s。在可任意分配且无其他限制的理想模型中，总数据量给出 10 s 的下界。若固定各分 50 Mbit/s，A 需要 16 s、B 需要 4 s，整体在 16 s 结束。若 B 完成后把全部带宽交给 A，前 4 s 各处理 200 Mbit，之后 A 剩余 600 Mbit 用 6 s 处理，总计 10 s。</p>
+<p>这个算例说明动态分配的潜在收益。实际还要满足核局部扫描频率、数据缓存、响应带宽、重配置和功率限制，第 09 章讨论并发安排。</p>
+<h2 id="至-2026-年学术研究补充">10. 2025 至 2026 年学术研究补充</h2>
+<h3 id="持续高带宽-ijtag-访问">10.1 持续高带宽 IJTAG 访问</h3>
+<p>ITC 2025 的 Persistent High-Bandwidth IJTAG Data Delivery 讨论让高带宽访问在整个测试会话中保持活动，以减少通过全局 IJTAG 反复配置的时间。这里依据会议正式摘要介绍研究目标。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a12">A12</a></p>
+<p>本章 SIB 算例可帮助理解配置开销为何值得单独统计。研究评价时，应把首次配置、后续重配置、有效数据和目标仪器运行时间分项列出。</p>
+<h3 id="测试访问结构自身的验证">10.2 测试访问结构自身的验证</h3>
+<p>ITC 2025 的 Holistic Validation Pattern Generation for IEEE 1687 and Streaming Scan Networks 研究 SSN 和高带宽 IJTAG 的功能验证向量生成与组织，正式摘要强调多组件并发验证。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a13">A13</a></p>
+<p>对于教学工程，可从小型可检验性质开始：关闭的 SIB 段不参与当前路径；Update 前路径保持不变；每个选中寄存器的读写长度正确；并发访问不错误修改其他仪器。这些性质可以通过状态机模型和无故障仿真检查。</p>
+<h3 id="ijtag-访问认证">10.3 IJTAG 访问认证</h3>
+<p>2026 年发表的 Secure and scalable access protocol for enhancing IEEE 1687 network security 提出动态选择多个模板来组织认证信息传输，并增加辅助寄存器调整相关活动。论文使用 ITC’16 IJTAG 电路和 Nangate 45 nm 库进行综合，功耗相关分析采用 VCD 翻转统计。本节依据开放全文的方法及实验部分介绍。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#a14">A14</a></p>
+<p>这类工作把访问时间、认证逻辑面积和安全评价一起纳入设计。工程上可继续检查在目标测试接口、故障处理和生命周期条件下的功能行为，并用实际实现条件评价功耗相关特征。</p>
+<h2 id="练习与参考答案">11. 练习与参考答案</h2>
+<p><strong>练习 1：TAP 周期数。</strong> 从 Idle 开始，先装入五位 IR，再访问 17 位 DR，每次都回到 Idle。共多少 TCK？</p>
+<p><strong>答案：</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mo>+</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">(5+6)+(17+5)=33</annotation></semantics></math> 个 TCK。若还需从未知状态复位并进入 Idle，再加 6 个。</p>
+<p><strong>练习 2：三个 TAP。</strong> IR 长度为 4、5、6；目标 TAP 的 DR 是 64 位，另外两个都选 BYPASS。一次 IR 加一次 DR 需要多少周期？</p>
+<p><strong>答案：</strong> IR 总长为 15，操作需要 21；DR 总长为 66，操作需要 71；合计 92 个 TCK。</p>
+<p><strong>练习 3：SIB。</strong> 一个 SIB 控制 16 位仪器，关闭时长度为 1。先打开，再访问并关闭，共多少周期？</p>
+<p><strong>答案：</strong> 打开使用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1+5=6</annotation></semantics></math>；当前打开路径长 17，第二次操作使用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">17+5=22</annotation></semantics></math>；合计 28 个 TCK。</p>
+<p><strong>练习 4：带宽。</strong> 数据量为 240 Mbit，四路通道各 30 MHz，有效利用率为 75%。输入传输时间是多少？</p>
+<p><strong>答案：</strong> 有效带宽 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>30</mn><mo>×</mo><mn>0.75</mn><mo>=</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">4\times30\times0.75=90</annotation></semantics></math> Mbit/s，时间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>240</mn><mi>/</mi><mn>90</mn><mo>≈</mo><mn>2.667</mn></mrow><annotation encoding="application/x-tex">240/90\approx2.667</annotation></semantics></math> s。</p>
+<p>本章的 TAP 转移、复位可达性、IR/DR 位数、SIB 次序及时间计算由 <code>src/examples_hardware.py</code> 核算。</p>
 <hr />
 <p><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">上一篇</a> · <a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">下一篇</a></p>
-<div class="footer">资料检索截止：2026-10-17。此页为 Markdown 的离线阅读副本；编辑后需重新生成。图示、算例模型与论文证据范围分别说明。</div></main></div></body></html>
+<div class="footer">资料检索截止：2026-11-19。公式使用原生 MathML，图片与公式均可离线阅读。教学算例的运行方式见第 14 章。</div></main></div></body></html>

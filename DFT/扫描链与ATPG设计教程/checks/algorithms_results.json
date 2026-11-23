@@ -1,0 +1,764 @@
+{
+  "scope": "Synthetic Boolean, fixed-delay-budget, and set-cover teaching calculations.",
+  "coverage": {
+    "all_percent": 96.0,
+    "testable_percent": 97.95918367346938,
+    "weighted_collapsed_percent": 70.0
+  },
+  "timing_ns": {
+    "period": 1.0,
+    "tcq": 0.08,
+    "setup": 0.07,
+    "uncertainty": 0.05,
+    "data_budget": 0.8,
+    "healthy_slow_path": 0.72,
+    "defective_slow_path": 0.84,
+    "healthy_fast_path": 0.3,
+    "defective_fast_path": 0.42
+  },
+  "target_detection_sets": {
+    "a/sa0": [
+      "1100",
+      "1101",
+      "1111"
+    ],
+    "a/sa1": [
+      "0100",
+      "0101",
+      "0111"
+    ],
+    "b/sa0": [
+      "1100",
+      "1101",
+      "1111"
+    ],
+    "b/sa1": [
+      "1000",
+      "1001",
+      "1011"
+    ],
+    "c/sa0": [
+      "0010",
+      "0011",
+      "0110",
+      "0111",
+      "1010",
+      "1011"
+    ],
+    "c/sa1": [
+      "0000",
+      "0001",
+      "0100",
+      "0101",
+      "1000",
+      "1001"
+    ],
+    "d/sa0": [
+      "0001",
+      "0011",
+      "0101",
+      "0111",
+      "1001",
+      "1011",
+      "1101",
+      "1111"
+    ],
+    "d/sa1": [
+      "0000",
+      "0010",
+      "0100",
+      "0110",
+      "1000",
+      "1010",
+      "1100",
+      "1110"
+    ],
+    "n1/sa0": [
+      "1100",
+      "1101",
+      "1111"
+    ],
+    "n1/sa1": [
+      "0000",
+      "0001",
+      "0011",
+      "0100",
+      "0101",
+      "0111",
+      "1000",
+      "1001",
+      "1011"
+    ],
+    "n2/sa0": [
+      "0010",
+      "0011",
+      "0110",
+      "0111",
+      "1010",
+      "1011",
+      "1100",
+      "1101",
+      "1110",
+      "1111"
+    ],
+    "n2/sa1": [
+      "0000",
+      "0001",
+      "0100",
+      "0101",
+      "1000",
+      "1001"
+    ],
+    "y/sa0": [
+      "0001",
+      "0010",
+      "0101",
+      "0110",
+      "1001",
+      "1010",
+      "1100",
+      "1110"
+    ],
+    "y/sa1": [
+      "0000",
+      "0011",
+      "0100",
+      "0111",
+      "1000",
+      "1011",
+      "1101",
+      "1111"
+    ],
+    "z/sa0": [
+      "1101",
+      "1111"
+    ],
+    "z/sa1": [
+      "0000",
+      "0001",
+      "0010",
+      "0011",
+      "0100",
+      "0101",
+      "0110",
+      "0111",
+      "1000",
+      "1001",
+      "1010",
+      "1011",
+      "1100",
+      "1110"
+    ],
+    "n1/pin0/sa0": [
+      "1100",
+      "1101",
+      "1111"
+    ],
+    "n1/pin0/sa1": [
+      "0100",
+      "0101",
+      "0111"
+    ],
+    "n1/pin1/sa0": [
+      "1100",
+      "1101",
+      "1111"
+    ],
+    "n1/pin1/sa1": [
+      "1000",
+      "1001",
+      "1011"
+    ],
+    "n2/pin0/sa0": [
+      "1100",
+      "1101"
+    ],
+    "n2/pin0/sa1": [
+      "0000",
+      "0001",
+      "0100",
+      "0101",
+      "1000",
+      "1001"
+    ],
+    "n2/pin1/sa0": [
+      "0010",
+      "0011",
+      "0110",
+      "0111",
+      "1010",
+      "1011"
+    ],
+    "n2/pin1/sa1": [
+      "0000",
+      "0001",
+      "0100",
+      "0101",
+      "1000",
+      "1001"
+    ],
+    "y/pin0/sa0": [
+      "0010",
+      "0011",
+      "0110",
+      "0111",
+      "1010",
+      "1011",
+      "1100",
+      "1101",
+      "1110",
+      "1111"
+    ],
+    "y/pin0/sa1": [
+      "0000",
+      "0001",
+      "0100",
+      "0101",
+      "1000",
+      "1001"
+    ],
+    "y/pin1/sa0": [
+      "0001",
+      "0011",
+      "0101",
+      "0111",
+      "1001",
+      "1011",
+      "1101",
+      "1111"
+    ],
+    "y/pin1/sa1": [
+      "0000",
+      "0010",
+      "0100",
+      "0110",
+      "1000",
+      "1010",
+      "1100",
+      "1110"
+    ],
+    "z/pin0/sa0": [
+      "1101",
+      "1111"
+    ],
+    "z/pin0/sa1": [
+      "0001",
+      "0011",
+      "0101",
+      "0111",
+      "1001",
+      "1011"
+    ],
+    "z/pin1/sa0": [
+      "1101",
+      "1111"
+    ],
+    "z/pin1/sa1": [
+      "1100",
+      "1110"
+    ]
+  },
+  "and_detection_sets": {
+    "a/sa0": [
+      "11"
+    ],
+    "a/sa1": [
+      "01"
+    ],
+    "b/sa0": [
+      "11"
+    ],
+    "b/sa1": [
+      "10"
+    ],
+    "y/sa0": [
+      "11"
+    ],
+    "y/sa1": [
+      "00",
+      "01",
+      "10"
+    ],
+    "y/pin0/sa0": [
+      "11"
+    ],
+    "y/pin0/sa1": [
+      "01"
+    ],
+    "y/pin1/sa0": [
+      "11"
+    ],
+    "y/pin1/sa1": [
+      "10"
+    ]
+  },
+  "conditional_fault": [
+    {
+      "input": "00",
+      "good": 0,
+      "output_sa1": 1,
+      "conditional_fault": 0
+    },
+    {
+      "input": "01",
+      "good": 0,
+      "output_sa1": 1,
+      "conditional_fault": 1
+    },
+    {
+      "input": "10",
+      "good": 0,
+      "output_sa1": 1,
+      "conditional_fault": 0
+    },
+    {
+      "input": "11",
+      "good": 1,
+      "output_sa1": 1,
+      "conditional_fault": 1
+    }
+  ],
+  "detection_equivalence_classes": 16,
+  "error_response_equivalence_classes": 18,
+  "scoap": {
+    "a": {
+      "CC0": 1,
+      "CC1": 1,
+      "CO": 4
+    },
+    "b": {
+      "CC0": 1,
+      "CC1": 1,
+      "CO": 4
+    },
+    "c": {
+      "CC0": 1,
+      "CC1": 1,
+      "CO": 5
+    },
+    "d": {
+      "CC0": 1,
+      "CC1": 1,
+      "CO": 3
+    },
+    "n1": {
+      "CC0": 2,
+      "CC1": 3,
+      "CO": 2
+    },
+    "n2": {
+      "CC0": 4,
+      "CC1": 2,
+      "CO": 2
+    },
+    "y": {
+      "CC0": 4,
+      "CC1": 4,
+      "CO": 0
+    },
+    "z": {
+      "CC0": 2,
+      "CC1": 5,
+      "CO": 0
+    }
+  },
+  "branch_observability": {
+    "z/pin0": 2,
+    "z/pin1": 4,
+    "y/pin0": 2,
+    "y/pin1": 3,
+    "n2/pin0": 4,
+    "n2/pin1": 5,
+    "n1/pin0": 4,
+    "n1/pin1": 4
+  },
+  "gate_cnf_truth_checks": 24,
+  "not_cnf_truth_checks": 4,
+  "dpll_branching_witnesses": [
+    "11"
+  ],
+  "fixed_input_miter_checks": 512,
+  "redundant_node_faults": {
+    "sa0": [],
+    "sa1": [
+      "00",
+      "01"
+    ]
+  },
+  "generation_control": {
+    "constrained_cube_checks": 81,
+    "illegal_detecting_pattern": "1101",
+    "illegal_completion_status": "NO_LEGAL_COMPLETION",
+    "verified_legal_completion": "1100",
+    "mixed_outcomes": {
+      "required_count": 3,
+      "required_faults": [
+        "n/sa0",
+        "a/sa0",
+        "n/sa1"
+      ],
+      "patterns": [
+        "00"
+      ],
+      "results": {
+        "n/sa0": "PROVEN_UNTESTABLE",
+        "a/sa0": "RESOURCE_LIMIT",
+        "n/sa1": "DETECTED"
+      },
+      "calls": [
+        {
+          "fault": "n/sa0",
+          "attempt": 1,
+          "status": "PROVEN_UNTESTABLE"
+        },
+        {
+          "fault": "a/sa0",
+          "attempt": 1,
+          "status": "ABORT"
+        },
+        {
+          "fault": "n/sa1",
+          "attempt": 1,
+          "status": "SUCCESS"
+        },
+        {
+          "fault": "a/sa0",
+          "attempt": 2,
+          "status": "ABORT"
+        }
+      ],
+      "call_count": 4,
+      "detected_count": 1,
+      "all_fault_coverage_percent": 33.333333333333336
+    },
+    "total_call_budget": {
+      "required_count": 3,
+      "required_faults": [
+        "n/sa0",
+        "a/sa0",
+        "n/sa1"
+      ],
+      "patterns": [],
+      "results": {
+        "n/sa0": "PROVEN_UNTESTABLE",
+        "a/sa0": "RESOURCE_LIMIT",
+        "n/sa1": "RESOURCE_LIMIT"
+      },
+      "calls": [
+        {
+          "fault": "n/sa0",
+          "attempt": 1,
+          "status": "PROVEN_UNTESTABLE"
+        },
+        {
+          "fault": "a/sa0",
+          "attempt": 1,
+          "status": "ABORT"
+        }
+      ],
+      "call_count": 2,
+      "detected_count": 0,
+      "all_fault_coverage_percent": 0.0
+    },
+    "zero_call_budget": {
+      "required_count": 3,
+      "required_faults": [
+        "n/sa0",
+        "a/sa0",
+        "n/sa1"
+      ],
+      "patterns": [],
+      "results": {
+        "n/sa0": "RESOURCE_LIMIT",
+        "a/sa0": "RESOURCE_LIMIT",
+        "n/sa1": "RESOURCE_LIMIT"
+      },
+      "calls": [],
+      "call_count": 0,
+      "detected_count": 0,
+      "all_fault_coverage_percent": 0.0
+    },
+    "illegal_candidate": {
+      "required_count": 1,
+      "required_faults": [
+        "n1/sa0"
+      ],
+      "patterns": [],
+      "results": {
+        "n1/sa0": "VALIDATION_ERROR"
+      },
+      "calls": [
+        {
+          "fault": "n1/sa0",
+          "attempt": 1,
+          "status": "SUCCESS"
+        }
+      ],
+      "call_count": 1,
+      "detected_count": 0,
+      "all_fault_coverage_percent": 0.0
+    },
+    "nondetecting_candidate": {
+      "required_count": 1,
+      "required_faults": [
+        "n1/sa0"
+      ],
+      "patterns": [],
+      "results": {
+        "n1/sa0": "VALIDATION_ERROR"
+      },
+      "calls": [
+        {
+          "fault": "n1/sa0",
+          "attempt": 1,
+          "status": "SUCCESS"
+        }
+      ],
+      "call_count": 1,
+      "detected_count": 0,
+      "all_fault_coverage_percent": 0.0
+    }
+  },
+  "two_register_sequence_witnesses": {
+    "1": [],
+    "2": [
+      "10",
+      "11"
+    ]
+  },
+  "minimum_pattern_count": 4,
+  "minimum_patterns": [
+    "0100",
+    "1011",
+    "1100",
+    "1101"
+  ],
+  "pairwise_disjoint_faults": [
+    "a/sa1",
+    "b/sa1",
+    "z/sa0",
+    "z/pin1/sa1"
+  ],
+  "greedy_trace": [
+    {
+      "pattern": "1101",
+      "new": 14,
+      "cumulative": 14
+    },
+    {
+      "pattern": "0100",
+      "new": 11,
+      "cumulative": 25
+    },
+    {
+      "pattern": "1011",
+      "new": 5,
+      "cumulative": 30
+    },
+    {
+      "pattern": "1100",
+      "new": 2,
+      "cumulative": 32
+    }
+  ],
+  "reverse_delete_trace": [
+    {
+      "pattern": "1111",
+      "removed": true,
+      "remaining": 5
+    },
+    {
+      "pattern": "0000",
+      "removed": true,
+      "remaining": 4
+    },
+    {
+      "pattern": "1100",
+      "removed": false,
+      "remaining": 4
+    },
+    {
+      "pattern": "1011",
+      "removed": false,
+      "remaining": 4
+    },
+    {
+      "pattern": "0100",
+      "removed": false,
+      "remaining": 4
+    },
+    {
+      "pattern": "1101",
+      "removed": false,
+      "remaining": 4
+    }
+  ],
+  "pattern_counts": [
+    {
+      "pattern": "0000",
+      "outputs": "00",
+      "detected": 10
+    },
+    {
+      "pattern": "0001",
+      "outputs": "10",
+      "detected": 11
+    },
+    {
+      "pattern": "0010",
+      "outputs": "10",
+      "detected": 8
+    },
+    {
+      "pattern": "0011",
+      "outputs": "00",
+      "detected": 10
+    },
+    {
+      "pattern": "0100",
+      "outputs": "00",
+      "detected": 12
+    },
+    {
+      "pattern": "0101",
+      "outputs": "10",
+      "detected": 13
+    },
+    {
+      "pattern": "0110",
+      "outputs": "10",
+      "detected": 8
+    },
+    {
+      "pattern": "0111",
+      "outputs": "00",
+      "detected": 12
+    },
+    {
+      "pattern": "1000",
+      "outputs": "00",
+      "detected": 12
+    },
+    {
+      "pattern": "1001",
+      "outputs": "10",
+      "detected": 13
+    },
+    {
+      "pattern": "1010",
+      "outputs": "10",
+      "detected": 8
+    },
+    {
+      "pattern": "1011",
+      "outputs": "00",
+      "detected": 12
+    },
+    {
+      "pattern": "1100",
+      "outputs": "10",
+      "detected": 13
+    },
+    {
+      "pattern": "1101",
+      "outputs": "01",
+      "detected": 14
+    },
+    {
+      "pattern": "1110",
+      "outputs": "10",
+      "detected": 7
+    },
+    {
+      "pattern": "1111",
+      "outputs": "01",
+      "detected": 13
+    }
+  ],
+  "set_cover_counterexample": {
+    "greedy": [
+      "A",
+      "C",
+      "B"
+    ],
+    "trace": [
+      {
+        "selected": "A",
+        "new": 4,
+        "cumulative": 4
+      },
+      {
+        "selected": "C",
+        "new": 1,
+        "cumulative": 5
+      },
+      {
+        "selected": "B",
+        "new": 1,
+        "cumulative": 6
+      }
+    ],
+    "optimum": [
+      "B",
+      "C"
+    ]
+  },
+  "reverse_deletion_counterexample": {
+    "retained": [
+      "A",
+      "B",
+      "C"
+    ],
+    "optimum": [
+      "D",
+      "E"
+    ]
+  },
+  "parallel_fault_words": [
+    {
+      "input": "10",
+      "A_word": "1101",
+      "B_word": "0100",
+      "output_word": "1100",
+      "error_word": "1100"
+    },
+    {
+      "input": "11",
+      "A_word": "1101",
+      "B_word": "1111",
+      "output_word": "1101",
+      "error_word": "0010"
+    }
+  ],
+  "deductive_fault_lists": [
+    {
+      "input": "00",
+      "detected": [
+        "y/sa1"
+      ]
+    },
+    {
+      "input": "01",
+      "detected": [
+        "a/sa1",
+        "y/sa1"
+      ]
+    },
+    {
+      "input": "10",
+      "detected": [
+        "b/sa1",
+        "y/sa1"
+      ]
+    },
+    {
+      "input": "11",
+      "detected": [
+        "a/sa0",
+        "b/sa0",
+        "y/sa0"
+      ]
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,7 @@
+scripts/site_setup.tcl: complete
+scripts/grouping_defaults.tcl: complete
+scripts/inspect_environment.tcl: complete
+scripts/run_mbist.tcl: complete
+tools/check_tcl.tcl: complete
+results/greedy/controller_boundaries.tcl: complete
+results/exact/controller_boundaries.tcl: complete

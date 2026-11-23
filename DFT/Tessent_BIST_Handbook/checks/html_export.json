@@ -1,0 +1,299 @@
+{
+  "chapters": 23,
+  "pages": [
+    {
+      "source": "docs/common/01_BIST背景与系统结构.md",
+      "html": "html/common_01.html",
+      "title": "BIST 总论 01 背景与系统结构",
+      "group": "背景与实验准备",
+      "key": "common_01",
+      "chapter": true,
+      "math_count": 19,
+      "source_sha256": "2c922dee91510a4c35a45cb8aedb1cfc69a08e1d957f02bbcd9c3b95480b2e7e"
+    },
+    {
+      "source": "docs/common/02_工程环境与实验路线.md",
+      "html": "html/common_02.html",
+      "title": "BIST 总论 02 工程环境与实验路线",
+      "group": "背景与实验准备",
+      "key": "common_02",
+      "chapter": true,
+      "math_count": 0,
+      "source_sha256": "88ffb558f92da94bff0a77e640ca93b701cfd1cbd6033d814db0728df2e63236"
+    },
+    {
+      "source": "docs/mbist/01_MBIST背景与硬件结构.md",
+      "html": "html/mbist_01.html",
+      "title": "MBIST 01 MBIST背景与硬件结构",
+      "group": "MBIST",
+      "key": "mbist_01",
+      "chapter": true,
+      "math_count": 9,
+      "source_sha256": "2452fa4396366087cdd2d06fb13c903de64ab9c3c50bdb8b81b1b2ebd07024c1"
+    },
+    {
+      "source": "docs/mbist/02_工程输入与存储器识别.md",
+      "html": "html/mbist_02.html",
+      "title": "MBIST 02 工程输入与存储器识别",
+      "group": "MBIST",
+      "key": "mbist_02",
+      "chapter": true,
+      "math_count": 14,
+      "source_sha256": "e9a775aca47530fcf7ec2941e393a12b3a854dd067654e39d5a80816467b59e6"
+    },
+    {
+      "source": "docs/mbist/03_DftSpecification与最小插入流程.md",
+      "html": "html/mbist_03.html",
+      "title": "MBIST 03 DftSpecification与最小插入流程",
+      "group": "MBIST",
+      "key": "mbist_03",
+      "chapter": true,
+      "math_count": 0,
+      "source_sha256": "6ef99ddbef81c375bbf00c8877fa97ff470203ce79e3d29b0b958fcd28c7bbce"
+    },
+    {
+      "source": "docs/mbist/04_March算法与硬编码UDA.md",
+      "html": "html/mbist_04.html",
+      "title": "MBIST 04 March算法与硬编码UDA",
+      "group": "MBIST",
+      "key": "mbist_04",
+      "chapter": true,
+      "math_count": 13,
+      "source_sha256": "0f0ea5fad677e102487a1e5f69e309d7752ba5909a387722a042928c8bd45bca"
+    },
+    {
+      "source": "docs/mbist/05_软可编程算法与OperationSet.md",
+      "html": "html/mbist_05.html",
+      "title": "MBIST 05 软可编程算法与OperationSet",
+      "group": "MBIST",
+      "key": "mbist_05",
+      "chapter": true,
+      "math_count": 17,
+      "source_sha256": "4d123368e0b1c1e0e4675d276aadd8da79e6f12264a56c7ad5b6d0e15829e3c9"
+    },
+    {
+      "source": "docs/mbist/06_控制器分组与功率规划.md",
+      "html": "html/mbist_06.html",
+      "title": "MBIST 06 控制器分组与功率规划",
+      "group": "MBIST",
+      "key": "mbist_06",
+      "chapter": true,
+      "math_count": 12,
+      "source_sha256": "e8e824c7e43ec1354430d1e64a65b5aff4517d4a3dbab360abe414a9fcb0fb43"
+    },
+    {
+      "source": "docs/mbist/07_外部优化与精确配置导入.md",
+      "html": "html/mbist_07.html",
+      "title": "MBIST 07 外部优化与精确配置导入",
+      "group": "MBIST",
+      "key": "mbist_07",
+      "chapter": true,
+      "math_count": 17,
+      "source_sha256": "1b1dcd2cc72cf745dc4c08fffe7106c64b601841774eeef6956a15aa6aa412e9"
+    },
+    {
+      "source": "docs/mbist/08_IJTAG测试图形与BISR修复.md",
+      "html": "html/mbist_08.html",
+      "title": "MBIST 08 IJTAG测试图形与BISR修复",
+      "group": "MBIST",
+      "key": "mbist_08",
+      "chapter": true,
+      "math_count": 10,
+      "source_sha256": "716e439e9b2ea8ae99d1f3d96d0e76bb428208b86bef2ff3a73b02f099278d50"
+    },
+    {
+      "source": "docs/mbist/09_综合时序与物理实现.md",
+      "html": "html/mbist_09.html",
+      "title": "MBIST 09 综合时序与物理实现",
+      "group": "MBIST",
+      "key": "mbist_09",
+      "chapter": true,
+      "math_count": 8,
+      "source_sha256": "56a2f83dbf7baa9f43169b460e85aa98bb0de6140b1a4e85bb329e4dcc90ba6f"
+    },
+    {
+      "source": "docs/mbist/10_实验与问题定位.md",
+      "html": "html/mbist_10.html",
+      "title": "MBIST 10 实验与问题定位",
+      "group": "MBIST",
+      "key": "mbist_10",
+      "chapter": true,
+      "math_count": 3,
+      "source_sha256": "e7c25291477fdb5e772f50eb8ad053799d4de6398f5acc81ca6bd593d80edb96"
+    },
+    {
+      "source": "docs/lbist/01_LBIST背景与结构.md",
+      "html": "html/lbist_01.html",
+      "title": "LBIST 01 背景与结构",
+      "group": "LBIST",
+      "key": "lbist_01",
+      "chapter": true,
+      "math_count": 6,
+      "source_sha256": "e7391a88df7838377c7bc7205d06e1692d749bbf3b63f56315ab828a4a1dda13"
+    },
+    {
+      "source": "docs/lbist/02_PRPG扫描移位与MISR计算.md",
+      "html": "html/lbist_02.html",
+      "title": "LBIST 02 PRPG、扫描移位与MISR计算",
+      "group": "LBIST",
+      "key": "lbist_02",
+      "chapter": true,
+      "math_count": 55,
+      "source_sha256": "2809aee51359a6df077506c3df6680a3fde94ff4337fd1486872276bd893b27c"
+    },
+    {
+      "source": "docs/lbist/03_故障覆盖未知值与功耗.md",
+      "html": "html/lbist_03.html",
+      "title": "LBIST 03 故障覆盖、未知值与功耗",
+      "group": "LBIST",
+      "key": "lbist_03",
+      "chapter": true,
+      "math_count": 22,
+      "source_sha256": "b25a8f1b3af7e05156d3746f049e464705249a02d766af87390e4fd2a98279c2"
+    },
+    {
+      "source": "docs/lbist/04_Tessent工程准备与规则检查.md",
+      "html": "html/lbist_04.html",
+      "title": "04　Tessent 工程准备与规则检查",
+      "group": "LBIST",
+      "key": "lbist_04",
+      "chapter": true,
+      "math_count": 0,
+      "source_sha256": "8094b08863edf95d1668d466564c7a4a5fd462d23da4265104513a2d550c2388"
+    },
+    {
+      "source": "docs/lbist/05_LBIST控制器与扫描结构插入.md",
+      "html": "html/lbist_05.html",
+      "title": "05　LBIST 控制器与扫描结构插入",
+      "group": "LBIST",
+      "key": "lbist_05",
+      "chapter": true,
+      "math_count": 3,
+      "source_sha256": "9f4fbb45d21176021065f722347c3273e6a156d45d76756a92669f0408c6ae46"
+    },
+    {
+      "source": "docs/lbist/06_故障仿真与测试点优化.md",
+      "html": "html/lbist_06.html",
+      "title": "06　故障仿真与测试点优化",
+      "group": "LBIST",
+      "key": "lbist_06",
+      "chapter": true,
+      "math_count": 8,
+      "source_sha256": "8345cb0e47cabce1c61cb7cfcd6b8bd5e55f6d57caa59fda146e5843242965ed"
+    },
+    {
+      "source": "docs/lbist/07_测试生成仿真与芯片运行.md",
+      "html": "html/lbist_07.html",
+      "title": "07　测试生成、仿真与芯片运行",
+      "group": "LBIST",
+      "key": "lbist_07",
+      "chapter": true,
+      "math_count": 20,
+      "source_sha256": "d4d5c30e3cb13cb11292eeea5778506c30191cc0debc43efa208d365bd2f6587"
+    },
+    {
+      "source": "docs/lbist/08_综合实现与完整实验.md",
+      "html": "html/lbist_08.html",
+      "title": "08　综合实现与完整实验",
+      "group": "LBIST",
+      "key": "lbist_08",
+      "chapter": true,
+      "math_count": 12,
+      "source_sha256": "d71dd0d0e68d9f2099c146fb67748c1acef1cd7e2d3090467abf581e5bfea3ab"
+    },
+    {
+      "source": "docs/common/03_MBIST与LBIST协同集成.md",
+      "html": "html/common_03.html",
+      "title": "BIST 总论 03 MBIST与LBIST协同集成",
+      "group": "联合设计与研究",
+      "key": "common_03",
+      "chapter": true,
+      "math_count": 1,
+      "source_sha256": "8c0477fd8150d6b874e357dad0bd4ffc0735ef69c08e3550e1a0b2a9f1b7f618"
+    },
+    {
+      "source": "docs/common/04_近期研究与方法扩展.md",
+      "html": "html/common_04.html",
+      "title": "BIST 总论 04 近期研究与方法扩展",
+      "group": "联合设计与研究",
+      "key": "common_04",
+      "chapter": true,
+      "math_count": 4,
+      "source_sha256": "ca3188c4ee87aaedf4d6a139b788aaaf8639ec3462053ef93f001a2c0bea3cba"
+    },
+    {
+      "source": "docs/common/90_资料来源与工具版本.md",
+      "html": "html/common_90.html",
+      "title": "资料来源与工具版本",
+      "group": "联合设计与研究",
+      "key": "common_90",
+      "chapter": true,
+      "math_count": 0,
+      "source_sha256": "565420eed66c0be118562655bf5f4a28d1798161ad93520a466bc38a67222dcf"
+    },
+    {
+      "source": "README.md",
+      "html": "html/index.html",
+      "title": "BIST 原理与 Tessent 实操手册",
+      "group": "使用说明",
+      "key": "index",
+      "chapter": false,
+      "math_count": 0,
+      "source_sha256": "ae262b213999e98aff18cb5f7171cc4e1f3a18e311637a6b0e85676b9e45dcf9"
+    },
+    {
+      "source": "docs/mbist/README.md",
+      "html": "html/index_mbist.html",
+      "title": "Tessent MemoryBIST 实操教程导读",
+      "group": "使用说明",
+      "key": "index_mbist",
+      "chapter": false,
+      "math_count": 0,
+      "source_sha256": "dc93ad4f918adb46f08a094a031f634eda30f46214fd21b77d544bd095db4cc3"
+    },
+    {
+      "source": "docs/lbist/README.md",
+      "html": "html/index_lbist.html",
+      "title": "LBIST 导读",
+      "group": "使用说明",
+      "key": "index_lbist",
+      "chapter": false,
+      "math_count": 0,
+      "source_sha256": "7da137b6d1640789f087f022aa978303025ff459a7722c7c32cf7f73bed85442"
+    },
+    {
+      "source": "labs/bist_reference/README.md",
+      "html": "html/lab_bist_reference.html",
+      "title": "可执行 BIST 教学案例",
+      "group": "实验说明",
+      "key": "lab_bist_reference",
+      "chapter": false,
+      "math_count": 19,
+      "source_sha256": "b0df7fa6f1965c5da361ea3701615032a2a371f57c0b476fb6e37d8a0d2fa912"
+    },
+    {
+      "source": "labs/mbist_tessent/README.md",
+      "html": "html/lab_mbist_tessent.html",
+      "title": "Tessent MemoryBIST 实验目录",
+      "group": "实验说明",
+      "key": "lab_mbist_tessent",
+      "chapter": false,
+      "math_count": 0,
+      "source_sha256": "10d8871e52cd1c0a61d0fbd58aa0f035c0b82c425c3698d4e7edbe12427f6a60"
+    },
+    {
+      "source": "labs/lbist_tessent/README.md",
+      "html": "html/lab_lbist_tessent.html",
+      "title": "Tessent LBIST 工具实验",
+      "group": "实验说明",
+      "key": "lab_lbist_tessent",
+      "chapter": false,
+      "math_count": 0,
+      "source_sha256": "8b736024bb340ba9d15ca3c8194e78ca126c7083ad20480a9cecc6c05d05fedc"
+    }
+  ],
+  "unique_formulas": 242,
+  "formula_occurrences": 272,
+  "figures": 16,
+  "offline": true
+}

@@ -177,7 +177,7 @@
           "id": "mode",
           "source": "se",
           "target": "mux",
-          "meaning": "SE 为选择控制，不是数据",
+          "meaning": "SE 控制多路选择器选择输入数据",
           "points": [
             [
               650.0,
@@ -857,7 +857,7 @@
           "id": "d-stem",
           "source": "d",
           "target": "d-fanout",
-          "meaning": "d 是两个门共用的输入，不是独立变量",
+          "meaning": "d 同时连接两个门，两个分支共享输入值",
           "points": [
             [
               330,
@@ -1495,7 +1495,7 @@
     },
     {
       "file": "17_diagnosis.svg",
-      "title": "图17  检测与唯一定位并不相同",
+      "title": "图17  故障检测与候选区分",
       "width": 1200,
       "height": 1610,
       "editable_text": true,
@@ -1671,7 +1671,7 @@
     },
     {
       "file": "19_research_layers.svg",
-      "title": "图19  近期研究改变的不是同一层",
+      "title": "图19  近期研究的主要对象",
       "width": 1200,
       "height": 1760,
       "editable_text": true,
@@ -1687,7 +1687,168 @@
       "text_objects": 15,
       "connections": 0,
       "connection_map": []
+    },
+    {
+      "file": "20_gf2_encoding.svg",
+      "title": "图20 规定位方程与自由变量",
+      "width": 1200,
+      "height": 1550,
+      "editable_text": true,
+      "embedded_raster_images": 0,
+      "font_sizes_px": {
+        "title": 48,
+        "node": 36,
+        "body": 32,
+        "note": 30,
+        "minimum": 28
+      },
+      "nodes": 5,
+      "text_objects": 17,
+      "connections": 4,
+      "connection_map": [
+        {
+          "id": "cube-to-equations",
+          "source": "cube",
+          "target": "equations",
+          "meaning": "规定位决定参与求解的行",
+          "points": [
+            [
+              600.0,
+              420
+            ],
+            [
+              600.0,
+              510
+            ]
+          ],
+          "arrow": true
+        },
+        {
+          "id": "equations-to-reduced",
+          "source": "equations",
+          "target": "reduced",
+          "meaning": "行异或得到相同解集",
+          "points": [
+            [
+              600.0,
+              800
+            ],
+            [
+              600.0,
+              890
+            ]
+          ],
+          "arrow": true
+        },
+        {
+          "id": "branch0",
+          "source": "reduced",
+          "target": "solution0",
+          "meaning": "枚举自由变量为零",
+          "points": [
+            [
+              330.0,
+              1120
+            ],
+            [
+              330,
+              1180
+            ],
+            [
+              320,
+              1180
+            ],
+            [
+              320.0,
+              1240
+            ]
+          ],
+          "arrow": true
+        },
+        {
+          "id": "branch1",
+          "source": "reduced",
+          "target": "solution1",
+          "meaning": "枚举自由变量为一",
+          "points": [
+            [
+              870.0,
+              1120
+            ],
+            [
+              870,
+              1180
+            ],
+            [
+              880,
+              1180
+            ],
+            [
+              880.0,
+              1240
+            ]
+          ],
+          "arrow": true
+        }
+      ]
+    },
+    {
+      "file": "21_lfsr_expansion.svg",
+      "title": "图21 LFSR 时间展开",
+      "width": 1200,
+      "height": 1360,
+      "editable_text": true,
+      "embedded_raster_images": 0,
+      "font_sizes_px": {
+        "title": 48,
+        "node": 36,
+        "body": 32,
+        "note": 30,
+        "minimum": 28
+      },
+      "nodes": 1,
+      "text_objects": 32,
+      "connections": 0,
+      "connection_map": []
+    },
+    {
+      "file": "22_run_length_codes.svg",
+      "title": "图22 Golomb 与 FDR 的手算编码",
+      "width": 1200,
+      "height": 1420,
+      "editable_text": true,
+      "embedded_raster_images": 0,
+      "font_sizes_px": {
+        "title": 48,
+        "node": 36,
+        "body": 32,
+        "note": 30,
+        "minimum": 28
+      },
+      "nodes": 2,
+      "text_objects": 23,
+      "connections": 0,
+      "connection_map": []
+    },
+    {
+      "file": "23_response_compaction.svg",
+      "title": "图23 响应压缩的错误差异",
+      "width": 1200,
+      "height": 1430,
+      "editable_text": true,
+      "embedded_raster_images": 0,
+      "font_sizes_px": {
+        "title": 48,
+        "node": 36,
+        "body": 32,
+        "note": 30,
+        "minimum": 28
+      },
+      "nodes": 4,
+      "text_objects": 17,
+      "connections": 0,
+      "connection_map": []
     }
   ],
-  "count": 19
+  "count": 23
 }

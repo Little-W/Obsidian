@@ -37,7 +37,10 @@ def extract():
                 else:
                     before=text[:match.start()]
                     labels=re.findall(r'(?m)^(?:#{2,5}\s+([^\n]+)|\*\*([^\n]+?)\*\*)',before)
-                    label=next((a or b for a,b in reversed(labels)),name)
+                    # Use algorithm headings or named labels for complete definitions.
+                    named_labels = [a or b for a,b in labels
+                                    if re.search(r'\bMarch\s+|\bMATS\b|分离读取', a or b)]
+                    label=next(reversed(named_labels),name)
                     local_label=re.findall(r'(?m)^(March[^\n{}]+)',block[:offset])
                     if local_label:
                         label=local_label[-1].strip('：: =')

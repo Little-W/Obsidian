@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 870" width="1280" height="870" role="img" aria-labelledby="title desc"><title id="title">选择性访问的周期计算</title><desc id="desc">相同目标寄存器与相同访问次数；每次DR扫描从Idle出发并返回Idle</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="870" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="870" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">选择性访问的周期计算</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">相同目标寄存器与相同访问次数；每次DR扫描从Idle出发并返回Idle</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="140,650.0 1145,650.0" fill="none" stroke="#CCD8E3" stroke-width="1" stroke-linejoin="round"/>
+<text x="122" y="657.0" text-anchor="end" font-size="22" font-weight="400" fill="#50657A">0</text>
+<polyline points="140,561.0 1145,561.0" fill="none" stroke="#CCD8E3" stroke-width="1" stroke-linejoin="round"/>
+<text x="122" y="568.0" text-anchor="end" font-size="22" font-weight="400" fill="#50657A">50</text>
+<polyline points="140,472.0 1145,472.0" fill="none" stroke="#CCD8E3" stroke-width="1" stroke-linejoin="round"/>
+<text x="122" y="479.0" text-anchor="end" font-size="22" font-weight="400" fill="#50657A">100</text>
+<polyline points="140,383.0 1145,383.0" fill="none" stroke="#CCD8E3" stroke-width="1" stroke-linejoin="round"/>
+<text x="122" y="390.0" text-anchor="end" font-size="22" font-weight="400" fill="#50657A">150</text>
+<polyline points="140,294.0 1145,294.0" fill="none" stroke="#CCD8E3" stroke-width="1" stroke-linejoin="round"/>
+<text x="122" y="301.0" text-anchor="end" font-size="22" font-weight="400" fill="#50657A">200</text>
+<polyline points="140,205.0 1145,205.0" fill="none" stroke="#CCD8E3" stroke-width="1" stroke-linejoin="round"/>
+<text x="122" y="212.0" text-anchor="end" font-size="22" font-weight="400" fill="#50657A">250</text>
+<text x="44" y="167" text-anchor="start" font-size="23" font-weight="700" fill="#17324D">TCK周期数</text>
+<text x="140.0" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">1</text>
+<text x="248.88888888888889" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">2</text>
+<text x="357.77777777777777" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">3</text>
+<text x="466.6666666666667" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">4</text>
+<text x="575.5555555555555" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">5</text>
+<text x="684.4444444444445" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">6</text>
+<text x="793.3333333333334" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">7</text>
+<text x="902.2222222222222" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">8</text>
+<text x="1011.1111111111111" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">9</text>
+<text x="1120.0" y="686" text-anchor="middle" font-size="22" font-weight="400" fill="#50657A">10</text>
+<text x="630.0" y="724" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">对目标寄存器的访问次数 q</text>
+<polyline points="140.0,617.96 248.88888888888889,585.92 357.77777777777777,553.88 466.6666666666667,521.84 575.5555555555555,489.8 684.4444444444445,457.76 793.3333333333334,425.72 902.2222222222222,393.68 1011.1111111111111,361.64 1120.0,329.6" fill="none" stroke="#145DA0" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="140.0" cy="617.96" r="5" fill="#145DA0"/>
+<circle cx="248.88888888888889" cy="585.92" r="5" fill="#145DA0"/>
+<circle cx="357.77777777777777" cy="553.88" r="5" fill="#145DA0"/>
+<circle cx="466.6666666666667" cy="521.84" r="5" fill="#145DA0"/>
+<circle cx="575.5555555555555" cy="489.8" r="5" fill="#145DA0"/>
+<circle cx="684.4444444444445" cy="457.76" r="5" fill="#145DA0"/>
+<circle cx="793.3333333333334" cy="425.72" r="5" fill="#145DA0"/>
+<circle cx="902.2222222222222" cy="393.68" r="5" fill="#145DA0"/>
+<circle cx="1011.1111111111111" cy="361.64" r="5" fill="#145DA0"/>
+<circle cx="1120.0" cy="329.6" r="5" fill="#145DA0"/>
+<text x="1142" y="336.6" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">180</text>
+<polyline points="140.0,610.84 248.88888888888889,584.14 357.77777777777777,557.44 466.6666666666667,530.74 575.5555555555555,504.03999999999996 684.4444444444445,477.34000000000003 793.3333333333334,450.64 902.2222222222222,423.94 1011.1111111111111,397.24 1120.0,370.54" fill="none" stroke="#007F7A" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="140.0" cy="610.84" r="5" fill="#007F7A"/>
+<circle cx="248.88888888888889" cy="584.14" r="5" fill="#007F7A"/>
+<circle cx="357.77777777777777" cy="557.44" r="5" fill="#007F7A"/>
+<circle cx="466.6666666666667" cy="530.74" r="5" fill="#007F7A"/>
+<circle cx="575.5555555555555" cy="504.03999999999996" r="5" fill="#007F7A"/>
+<circle cx="684.4444444444445" cy="477.34000000000003" r="5" fill="#007F7A"/>
+<circle cx="793.3333333333334" cy="450.64" r="5" fill="#007F7A"/>
+<circle cx="902.2222222222222" cy="423.94" r="5" fill="#007F7A"/>
+<circle cx="1011.1111111111111" cy="397.24" r="5" fill="#007F7A"/>
+<circle cx="1120.0" cy="370.54" r="5" fill="#007F7A"/>
+<text x="1142" y="377.54" text-anchor="start" font-size="24" font-weight="700" fill="#007F7A">157</text>
+<polyline points="140.0,601.94 248.88888888888889,566.34 357.77777777777777,530.74 466.6666666666667,495.14 575.5555555555555,459.53999999999996 684.4444444444445,423.94 793.3333333333334,388.34 902.2222222222222,352.74 1011.1111111111111,317.14 1120.0,281.54" fill="none" stroke="#B75D11" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="140.0" cy="601.94" r="5" fill="#B75D11"/>
+<circle cx="248.88888888888889" cy="566.34" r="5" fill="#B75D11"/>
+<circle cx="357.77777777777777" cy="530.74" r="5" fill="#B75D11"/>
+<circle cx="466.6666666666667" cy="495.14" r="5" fill="#B75D11"/>
+<circle cx="575.5555555555555" cy="459.53999999999996" r="5" fill="#B75D11"/>
+<circle cx="684.4444444444445" cy="423.94" r="5" fill="#B75D11"/>
+<circle cx="793.3333333333334" cy="388.34" r="5" fill="#B75D11"/>
+<circle cx="902.2222222222222" cy="352.74" r="5" fill="#B75D11"/>
+<circle cx="1011.1111111111111" cy="317.14" r="5" fill="#B75D11"/>
+<circle cx="1120.0" cy="281.54" r="5" fill="#B75D11"/>
+<text x="1142" y="288.54" text-anchor="start" font-size="24" font-weight="700" fill="#B75D11">207</text>
+<polyline points="65,772 105,772" fill="none" stroke="#145DA0" stroke-width="4" stroke-linejoin="round"/>
+<text x="117" y="780" text-anchor="start" font-size="22" font-weight="400" fill="#145DA0">固定13位通路：18q</text>
+<polyline points="470,772 510,772" fill="none" stroke="#007F7A" stroke-width="4" stroke-linejoin="round"/>
+<text x="522" y="780" text-anchor="start" font-size="22" font-weight="400" fill="#007F7A">仅打开M：7+15q</text>
+<polyline points="875,772 915,772" fill="none" stroke="#B75D11" stroke-width="4" stroke-linejoin="round"/>
+<text x="927" y="780" text-anchor="start" font-size="22" font-weight="400" fill="#B75D11">两分支都打开：7+20q</text>
+<text x="44" y="842" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">计算数据来自examples/access_cost.csv；不计IR选择、复位、最后关闭分支和内部测试执行时间。</text></g></svg>

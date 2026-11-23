@@ -1,0 +1,725 @@
+{
+  "model": "digital_protocol_teaching_model",
+  "checks": 121,
+  "passed": 121,
+  "results": [
+    {
+      "name": "tap_has_16_states",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Test-Logic-Reset",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Run-Test/Idle",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Select-DR-Scan",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Capture-DR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Shift-DR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Exit1-DR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Pause-DR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Exit2-DR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Update-DR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Select-IR-Scan",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Capture-IR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Shift-IR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Exit1-IR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Pause-IR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Exit2-IR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_high_tms_from_Update-IR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "reachable_Test-Logic-Reset",
+      "passed": true,
+      "details": {
+        "tms": []
+      }
+    },
+    {
+      "name": "reachable_Run-Test/Idle",
+      "passed": true,
+      "details": {
+        "tms": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "reachable_Select-DR-Scan",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reachable_Capture-DR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "reachable_Shift-DR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "reachable_Exit1-DR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reachable_Pause-DR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "reachable_Exit2-DR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reachable_Update-DR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reachable_Select-IR-Scan",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reachable_Capture-IR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "reachable_Shift-IR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "reachable_Exit1-IR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reachable_Pause-IR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "reachable_Exit2-IR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reachable_Update-IR",
+      "passed": true,
+      "details": {
+        "tms": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "ir_capture_low_bits_01",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "ir_load_10_cycles",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "read_idcode",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "unassigned_instruction_selects_bypass",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "pause_keeps_data_and_topology",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "shift_keeps_update_storage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "update_applies_payload",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_00_to_00",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_00_to_01",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_00_to_10",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_00_to_11",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_01_to_00",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_01_to_01",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_01_to_10",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_01_to_11",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_10_to_00",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_10_to_01",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_10_to_10",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_10_to_11",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_11_to_00",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_11_to_01",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_11_to_10",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sib_11_to_11",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M0_L0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M0_L1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M0_L17",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M0_L31",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M1_L0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M1_L1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M1_L17",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M1_L31",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M128_L0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M128_L1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M128_L17",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M128_L31",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M165_L0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M165_L1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M165_L17",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M165_L31",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M255_L0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M255_L1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M255_L17",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "serial_readback_M255_L31",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "open_M_stream",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "chain_IR_pack",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "chain_DR_pack",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "chain_final_registers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "wrapper_reset_instruction",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "wrapper_instruction_selects_wbr",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "wrapper_bypass_preserves_wbr",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "board_stuck_zero_detected_by_one",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "toy_lbist_fault_changes_signature",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "march_operation_count",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "prpg_nonzero_cycle",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_False_request_waits_for_test_clock",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_False_request_acknowledged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_False_close_preserves_execution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_False_completion_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_False_unchanged_request_runs_once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_True_request_waits_for_test_clock",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_True_request_acknowledged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_True_close_preserves_execution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_True_completion_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "M_True_unchanged_request_runs_once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "mbist_first_failure_address",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_False_request_waits_for_test_clock",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_False_request_acknowledged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_False_close_preserves_execution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_False_completion_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_False_unchanged_request_runs_once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_False_signature_matches_reference",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_True_request_waits_for_test_clock",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_True_request_acknowledged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_True_close_preserves_execution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_True_completion_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_True_unchanged_request_runs_once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "L_True_signature_matches_reference",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "explicit_abort_stops_operation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "lbist_latches_seed_and_low_four_expected_bits",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_target_gap_1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_second_transfer_1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_target_gap_2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_second_transfer_2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_target_gap_5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_second_transfer_5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_target_gap_11",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "handshake_second_transfer_11",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "cost_q3",
+      "passed": true,
+      "details": null
+    }
+  ]
+}

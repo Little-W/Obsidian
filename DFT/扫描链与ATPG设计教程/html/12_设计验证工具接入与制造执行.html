@@ -1,38 +1,402 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>设计验证工具接入与制造执行 · 扫描链与 ATPG 设计</title><link rel="stylesheet" href="book.css"></head>
-<body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">从内部状态访问到制造测试<br>硬件 · 算法 · 质量 · 验证</div><a class="home" href="../阅读入口.html">← 资料库首页</a><details class="mobile-index"><summary>展开文档目录</summary></details><nav><a class="" href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a class="" href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a class="" href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a class="" href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a class="" href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a class="" href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a class="" href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a class="" href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a class="" href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a class="" href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a class="" href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a class="" href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a class="current" href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a class="" href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a class="" href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a class="" href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">90 · 参考文献与材料证据索引</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">SCAN · ATPG · 设计原理</div><h1 id="12 设计验证工具接入与制造执行">12 设计验证工具接入与制造执行</h1>
-<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
-<h2 id="1. 接入资料清单">1. 接入资料清单</h2>
-<p>开始 ATPG 前需要实际门级网表、标准单元功能与测试模型、扫描链描述、工作模式、时钟复位规则、捕获协议、电源状态、接口固定值、黑盒与未知值处理，以及明确故障集合。设计版本、单元库和模式不一致，比求解算法稍慢更容易造成无效结果。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s04">S04</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s09">S09</a></p>
-<p><a href="../assets/18_validation.svg" target="_blank" rel="noopener" title="打开原生插图"><img src="../assets/18_validation.svg" alt="图18 从设计到制造的验证顺序" /></a></p>
-<h2 id="2. 扫描插入检查">2. 扫描插入检查</h2>
-<p>检查正常模式功能等价；检查扫描结构和所有链的移位行为；检查测试时钟、复位及隔离控制；检查捕获协议；检查新增结构的建立与保持时间；检查压缩、故障与向量描述对应实际连接。每项都保留独立结果，不能只用“综合成功”代替。</p>
-<p>实现后重新排序扫描链会改变位序，重综合会改变节点名和故障位置，时钟树优化会改变移位保持时间，电源结构修改会改变合法测试模式。因此每次结构改变都要判断哪些测试结果失效，不能按文件时间最新就自动继承旧覆盖报告。</p>
-<h2 id="3. 工具接口定义">3. 工具接口定义</h2>
-<p>商业工具的具体 Tcl 命令、对象类型、上下文和许可证会随版本变化。这里给出<strong>阶段接口定义</strong>，不把伪代码伪装成 Tessent、TestMAX 或 Modus 可以直接运行的脚本：</p>
-<pre><code class="language-text">输入：设计版本、库版本、目标实例、时钟与复位、测试模式
-阶段1：扫描可测试性检查 → 违规列表
-阶段2：扫描与所选辅助结构插入 → 新网表、链描述、控制协议
-阶段3：放置和合法重排 → 实际链顺序、物理与时序报告
-阶段4：ATPG 模型建立 → 故障清单、约束检查、可观察范围
-阶段5：生成、合并、故障模拟 → 向量、覆盖类别、未检测原因
-阶段6：无故障与故障回放 → 期望响应、周期和位序一致性
-阶段7：测试格式导出与设备转换 → 实际比较周期、引脚时序
-阶段8：失败诊断 → 候选故障及追加检查
-</code></pre>
-<p>OpenROAD 和 NTU FAN_ATPG 提供公开实现入口，但它们各自解决的子问题不同。能插入扫描链不等于能完整生成商业制造程序；能对一个基准做 ATPG，也不等于支持所有电源模式、延迟模型和压缩器。这里只提供链接，没有宣称运行这些外部项目。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s09">S09</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s10">S10</a></p>
-<h2 id="4. 模式限制排查">4. 模式限制排查</h2>
-<p>当覆盖下降时，先检查故障分布和类别。大量无法控制可能来自复位、模式固定值、门控或黑盒；大量不可观察可能来自输出屏蔽、电源隔离或压缩未知值；大量中止可能是搜索难度或资源限制。只有在确认限制错误时才修正它，不能为了提高分数而随意解除真实硬件要求。</p>
-<p>正确诊断应该保留原始与修改后两份故障分类，说明哪些约束改变，以及为何改变符合硬件。机器代理建议删除一个限制时，也应经过相同检查，不能因为日志更“好看”就自动采用。</p>
-<h2 id="5. ATE 向量执行">5. ATE 向量执行</h2>
-<p>设备程序还定义驱动沿、保持窗口、输出比较窗口、双向引脚方向、电平、周期以及连续模式之间的切换。一个功能输出在延迟之后才有效，比较太早会误判；一个扫描输出在移位沿前后值不同，取样定义错一拍就会整体错位。ATPG 文件到设备格式的转换需要验证，而不是只有文件格式能打开就算正确。</p>
-<p>用完整芯片无故障模型回放时，要覆盖首条装入、重叠卸出、最后卸出、模式切换、复位和多个捕获脉冲。再通过明确故障注入确认预期比较位置失败，可减少“从未真正比较”或错误屏蔽的风险。带延迟仿真并不覆盖所有电气效应，电源网络和实际器件表征仍有独立职责。</p>
-<h2 id="6. 算法比较的公平条件">6. 算法比较的公平条件</h2>
-<p>固定电路与综合版本、故障集合与合并规则、测试模式、扫描结构、压缩器、最大搜索努力和资源预算。报告预处理、训练、推理、故障模拟和后处理的全部开销，至少分别给出覆盖、未检测类别、向量数、输入输出数据量、执行时间估计和软件运行资源。</p>
-<p>学习方法应区分同电路未见故障、同系列电路和全新设计。训练与测试共享同一电路中的结构信息，不能写成跨设计泛化。GPU 与 CPU 比较要交代硬件，不应将某个并行算子的加速比当成全流程加速。基准名称相同也不保证网表相同，重新综合会改变门数、故障数量和搜索难度。</p>
-<h2 id="7. 检查范围">7. 检查范围</h2>
-<p>程序运行在独立小型二值电路上，验证故障注入、SAT 与穷举的一致性、最小测试集合、链位序、X 填充翻转数和压缩反例。它不包含工业规模冲突学习 SAT、不包含完整 PODEM／FAN 实现，也不模拟亚稳态、真实单元延迟、功率和晶体管缺陷。未运行商业 ATPG、扫描插入、静态时序、自动测试设备或芯片测试。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设计验证工具接入与制造执行</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">原理、计算、实例与学术研究<br>2026 年 11 月</div><a class="home" href="../阅读入口.html">阅读导航</a><details class="mobile-index"><summary>展开章节目录</summary></details><nav><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a class="current" href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">90 · 参考文献与资料索引</a></nav></aside><div class="reading"><main class="paper"><h1 id="设计验证工具接入与制造执行">12 设计验证工具接入与制造执行</h1>
+<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
+<p>本章把前面各章组成一个完整工作过程：从门级设计与测试要求出发，建立扫描和捕获模型，生成与验证向量，再转换为自动测试设备可以执行的程序。重点是每一步的输入、输出及具体检查方法，便于人工实施，也便于组织DFT Agent工作流。</p>
+<h2 id="准备输入让工具看到完整测试对象">1. 准备输入：让工具看到完整测试对象</h2>
+<p>ATPG将电路、故障与施加条件组合成一个求解问题。输入不完整时，即使工具能够运行，生成的向量也可能对应错误的工作模式。TestMAX等工具提供模型建立、向量生成及相关测试能力；实际命令和选项应采用所安装版本的官方手册。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#s04">S04</a></p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>输入项目</th>
+<th>具体内容</th>
+<th>初次读取时的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>门级网表</td>
+<td>顶层及全部下级模块</td>
+<td>是否存在未解析实例、重复定义或遗漏文件</td>
+</tr>
+<tr class="even">
+<td>单元模型</td>
+<td>组合逻辑、触发器、扫描单元、门控单元</td>
+<td>极性、时钟边沿、扫描输入和复位行为是否一致</td>
+</tr>
+<tr class="odd">
+<td>链描述</td>
+<td>链名、SI/SO、成员、顺序、边沿</td>
+<td>成员是否重复、链长是否与实际连接一致</td>
+</tr>
+<tr class="even">
+<td>模式信号</td>
+<td>test_mode、scan_enable等</td>
+<td>各阶段要求的值与切换时刻</td>
+</tr>
+<tr class="odd">
+<td>时钟与复位</td>
+<td>移位时钟、OCC、高速捕获、异步控制</td>
+<td>是否可控制，是否会遮蔽装入状态</td>
+</tr>
+<tr class="even">
+<td>电源条件</td>
+<td>电源域、隔离、保持、掉电状态</td>
+<td>目标逻辑是否在合法供电条件下可观察</td>
+</tr>
+<tr class="odd">
+<td>接口条件</td>
+<td>输入固定值、双向端口、黑盒</td>
+<td>固定值的硬件来源和未知响应处理</td>
+</tr>
+<tr class="even">
+<td>故障目标</td>
+<td>固定、转换、单元感知等模型</td>
+<td>故障集合、排除项与分类定义</td>
+</tr>
+<tr class="odd">
+<td>测试资源</td>
+<td>通道、频率、压缩器、存储和功率限制</td>
+<td>生成结果是否能由实际设备施加</td>
+</tr>
+</tbody>
+</table></div>
+<p>建立输入文件摘要时，可保存内容哈希、工具版本、顶层名称和配置文件。哈希用于判断两个运行是否使用相同内容；技术含义仍由文件中的网表、库和模式定义决定。</p>
+<p>例如链重排只改变扫描次序，却会影响装入向量与卸出比较位置；综合改变节点，故障清单也可能改变。程序应根据实际依赖重新执行相关步骤。</p>
+<h2 id="从扫描插入到制造测试的完整阶段">2. 从扫描插入到制造测试的完整阶段</h2>
+<figure>
+<img src="../assets/18_validation.svg" alt="图18 从设计到制造的验证顺序" />
+<figcaption aria-hidden="true">图18 从设计到制造的验证顺序</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>主要工作</th>
+<th>必须产生的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. 测试结构规划</td>
+<td>确定扫描单元、链数、时钟域、压缩和访问方式</td>
+<td>测试结构说明与模式表</td>
+</tr>
+<tr class="even">
+<td>2. 插入前检查</td>
+<td>识别不可扫描单元、不可控制时钟复位等问题</td>
+<td>逐项检查结果与处理决定</td>
+</tr>
+<tr class="odd">
+<td>3. 扫描及辅助结构插入</td>
+<td>连接扫描、OCC、测试点和压缩器</td>
+<td>新网表、链描述、控制过程</td>
+</tr>
+<tr class="even">
+<td>4. 功能与结构验证</td>
+<td>正常模式等价、扫描连接、控制有效性</td>
+<td>等价结果、链移位仿真结果</td>
+</tr>
+<tr class="odd">
+<td>5. 物理实现与允许的链重排</td>
+<td>根据布局缩短连接并保持限制</td>
+<td>最终链顺序、时序与物理报告</td>
+</tr>
+<tr class="even">
+<td>6. ATPG模型建立</td>
+<td>读取最终结构、故障、模式和捕获过程</td>
+<td>故障清单、模型检查结果</td>
+</tr>
+<tr class="odd">
+<td>7. 向量生成与优化</td>
+<td>搜索、压缩、合并、故障模拟</td>
+<td>向量、期望响应、故障分类</td>
+</tr>
+<tr class="even">
+<td>8. 向量回放</td>
+<td>验证首条、重叠卸出、尾部和模式切换</td>
+<td>无故障及故障注入回放结果</td>
+</tr>
+<tr class="odd">
+<td>9. 设备程序转换</td>
+<td>配置引脚、电平、驱动和比较时刻</td>
+<td>实际设备程序与转换检查结果</td>
+</tr>
+<tr class="even">
+<td>10. 芯片测量与诊断</td>
+<td>执行测试、保存失败数据、追加诊断</td>
+<td>测试结果及故障候选</td>
+</tr>
+</tbody>
+</table></div>
+<p>扫描插入后发现设计问题时，可以返回相关设计步骤，重新生成其下游结果。例如仅调整测试向量排序，不必重新插入扫描；改变扫描链成员顺序，则应重新生成或正确转换向量及对应比较数据，并回放验证。</p>
+<h2 id="扫描设计规则检查怎样具体分析">3. 扫描设计规则检查怎样具体分析</h2>
+<h3 id="时钟与复位可控制性">3.1 时钟与复位可控制性</h3>
+<p>对每个扫描单元，检查移位模式下是否能收到要求的有效时钟沿。门控使能由普通功能逻辑产生时，可能需要专用测试控制。对于异步复位，检查移位与捕获期间是否保持非激活值，以及模式切换是否会意外清除已装入状态。</p>
+<p>例如某计数器的异步低有效复位由 <code>resetn</code> 控制。若测试配置错误地把它固定为0，所有相关扫描状态都被清除。具体检查方法是模拟复位解除、少量已知位装入及随后保持，观察状态是否如预期改变。信号名称本身不足以确定有效极性，应从单元模型与实际连接读取。</p>
+<h3 id="扫描使能与数据路径">3.2 扫描使能与数据路径</h3>
+<p>在移位阶段，扫描触发器应选择串行输入；在捕获阶段，应选择规定的功能或测试数据输入。检查使能传播、层次端口连接与切换时序。若同一模式信号控制多个功能，还要检查其作用是否相互冲突。</p>
+<p>对于包含选择器或分段控制的扫描通路，分别测试每种合法配置。链描述应对应当前配置，不能使用另一模式的成员顺序。</p>
+<h3 id="黑盒存储器和未知值">3.3 黑盒、存储器和未知值</h3>
+<p>未建模存储器输出可能产生X，经过组合逻辑后污染多个扫描响应。可执行的检查是列出X来源，模拟其传播到哪些观察位，再决定使用测试模式旁路、初始化、隔离或屏蔽。每种方法都应符合真实硬件行为。</p>
+<p>若选择屏蔽，应重新故障模拟，检查哪些原本可检测目标失去观察。将错误响应直接标为无需比较，会改变测试能力。</p>
+<h3 id="阅读规则编号的方法">3.4 阅读规则编号的方法</h3>
+<p>不同工具及版本的规则编号可能表示不同检查。报告中出现某编号时，应同时读取规则名称、受影响对象、失败条件和官方解释。自动分析程序应存储这四项，避免仅凭编号跨工具推断问题类型。</p>
+<p>一个可使用的报告记录结构为：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;rule_name&quot;</span><span class="fu">:</span> <span class="st">&quot;scan_clock_controllability&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;object&quot;</span><span class="fu">:</span> <span class="st">&quot;core_a/state_reg[3]&quot;</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mode&quot;</span><span class="fu">:</span> <span class="st">&quot;scan_shift&quot;</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;condition&quot;</span><span class="fu">:</span> <span class="st">&quot;clock_gate_enable_not_controllable&quot;</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;required_action&quot;</span><span class="fu">:</span> <span class="st">&quot;inspect_test_enable_connection&quot;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>这个JSON是教程定义的中性记录格式，实际适配器负责从工具原始报告提取字段。</p>
+<h2 id="故障分类与覆盖率完整计算例子">4. 故障分类与覆盖率：完整计算例子</h2>
+<h3 id="先检查分类总数">4.1 先检查分类总数</h3>
+<p>设一个教学设计有10000个固定故障，所有分类互斥：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>类别</th>
+<th style="text-align: right;">数量</th>
+<th>本例定义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>detected</td>
+<td style="text-align: right;">9650</td>
+<td>已由向量检测</td>
+</tr>
+<tr class="even">
+<td>proven_untestable</td>
+<td style="text-align: right;">100</td>
+<td>在当前完整模型下已证明不可测试</td>
+</tr>
+<tr class="odd">
+<td>aborted</td>
+<td style="text-align: right;">150</td>
+<td>达到给定搜索资源限制</td>
+</tr>
+<tr class="even">
+<td>undetected</td>
+<td style="text-align: right;">100</td>
+<td>其余尚未检测目标</td>
+</tr>
+<tr class="odd">
+<td>合计</td>
+<td style="text-align: right;">10000</td>
+<td>所有目标故障</td>
+</tr>
+</tbody>
+</table></div>
+<p>故障覆盖率为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>C</mi><mo>=</mo><mfrac><mn>9650</mn><mn>10000</mn></mfrac><mo>=</mo><mn>96.5</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+FC=\frac{9650}{10000}=96.5\%.
+</annotation></semantics></math></p>
+<p>若本例将已证明不可测试的100个故障从可测试分母中扣除，测试覆盖率为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>C</mi><mo>=</mo><mfrac><mn>9650</mn><mrow><mn>10000</mn><mo>−</mo><mn>100</mn></mrow></mfrac><mo>≈</mo><mn>97.4747</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+TC=\frac{9650}{10000-100}\approx97.4747\%.
+</annotation></semantics></math></p>
+<p><code>aborted</code>仍属于尚未检测目标，其资源不足状态不提供不可测试证明。实际工具还可能包含可能检测、ATPG不可测试、未使用等类别，应按工具定义保存明细，并写明最终公式。</p>
+<h3 id="用相同故障集合评价一次有效改进">4.2 用相同故障集合评价一次有效改进</h3>
+<p>假设调整了符合硬件定义的测试控制后，同一故障集合得到：detected=9770、proven_untestable=100、aborted=60、undetected=70。总数仍为10000。</p>
+<p>新的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>C</mi><mo>=</mo><mn>97.7</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">FC=97.7\%</annotation></semantics></math>，提高1.2个百分点；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>C</mi><mo>=</mo><mn>9770</mn><mi>/</mi><mn>9900</mn><mo>≈</mo><mn>98.6869</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">TC=9770/9900\approx98.6869\%</annotation></semantics></math>。同时，新增检测120个，搜索中止减少90个，其他未检测减少30个。这个分解比只写一个覆盖百分数更能说明发生了什么变化。</p>
+<p>若同时增加屏蔽、修改故障排除清单或改变网表，比较时应先列出故障集合与观察条件的变化，再统计两份共同目标的检测结果。对于测试点插入，第10章已经说明原功能目标与新增测试逻辑目标应分别保存。</p>
+<h3 id="可运行的中性检查函数">4.3 可运行的中性检查函数</h3>
+<p>下面是随文程序中采用的核心计算，可以直接用于本章定义的互斥分类：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validate_fault_report(report):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    classes <span class="op">=</span> [<span class="st">&quot;detected&quot;</span>, <span class="st">&quot;proven_untestable&quot;</span>, <span class="st">&quot;aborted&quot;</span>, <span class="st">&quot;undetected&quot;</span>]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">all</span>(<span class="bu">isinstance</span>(report[name], <span class="bu">int</span>) <span class="kw">and</span> report[name] <span class="op">&gt;=</span> <span class="dv">0</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> name <span class="kw">in</span> classes)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">sum</span>(report[name] <span class="cf">for</span> name <span class="kw">in</span> classes) <span class="op">==</span> report[<span class="st">&quot;total&quot;</span>]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    testable <span class="op">=</span> report[<span class="st">&quot;total&quot;</span>] <span class="op">-</span> report[<span class="st">&quot;proven_untestable&quot;</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;fault_coverage_percent&quot;</span>: <span class="dv">100</span> <span class="op">*</span> report[<span class="st">&quot;detected&quot;</span>] <span class="op">/</span> report[<span class="st">&quot;total&quot;</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;test_coverage_percent&quot;</span>: <span class="dv">100</span> <span class="op">*</span> report[<span class="st">&quot;detected&quot;</span>] <span class="op">/</span> testable,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div>
+<p>生产适配器还应处理总数为0、类别重叠、未解析字段和工具自己的覆盖公式。本章算例的两个分母都大于0，脚本已运行核算。</p>
+<h2 id="覆盖不足时按类别选择实验">5. 覆盖不足时按类别选择实验</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>主要现象</th>
+<th>先读取的数据</th>
+<th>可执行的下一项检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>大量状态不可控制</td>
+<td>复位、门控、模式常量</td>
+<td>回放装入并观察相关寄存器</td>
+</tr>
+<tr class="even">
+<td>内部故障效应无法观察</td>
+<td>X传播、隔离、比较屏蔽</td>
+<td>从目标节点模拟到扫描响应</td>
+</tr>
+<tr class="odd">
+<td>搜索中止集中于少数模块</td>
+<td>模块故障分布、回溯与资源统计</td>
+<td>对困难子集提高资源或换求解方法</td>
+</tr>
+<tr class="even">
+<td>转换故障覆盖明显较低</td>
+<td>两周期条件、捕获间隔、跨域限制</td>
+<td>验证LOC/LOS序列和实际时钟脉冲</td>
+</tr>
+<tr class="odd">
+<td>压缩模式增加未检测目标</td>
+<td>规定比特、编码冲突、屏蔽信息</td>
+<td>在相同故障上检查编码方程与观察矩阵</td>
+</tr>
+<tr class="even">
+<td>插入后新增故障难检测</td>
+<td>新控制寄存器、MUX、模式组合</td>
+<td>生成能检测测试硬件本身的向量</td>
+</tr>
+</tbody>
+</table></div>
+<p>一次实验尽量只改变一个有明确理由的因素，例如调整搜索预算、修正模式连接或选择另一组X填充。这样可以解释收益来源，也方便保留有效修改。</p>
+<p>对模式限制的修改应检查其硬件依据：该引脚能否在设备上驱动、当前电源状态是否允许、控制是否在整个捕获过程中稳定。只有实际可施加的条件才适合作为ATPG输入。</p>
+<h2 id="向量格式时间表达与ate转换">6. 向量格式、时间表达与ATE转换</h2>
+<h3 id="stil保存的不只是比特串">6.1 STIL保存的不只是比特串</h3>
+<p>IEEE 1450-2023定义Standard Test Interface Language（STIL），用于在数字测试生成环境和测试设备之间传递向量、格式与时间信息。IEEE官方记录显示该版本在2024年发布。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#c10">C10</a></p>
+<p>理解一个测试文件时，应至少区分以下内容：信号及方向、信号组、波形表、周期、输入驱动事件、输出比较事件、模式过程、循环和扫描装入卸出关系。WGL也是实际流程中使用的向量描述格式，具体转换能力与设备和工具版本有关。</p>
+<p>一个外部通道上的字符可能代表波形表中的一个动作，包含多个时刻的驱动或比较。文件中有多少行，未必等于设备执行多少周期；循环、过程调用和扫描压缩都可能改变实际执行次数。</p>
+<h3 id="ns移位周期的时间例子">6.2 20 ns移位周期的时间例子</h3>
+<p>设扫描触发器在上升沿移位，周期20 ns，时钟上升沿在5 ns、下降沿在10 ns。要求SI的建立时间至少1 ns、保持时间至少1 ns；扫描输出按移位沿之前的旧值比较。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">周期内时刻</th>
+<th>操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0 ns</td>
+<td>驱动本周期SI</td>
+<td>到5 ns上升沿有5 ns建立时间</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3 ns</td>
+<td>比较SO</td>
+<td>读取当前末级触发器的旧值</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5 ns</td>
+<td>扫描时钟上升</td>
+<td>SI进入首级，各位向后移动</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10 ns</td>
+<td>扫描时钟下降</td>
+<td>完成脉冲</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20 ns</td>
+<td>下一周期开始</td>
+<td>下一次SI驱动发生在当前沿15 ns之后</td>
+</tr>
+</tbody>
+</table></div>
+<p>SI保持到下一周期0 ns，也就是当前上升沿之后15 ns，满足本例保持要求。SO的有效性应由前一周期传播延迟与当前比较时刻共同检查。第01章的串行输出序列必须与这里的沿前比较一致。</p>
+<p>高速捕获可采用独立时间过程。例如使能在90 ns变为捕获状态，在100 ns和102 ns发出两个有效脉冲，间隔2 ns对应500 MHz。真实实现由OCC及相关时钟结构产生脉冲，设备程序负责正确配置和触发。</p>
+<h3 id="转换后的验证">6.3 转换后的验证</h3>
+<p>对转换结果，至少回放首条向量装入、捕获、下一条装入与上一条卸出重叠，以及最后一条响应的单独卸出。还应覆盖模式切换、复位过程、不同链长和全部外部通道。</p>
+<p>比较时将每个设备事件对应到设计模型的时刻，检查输入值、时钟沿、输出期望与屏蔽。通过针对性的故障注入确认某个预期比较位置确实报告失败，可以检验输出比较是否被启用。</p>
+<h2 id="从向量数计算完整测试时间">7. 从向量数计算完整测试时间</h2>
+<p>设有4条等长扫描链，每条64位，50条向量，装入与卸出重叠。初始装入与最终卸出计入后，移位周期总数为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>50</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>64</mn><mo>=</mo><mn>3264</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{\mathrm{shift}}=(50+1)\times64=3264.
+</annotation></semantics></math></p>
+<p>50 MHz下的移位时间为65.28 μs。再设每条向量的捕获过程占8 ns，模式等待占80 ns，整组配置需要10 μs，则：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mn>65.28</mn><mo>+</mo><mn>50</mn><mo>×</mo><mn>0.008</mn><mo>+</mo><mn>50</mn><mo>×</mo><mn>0.08</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>79.68</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi mathvariant="normal">s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_{\mathrm{total}}=65.28+50\times0.008+50\times0.08+10
+=79.68\ \mu\mathrm s.
+</annotation></semantics></math></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>组成</th>
+<th style="text-align: right;">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>装入和卸出</td>
+<td style="text-align: right;">65.28 μs</td>
+</tr>
+<tr class="even">
+<td>捕获过程</td>
+<td style="text-align: right;">0.40 μs</td>
+</tr>
+<tr class="odd">
+<td>模式等待</td>
+<td style="text-align: right;">4.00 μs</td>
+</tr>
+<tr class="even">
+<td>整组配置</td>
+<td style="text-align: right;">10.00 μs</td>
+</tr>
+<tr class="odd">
+<td>总计</td>
+<td style="text-align: right;">79.68 μs</td>
+</tr>
+</tbody>
+</table></div>
+<p>该例假设通道可连续供数，未遇到设备数据重装、温度等待和额外访问过程。实际程序可以直接展开周期与等待指令求和，再与设备测量比较。向量减少对总时间的影响还取决于固定配置开销占比。</p>
+<h2 id="工具适配与dft-agent的任务组织">8. 工具适配与DFT Agent的任务组织</h2>
+<h3 id="将专业步骤交给明确的工具接口">8.1 将专业步骤交给明确的工具接口</h3>
+<p>适配器可将不同工具整理为以下操作：读取设计并建立模型、执行规则检查、插入或更新扫描结构、生成向量、执行故障模拟、导出格式、回放向量和读取报告。每项操作明确输入文件、参数、输出文件、退出状态和报告位置。</p>
+<p>Agent读取结构化结果后，选择要分析的失败类别或候选实验。是否功能等价、某故障是否被检测、周期和位序是否一致，由相应求解器、模拟器和解析程序给出结果。自然语言解释可以帮助选择实验，但不替代这些计算。</p>
+<h3 id="一次覆盖分析的具体过程">8.2 一次覆盖分析的具体过程</h3>
+<p>以下为与本章报告例子配套的教学工作过程：</p>
+<ol type="1">
+<li>读取10000个目标的分类，确认总数与9650个已检测结果一致。</li>
+<li>将150个搜索中止和100个其他未检测目标按模块、时钟域和原因分组。</li>
+<li>选择数量最多且有明确检查方法的一组，例如某模块的状态装入受复位影响。</li>
+<li>读取相关网表与单元模型，执行小规模装入和捕获仿真，确认控制条件。</li>
+<li>形成具体模式修改，在独立运行目录执行目标子集ATPG与故障模拟。</li>
+<li>子集结果有效后，用相同完整目标集合生成当前结果，并运行向量回放。</li>
+<li>统计新增120个检测、各类数量、向量变化和测试时间，保存当前设计与结果。</li>
+</ol>
+<p>若实验没有改善，应根据结果选择另一项有明确依据的实验。可用运行签名记录已尝试的设计、配置和参数组合，避免反复执行相同输入。</p>
+<h3 id="任务依赖和结果复用">8.3 任务依赖和结果复用</h3>
+<p>网表修改会影响模型、故障与向量；链重排影响位序；时钟或模式修改影响可施加条件与捕获；单纯报告版式修改只影响展示。工作流应记录这些依赖，使需要重算的步骤明确。</p>
+<p>并行任务可以分析不同模块的未检测原因、检查不同故障模型，或在相同资源预算下比较候选填充。但修改同一网表时，应先合并候选方案，再对合并后的具体设计执行验证。</p>
+<h2 id="学术比较需要保存哪些条件">9. 学术比较需要保存哪些条件</h2>
+<p>为了判断一个新算法是否有效，实验应固定或明确列出网表与综合版本、故障模型、故障合并方式、测试模式、扫描结构、压缩器、功率限制、搜索预算和计算资源。报告覆盖时同时给出分类数量；报告测试成本时区分软件运行时间、向量数据量和芯片应用时间。</p>
+<p>学习方法还要说明训练数据和测试电路的关系。相同电路中的未见故障、同系列设计和独立新设计分别测量不同的泛化能力。模型训练、候选标签生成、推理、ATPG和故障模拟的耗时，应按实际目标计入总预算。</p>
+<p>研究硬件修改时，应报告功能等价、面积、时序和新增故障；研究测试集优化时，应验证每个保留目标仍可检测；研究压缩时，应验证输入能够编码以及响应仍能观察。这些检查由前面各章的计算方法共同完成。</p>
+<h2 id="年研究补充">10. 2025—2026年研究补充</h2>
+<p><strong>TESLA。</strong> ITC 2025的 <em>Testability Enhancement for Shift-Left Automation via Multi-LLM Collaboration</em>，官方摘要提出多模型协作处理RTL阶段的部分扫描选择与测试点插入，并使用EDA反馈优化模型。这里依据正式摘要说明方法框架。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#c11">C11</a></p>
+<p><strong>ATPG覆盖分析Agent。</strong> ITC 2026海报 <em>ATPG Coverage Debug: The Shift to Agentic AI</em>，官方摘要描述协调Agent、技能与MCP连接DFT应用，分析故障集合并执行相关任务。本教程据此确认研究方向，未将海报摘要视为公开可复现软件。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#c12">C12</a></p>
+<p>这两项工作与本章的任务组织具有直接联系。可以自行比较固定规则流程、单Agent和多Agent，在相同设计与总工具预算下记录有效修改比例、重复运行次数、覆盖改善、向量变化及完整用时。对每个候选方案执行相同的功能、测试与时间检查，才能判断协作方式带来的实际变化。</p>
+<h2 id="练习与答案">11. 练习与答案</h2>
+<p><strong>练习1。</strong> 总故障2000个，已检测1900个，已证明不可测试20个，其余80个尚未检测。本章定义下的两种覆盖率是多少？</p>
+<p><strong>答案。</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>C</mi><mo>=</mo><mn>1900</mn><mi>/</mi><mn>2000</mn><mo>=</mo><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">FC=1900/2000=95\%</annotation></semantics></math>；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>C</mi><mo>=</mo><mn>1900</mn><mi>/</mi><mn>1980</mn><mo>≈</mo><mn>95.9596</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">TC=1900/1980\approx95.9596\%</annotation></semantics></math>。</p>
+<p><strong>练习2。</strong> 某条链的扫描单元顺序变化，但长度不变，旧向量是否可以直接沿用？</p>
+<p><strong>答案。</strong> 应按照新顺序重新生成或转换装入位和期望卸出位，再执行回放。长度相同只保证移位周期数相同。</p>
+<p><strong>练习3。</strong> 第7节将50条向量减少到40条，其余条件保持不变，总时间是多少？</p>
+<p><strong>答案。</strong> 移位时间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>40</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>64</mn><mi>/</mi><mn>50</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>52.48</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">(40+1)\times64/50\ \mathrm{MHz}=52.48\ \mu s</annotation></semantics></math>；捕获0.32 μs，模式等待3.2 μs，配置10 μs，总计66 μs。</p>
+<p><strong>本章程序。</strong> 运行 <code>python src/examples_power_diagnosis.py</code>，核算故障分类、覆盖与79.68 μs执行时间。本章提供可运行的中性计算与具体验证方法，商业工具操作采用实际安装版本的官方接口。</p>
 <hr />
 <p><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">上一篇</a> · <a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">下一篇</a></p>
-<div class="footer">资料检索截止：2026-10-17。此页为 Markdown 的离线阅读副本；编辑后需重新生成。图示、算例模型与论文证据范围分别说明。</div></main></div></body></html>
+<div class="footer">资料检索截止：2026-11-19。公式使用原生 MathML，图片与公式均可离线阅读。教学算例的运行方式见第 14 章。</div></main></div></body></html>

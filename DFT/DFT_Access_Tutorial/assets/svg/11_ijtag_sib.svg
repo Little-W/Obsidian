@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1000" width="1280" height="1000" role="img" aria-labelledby="title desc"><title id="title">11  SIB 如何选择一个扫描子段</title><desc id="desc">数据移位期间保持原通路；Update 后应用新的选择值。</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="1000" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="1000" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">11  SIB 如何选择一个扫描子段</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">数据移位期间保持原通路；Update 后应用新的选择值。</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="44" y="145" width="1192" height="440" rx="16" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="64" y="181" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">内部结构：本例 SIB 自身保留在有效通路中</text>
+<text x="65" y="248" text-anchor="start" font-size="22" font-weight="400" fill="#145DA0">TDI</text>
+<rect x="120" y="260" width="180" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="210.0" y="291.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">移位存储</text>
+<text x="210.0" y="326.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">s_shift</text>
+<rect x="490" y="260" width="250" height="80" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="615.0" y="291.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">仪器数据寄存器</text>
+<text x="615.0" y="326.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">TDR</text>
+<rect x="940" y="260" width="150" height="80" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="1015.0" y="291.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">ScanMux</text>
+<text x="1015.0" y="325.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">通路选择</text>
+<text x="1145" y="285" text-anchor="start" font-size="22" font-weight="400" fill="#145DA0">TDO</text>
+<polyline points="65,300 120,300" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="300,300 490,300" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<circle cx="380" cy="300" r="4" fill="#145DA0"/>
+<polyline points="740,300 940,300" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="1090,300 1200,300" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="380,300 380,215 1015,215 1015,260" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="597.8359375" y="181" width="184.328125" height="31" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="690" y="205" text-anchor="middle" font-size="22" font-weight="400" fill="#B75D11">选择 0：绕过 TDR</text>
+<rect x="800.8203125" y="262" width="68.359375" height="30" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="835" y="285" text-anchor="middle" font-size="21" font-weight="400" fill="#007F7A">选择 1</text>
+<rect x="120" y="440" width="180" height="90" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="210.0" y="476.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">更新存储</text>
+<text x="210.0" y="511.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">s_update</text>
+<polyline points="210,340 210,440" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<rect x="169.03125" y="372" width="81.9375" height="30" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="210" y="395" text-anchor="middle" font-size="21" font-weight="400" fill="#7251A2">Update</text>
+<polyline points="300,485 1015,485 1015,340" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<rect x="483.859375" y="446" width="332.28125" height="31" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="650" y="470" text-anchor="middle" font-size="22" font-weight="400" fill="#7251A2">保持选择值，直到下一次 Update</text>
+<text x="425" y="555" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">子段的 Capture / Shift / Update 使能同时受选择条件控制</text>
+<rect x="44" y="620" width="570" height="245" rx="16" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="64" y="656" text-anchor="start" font-size="24" font-weight="700" fill="#B75D11">SIB = 0：有效长度为 1 位</text>
+<rect x="205" y="710" width="190" height="75" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="300.0" y="756.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">SIB 控制位</text>
+<text x="80" y="700" text-anchor="start" font-size="20" font-weight="400" fill="#145DA0">TDI</text>
+<text x="520" y="700" text-anchor="start" font-size="20" font-weight="400" fill="#145DA0">TDO</text>
+<polyline points="85,748 205,748" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="395,748 555,748" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<text x="140" y="830" text-anchor="start" font-size="22" font-weight="400" fill="#50657A">TDR 未进入当前串行通路</text>
+<rect x="650" y="620" width="586" height="245" rx="16" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="670" y="656" text-anchor="start" font-size="24" font-weight="700" fill="#007F7A">SIB = 1：有效长度为 1 + N 位</text>
+<rect x="745" y="710" width="145" height="75" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="817.5" y="756.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">SIB</text>
+<rect x="965" y="710" width="180" height="75" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="1055.0" y="756.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">TDR：N 位</text>
+<polyline points="690,748 745,748" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="890,748 965,748" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="1145,748 1200,748" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<text x="700" y="830" text-anchor="start" font-size="22" font-weight="400" fill="#50657A">选中通路后可配置仪器或读取状态</text>
+<text x="70" y="920" text-anchor="start" font-size="25" font-weight="700" fill="#17324D">MBIST / LBIST 使用各自的执行时钟；SIB 控制扫描访问。</text>
+<text x="44" y="972" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">本图给出一种教学结构。具体网络的位数、复位值和使能连接应根据实际实现计算。</text></g></svg>

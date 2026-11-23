@@ -1,0 +1,93 @@
+{
+  "title": "IEEE 1149.1、1500与1687：DFT测试访问教程",
+  "chapter_count": 14,
+  "chapters": [
+    {
+      "file": "00_DFT测试访问总体架构与阅读导航.md",
+      "title": "00 DFT测试访问总体架构与阅读导航",
+      "characters": 6504,
+      "chinese_characters": 2984
+    },
+    {
+      "file": "01_IEEE1149.1与边界扫描.md",
+      "title": "01 IEEE 1149.1 与边界扫描",
+      "characters": 8299,
+      "chinese_characters": 3747
+    },
+    {
+      "file": "02_TAP状态机与逐周期操作.md",
+      "title": "02 TAP 状态机与逐周期操作",
+      "characters": 8167,
+      "chinese_characters": 2647
+    },
+    {
+      "file": "03_JTAG指令与板级测试.md",
+      "title": "03 JTAG 指令与板级测试",
+      "characters": 9680,
+      "chinese_characters": 3940
+    },
+    {
+      "file": "04_IEEE1500内核测试封装.md",
+      "title": "04 IEEE 1500 内核测试封装",
+      "characters": 8457,
+      "chinese_characters": 3906
+    },
+    {
+      "file": "05_IEEE1500测试模式与SoC集成.md",
+      "title": "05 IEEE 1500 测试模式与 SoC 集成",
+      "characters": 10012,
+      "chinese_characters": 4555
+    },
+    {
+      "file": "06_IEEE1687网络与SIB.md",
+      "title": "06 IEEE 1687 网络与 SIB",
+      "characters": 7681,
+      "chinese_characters": 3475
+    },
+    {
+      "file": "07_ICL与PDL描述方法.md",
+      "title": "07 ICL 与 PDL 描述方法",
+      "characters": 9164,
+      "chinese_characters": 3755
+    },
+    {
+      "file": "08_IJTAG访问计算与网络设计.md",
+      "title": "08 IJTAG 访问计算与网络设计",
+      "characters": 7112,
+      "chinese_characters": 3044
+    },
+    {
+      "file": "09_MBIST_LBIST与边界扫描综合控制.md",
+      "title": "09 MBIST、LBIST与边界扫描综合控制",
+      "characters": 9585,
+      "chinese_characters": 4512
+    },
+    {
+      "file": "10_时钟复位与SoC集成.md",
+      "title": "10 时钟、复位与SoC集成",
+      "characters": 6317,
+      "chinese_characters": 3638
+    },
+    {
+      "file": "11_验证工具流程与可运行算例.md",
+      "title": "11 验证、工具流程与可运行算例",
+      "characters": 7561,
+      "chinese_characters": 3541
+    },
+    {
+      "file": "12_术语速查与学习路径.md",
+      "title": "12 术语速查与学习路径",
+      "characters": 6479,
+      "chinese_characters": 2320
+    },
+    {
+      "file": "90_参考资料与标准版本.md",
+      "title": "90 参考资料与标准版本",
+      "characters": 8757,
+      "chinese_characters": 1368
+    }
+  ],
+  "chinese_characters": 47432,
+  "html_bytes": 615770,
+  "figure_count": 21
+}

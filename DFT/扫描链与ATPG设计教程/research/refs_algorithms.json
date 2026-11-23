@@ -1,0 +1,192 @@
+[
+  {
+    "id": "B01",
+    "title": "Pre-processing Functional And Physical Defect Equivalences To Accelerate Cell-Aware Model Generation",
+    "authors": [
+      "Reza Khoshzaban",
+      "Gianmarco Mongelli",
+      "Dorian Ronga",
+      "Iacopo Guglielminetti",
+      "Michelangelo Grosso",
+      "Eric Faehn",
+      "Patrick Girard",
+      "Arnaud Virazel",
+      "Riccardo Cantoro"
+    ],
+    "year": 2026,
+    "venue": "IEEE VLSI Test Symposium (VTS)",
+    "url": "https://iris.polito.it/handle/11583/3013019",
+    "doi": "10.1109/VTS69484.2026.11563207",
+    "material": "作者机构正式摘要及书目信息",
+    "status": "已发表；本章采用作者机构摘要",
+    "used_in": [
+      "05"
+    ],
+    "summary": "通过单元内部物理缺陷与功能故障等价关系预处理，减少需要电气表征的候选，保留诊断对应信息。机构摘要描述了两套28 nm和一套130 nm库的实验。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "B02",
+    "title": "Automatic Enhancement of Cell Models to Enable Conditional Stuck-at Fault Simulation and Pattern Generation",
+    "authors": [
+      "Reza Khoshzaban",
+      "Nikolaos I. Deligiannis",
+      "Iacopo Guglielminetti",
+      "Michelangelo Grosso",
+      "Riccardo Cantoro"
+    ],
+    "year": 2026,
+    "venue": "IEEE Latin American Test Symposium (LATS)",
+    "url": "https://iris.polito.it/handle/11583/3010731",
+    "doi": "10.1109/LATS70329.2026.11480285",
+    "material": "作者机构出版记录",
+    "status": "已发表；作者列表页核实题名、作者和DOI",
+    "used_in": [
+      "05"
+    ],
+    "summary": "自动增强单元模型，以支持条件固定故障模拟和向量生成。现有章节只介绍论文研究对象。",
+    "supporting_url": "https://iris.polito.it/cris/rp/rp120468?type=conference",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "B04",
+    "title": "PastATPG: A Hybrid ATPG Framework for Better Test Compaction with Partial Assignment SAT",
+    "authors": [
+      "Zhiteng Chao",
+      "Xindi Zhang",
+      "Xinyu Zhang",
+      "Jianan Mu",
+      "Zizhen Liu",
+      "Shengwen Liang",
+      "Shaowei Cai",
+      "Jing Ye",
+      "Xiaowei Li",
+      "Huawei Li"
+    ],
+    "year": 2025,
+    "venue": "ACM/IEEE Design Automation Conference (DAC)",
+    "url": "https://62dac.conference-program.com/presentation/?id=RESEARCH024&sess=sess147",
+    "doi": "10.1109/DAC63849.2025.11132425",
+    "material": "正式会议摘要",
+    "status": "已发表；作者代码另见原S13",
+    "used_in": [
+      "07"
+    ],
+    "summary": "提出PA-MiniSat，采用full-literal watching和电路适应的分支策略产生部分赋值，并与结构生成方法整合以改进测试集合缩减。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "B05",
+    "title": "EPICS: Efficient Parallel Pattern Fault Simulation for Sequential Circuits via Strongly Connected Components",
+    "authors": [
+      "Mingjun Wang",
+      "Hui Wang",
+      "Jianan Mu",
+      "Xinyu Zhang",
+      "Bin Sun",
+      "Yihan Wen",
+      "Zizhen Liu",
+      "Feng Gu",
+      "Jun Gao",
+      "Shengwen Liang",
+      "Jing Ye",
+      "Xiaowei Li",
+      "Huawei Li"
+    ],
+    "year": 2025,
+    "venue": "ACM/IEEE Design Automation Conference (DAC)",
+    "url": "https://62dac.conference-program.com/presentation/?id=RESEARCH023&sess=sess147",
+    "doi": null,
+    "material": "正式会议摘要",
+    "status": "已发表",
+    "used_in": [
+      "07"
+    ],
+    "summary": "使用强连通分量组织顺序电路故障模拟，结合循环融合、事件遍历与延迟更新，以减少反馈结构下的重复事件。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "B06",
+    "title": "DEFT: Differentiable Automatic Test Pattern Generation",
+    "authors": [
+      "Wei Li",
+      "Yang Zou",
+      "Yixin Liang",
+      "José Moura",
+      "Shawn Blanton"
+    ],
+    "year": 2026,
+    "venue": "arXiv:2512.23746v3",
+    "url": "https://arxiv.org/html/2512.23746v3",
+    "doi": "10.48550/arXiv.2512.23746",
+    "material": "作者全文，v3，2026-05-18",
+    "status": "本章以v3作者稿解释方法；ITC 2026会议信息另见S19",
+    "used_in": [
+      "06",
+      "07"
+    ],
+    "summary": "重参数化可微ATPG，配合GPU前后传播和梯度归一化；新增部分赋值设置。主要研究困难故障集合的向量数量与生成成本。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "B07",
+    "title": "InF-ATPG: Intelligent FFR-Driven ATPG with Advanced Circuit Representation Guided Reinforcement Learning",
+    "authors": [
+      "Bin Sun",
+      "Rengang Zhang",
+      "Zhiteng Chao",
+      "Zizhen Liu",
+      "Jianan Mu",
+      "Jing Ye",
+      "Huawei Li"
+    ],
+    "year": 2025,
+    "venue": "arXiv:2512.00079v1",
+    "url": "https://arxiv.org/html/2512.00079v1",
+    "doi": "10.48550/arXiv.2512.00079",
+    "material": "作者全文，v1，2025-11-25",
+    "status": "预印本",
+    "used_in": [
+      "06"
+    ],
+    "summary": "以无扇出区域和包含ATPG状态的QGNN组织强化学习决策，主要报告回溯次数，并按电路选取困难故障用于训练。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "B08",
+    "title": "Fault Detection and Diagnostic Test Set Minimization",
+    "authors": [
+      "Mohammed Ashfaq Shukoor"
+    ],
+    "year": 2009,
+    "venue": "Auburn University, Master of Science thesis",
+    "url": "https://www.eng.auburn.edu/~vagrawal/THESIS/SHUKOOR/My_Thesis.pdf",
+    "doi": null,
+    "material": "作者学位论文全文",
+    "status": "学位论文",
+    "used_in": [
+      "05",
+      "07"
+    ],
+    "summary": "用于核实故障检测集合、支配方向和测试集合优化的数学定义。本教程的四门电路、集合表和最少四向量计算均独立编写。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "B09",
+    "title": "Transistor-Level Defect Diagnosis",
+    "authors": [
+      "Geir Eide"
+    ],
+    "year": 2017,
+    "venue": "Mentor Graphics / Siemens Tessent Solutions",
+    "url": "https://blogs.sw.siemens.com/tessent/2017/01/30/transistor-level-defect-diagnosis/",
+    "doi": null,
+    "material": "厂商原始技术文章",
+    "status": "官方技术资料",
+    "used_in": [
+      "05"
+    ],
+    "summary": "说明从单元版图提取候选物理缺陷，通过模拟生成单元感知模型，并保留缺陷位置用于诊断。",
+    "accessed": "2026-11-19"
+  }
+]

@@ -1,0 +1,537 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>09_MBIST_LBIST与边界扫描综合控制</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="mbistlbist与边界扫描综合控制">09 MBIST、LBIST与边界扫描综合控制</h1>
+<p><a href="08_IJTAG访问计算与网络设计.html">上一章：IJTAG访问计算与网络设计</a> · <a href="../阅读入口.html">文档入口</a> · <a href="10_时钟复位与SoC集成.html">下一章：时钟复位与SoC集成</a></p>
+<h2 id="学习目标">1. 学习目标</h2>
+<p>本章将前面介绍的接口组合成一颗教学 SoC。读者将看到三类测试分别如何配置和执行，协议传输什么信息，内部控制器承担什么工作，以及软件怎样解释完成结果。先修内容为第02章的 TAP 状态机、第04章的测试封装和第06章的 SIB。</p>
+<p>本章采用的寄存器名、位定义和私有指令编码均属于教学芯片。IEEE 1149.1、1500、1687 为访问结构和过程提供规范；实际 MBIST/LBIST 的算法、种子、完成标志、失效记录和签名格式由对应 IP 定义。公开产品资料提供了通过 JTAG、1500、1687 控制内部自测试的实际例子。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<h2 id="教学-soc-的测试结构">2. 教学 SoC 的测试结构</h2>
+<p>SoC 包含芯片引脚的边界扫描寄存器、一个具有 IEEE 1500 封装的逻辑内核、一个 MBIST 仪器和一个 LBIST 仪器。芯片级 TAP 选择相应的数据访问分支。1500 封装的控制信号由片内适配电路生成；IJTAG 分支使用两个 SIB 选择需要访问的仪器。</p>
+<figure>
+<img src="../assets/svg/18_system_integration.svg" alt="图18：一颗SoC中的边界扫描、1500封装和IJTAG访问分支" />
+<figcaption aria-hidden="true">图18：一颗SoC中的边界扫描、1500封装和IJTAG访问分支</figcaption>
+</figure>
+<p><em>图18 TAP 的指令译码选择当前数据访问分支。1500与1687可以共同存在；图中展示的一种集成结构保留了各自负责的测试对象。逻辑内核实际进行扫描捕获或自测试时，还使用相应的执行时钟。</em></p>
+<h3 id="芯片级指令与内核级指令">2.1 芯片级指令与内核级指令</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>层次</th>
+<th>名称</th>
+<th>本例编码</th>
+<th>选中的对象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TAP IR，4位</td>
+<td><code>IDCODE</code></td>
+<td><code>0001</code></td>
+<td>32位教学识别寄存器</td>
+</tr>
+<tr class="even">
+<td>TAP IR，4位</td>
+<td><code>SAMPLE/PRELOAD</code></td>
+<td><code>0010</code></td>
+<td>芯片边界扫描寄存器</td>
+</tr>
+<tr class="odd">
+<td>TAP IR，4位</td>
+<td><code>EXTEST</code></td>
+<td><code>0011</code></td>
+<td>芯片边界扫描寄存器，并执行外部互连测试</td>
+</tr>
+<tr class="even">
+<td>TAP IR，4位</td>
+<td><code>WRAPPER_IR</code></td>
+<td><code>0101</code></td>
+<td>本例的1500适配电路，选择WIR</td>
+</tr>
+<tr class="odd">
+<td>TAP IR，4位</td>
+<td><code>WRAPPER_DR</code></td>
+<td><code>0110</code></td>
+<td>本例的1500适配电路，选择封装数据寄存器</td>
+</tr>
+<tr class="even">
+<td>TAP IR，4位</td>
+<td><code>IJTAG_ACCESS</code></td>
+<td><code>1010</code></td>
+<td>本例的IJTAG访问网络</td>
+</tr>
+<tr class="odd">
+<td>TAP IR，4位</td>
+<td><code>BYPASS</code></td>
+<td><code>1111</code></td>
+<td>1149.1的一位旁路寄存器</td>
+</tr>
+<tr class="even">
+<td>内核WIR，4位</td>
+<td><code>WS_BYPASS</code></td>
+<td><code>0000</code></td>
+<td>本例的一位WBY</td>
+</tr>
+<tr class="odd">
+<td>内核WIR，4位</td>
+<td><code>WS_EXTEST</code></td>
+<td><code>0001</code></td>
+<td>本例WBR的外部测试模式</td>
+</tr>
+<tr class="even">
+<td>内核WIR，4位</td>
+<td><code>WS_INTEST</code></td>
+<td><code>0010</code></td>
+<td>本例WBR的内部测试模式</td>
+</tr>
+</tbody>
+</table>
+<p><code>WRAPPER_IR</code>、<code>WRAPPER_DR</code> 和 <code>IJTAG_ACCESS</code> 是本例的芯片级选择名称。它们的编码需要在真实芯片的指令表中分配。IEEE 1149.1 的 <code>BYPASS</code> 采用全1编码；表中其他数值应按器件描述文件确定。各层寄存器独立解释自己的指令位，TAP IR 与 WIR 可以采用不同长度。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p><code>WS_INTEST</code>是本例事务模型对内部测试方式的简化名称。工程描述应采用该封装实际提供的完整指令名称，例如第05章介绍的<code>WS_INTEST_SCAN</code>或<code>WS_INTEST_RING</code>，并说明各自使用的数据寄存器和执行时钟。</p>
+<p>配套程序完整演示 TAP 与 IJTAG 两者组合访问 BIST；<code>Wrapper</code> 类单独演示 WIR 与封装数据寄存器的事务，Python模型不包含从两条顶层封装指令到WSP信号的适配电路。对应的1500集成架构在第05章及图18中说明。</p>
+<h3 id="三类测试的控制差异">2.2 三类测试的控制差异</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>板级边界扫描</th>
+<th>MBIST</th>
+<th>LBIST</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>被测试对象</td>
+<td>芯片间电气互连与可控引脚路径</td>
+<td>指定存储器阵列及有关接口</td>
+<td>指定逻辑测试区域</td>
+</tr>
+<tr class="even">
+<td>图案来源</td>
+<td>外部测试程序逐次移入</td>
+<td>片内算法执行器产生地址与读写数据</td>
+<td>PRPG或其他片内图案生成电路</td>
+</tr>
+<tr class="odd">
+<td>响应处理</td>
+<td>捕获引脚值并移出比较</td>
+<td>每次有效读响应比较，保存失败信息</td>
+<td>捕获逻辑响应并压缩为签名</td>
+</tr>
+<tr class="even">
+<td>访问端口主要传输</td>
+<td>测试图案、输出使能、观测结果</td>
+<td>模式、算法选择、组选择、启动和结果</td>
+<td>种子、图案数量、时钟配置、启动和签名</td>
+</tr>
+<tr class="odd">
+<td>执行时间来源</td>
+<td>扫描长度、TCK频率与电气稳定时间</td>
+<td>算法操作数、存储器接口周期和测试时钟</td>
+<td>扫描长度、图案数量、捕获时钟和响应排出</td>
+</tr>
+<tr class="even">
+<td>完成判断</td>
+<td>规定的全部图案已经施加并比较</td>
+<td>执行结束，读响应和记录处理完成</td>
+<td>规定图案处理完毕，最后响应已进入签名</td>
+</tr>
+</tbody>
+</table>
+<p>上述组织概括了本章教学结构。LBIST 的常见 STUMPS 结构由 PRPG、并行扫描通道和 MISR 组成；片上时钟控制安排扫描与捕获操作。<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<h2 id="边界扫描控制从预装载到引脚响应">3. 边界扫描控制：从预装载到引脚响应</h2>
+<p>设芯片 A 的输出连接芯片 B 的输入，测试目标为检查该互连是否存在固定为0的故障。本例能够单独控制该输出的数据与使能，并能在另一端捕获实际电平。</p>
+<p>首先按 BSDL 和板级连接关系得到数据单元、输入单元及输出使能单元的位置。然后通过 <code>SAMPLE/PRELOAD</code> 将安全图案写入输出更新存储；更新完成后再选择 <code>EXTEST</code>，使测试数据接管相应输出。向目标互连依次驱动0与1，等待电平稳定，在接收端执行 Capture-DR，再将捕获结果移出比较。第03章给出完整板级操作与菊花链位序。<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<table>
+<thead>
+<tr class="header">
+<th>施加值</th>
+<th style="text-align: right;">正常互连捕获值</th>
+<th style="text-align: right;">固定为0故障捕获值</th>
+<th>此次是否检出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未检出该故障</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>检出</td>
+</tr>
+</tbody>
+</table>
+<p>移位过程中，输出更新存储保持上一组已提交图案，因此串行移位的中间值不会逐个驱动到引脚。最后一次比较后，预装载恢复需要的输出和使能状态，再按器件测试流程离开测试模式。对于双向网络，应先确定由哪个端点驱动，并让其他可能驱动同一网络的端点处于允许的状态。</p>
+<p>边界扫描的每次扫描可以同时移出上一组响应和移入下一组图案。测试程序仍需区分捕获的是哪一次激励产生的响应，并保留末次响应的读出操作。对电气上的开路和桥接，还需要结合上拉、下拉、驱动强度、拓扑及目标故障模型生成相应测试集合。</p>
+<h2 id="mbist控制配置启动等待与诊断">4. MBIST控制：配置、启动、等待与诊断</h2>
+<figure>
+<img src="../assets/svg/16_mbist_control.svg" alt="图16：通过TDR配置MBIST并读回完成状态和失效信息" />
+<figcaption aria-hidden="true">图16：通过TDR配置MBIST并读回完成状态和失效信息</figcaption>
+</figure>
+<p><em>图16 TCK 驱动访问寄存器，MBIST 测试时钟驱动读写执行。启动请求、稳定配置和返回状态分别按跨时钟规则处理。失效记录在完成后保持，供扫描捕获。</em></p>
+<h3 id="设计寄存器接口">4.1 设计寄存器接口</h3>
+<p>综合实例把 MBIST 仪器组织为128位扫描寄存器，低位字段在仪器局部串行输出端首先移出。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>仪器内位范围</th>
+<th>寄存器</th>
+<th>作用</th>
+<th>更新时的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>[31:0]</code></td>
+<td><code>CTRL</code></td>
+<td>启动、清除、终止及测试配置</td>
+<td>写入控制存储，执行域按请求变化处理</td>
+</tr>
+<tr class="even">
+<td><code>[63:32]</code></td>
+<td><code>STATUS</code></td>
+<td>运行状态与请求确认</td>
+<td>只读；串行输入位不改变状态</td>
+</tr>
+<tr class="odd">
+<td><code>[95:64]</code></td>
+<td><code>FAIL_ADDR</code></td>
+<td>首次失败地址</td>
+<td>只读，由执行器保存</td>
+</tr>
+<tr class="even">
+<td><code>[127:96]</code></td>
+<td><code>FAIL_DATA</code></td>
+<td>首次失败实际数据</td>
+<td>只读，由执行器保存</td>
+</tr>
+</tbody>
+</table>
+<p><code>CTRL</code> 的教学字段如下。三个请求位采用翻转请求：将当前位值取反表示一个新请求，保持原值表示不发出新请求。</p>
+<table>
+<thead>
+<tr class="header">
+<th>位</th>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0</code></td>
+<td><code>START_REQ</code></td>
+<td>发起一次新的测试</td>
+</tr>
+<tr class="even">
+<td><code>1</code></td>
+<td><code>CLEAR_REQ</code></td>
+<td>在空闲时清除已保存结果</td>
+</tr>
+<tr class="odd">
+<td><code>2</code></td>
+<td><code>ABORT_REQ</code></td>
+<td>请求终止当前运行</td>
+</tr>
+<tr class="even">
+<td><code>[7:4]</code></td>
+<td><code>ALGORITHM</code></td>
+<td>产品可定义的算法选择字段</td>
+</tr>
+<tr class="odd">
+<td><code>[15:8]</code></td>
+<td><code>GROUP_MASK</code></td>
+<td>产品可定义的存储器组选择字段</td>
+</tr>
+<tr class="even">
+<td>其余位</td>
+<td>保留</td>
+<td>本例写0</td>
+</tr>
+</tbody>
+</table>
+<p>Python 算例固定执行单个存储器的 March C−；它保留配置位的传送，用于说明接口布局。多算法译码和多组执行由 MBIST 教材另行介绍。读取期间需要保留所有可写控制字段的现有值，防止状态读回时产生新的请求。</p>
+<h3 id="明确定义状态">4.2 明确定义状态</h3>
+<table>
+<thead>
+<tr class="header">
+<th>位</th>
+<th>字段</th>
+<th>本例定义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0</code></td>
+<td><code>busy</code></td>
+<td>执行器正在测试</td>
+</tr>
+<tr class="even">
+<td><code>1</code></td>
+<td><code>done</code></td>
+<td>规定的测试已正常执行完成</td>
+</tr>
+<tr class="odd">
+<td><code>2</code></td>
+<td><code>fail</code></td>
+<td>检测到不符合期望的测试响应</td>
+</tr>
+<tr class="even">
+<td><code>3</code></td>
+<td><code>error</code></td>
+<td>控制请求或配置存在错误</td>
+</tr>
+<tr class="odd">
+<td><code>4</code></td>
+<td><code>aborted</code></td>
+<td>当前运行已被主动终止</td>
+</tr>
+<tr class="even">
+<td><code>5</code></td>
+<td><code>start_ack</code></td>
+<td>执行域已处理的启动请求翻转值</td>
+</tr>
+<tr class="odd">
+<td>其余位</td>
+<td>保留</td>
+<td>本例读0，可按产品需求扩展错误码等字段</td>
+</tr>
+</tbody>
+</table>
+<p>本例正常通过条件为 <code>done=1</code>、<code>busy=0</code>、<code>fail=0</code>、<code>error=0</code>、<code>aborted=0</code>，并且 <code>start_ack</code> 对应当前请求。若发生失败，<code>done=1</code> 仍表示完整序列已结束；若主动终止，则 <code>aborted=1</code>，<code>done=0</code>。</p>
+<p>在产品设计中，建议给运行分配序号，或者在新启动前明确清除并检查完成状态，使上一次测试的结果不会被当成本次结果。程序采用翻转请求确认和开始时更新状态来区分连续运行。</p>
+<h3 id="一次完整启动过程">4.3 一次完整启动过程</h3>
+<ol type="1">
+<li>确认存储器电源、测试时钟和复位状态，停止会与测试冲突的正常访问。</li>
+<li>选择 <code>IJTAG_ACCESS</code>，打开 MBIST 分支。</li>
+<li>读取当前控制值和状态，确认没有未完成的启动请求。</li>
+<li>写入测试配置，在 Update 时提交；然后保持配置稳定。</li>
+<li>翻转 <code>START_REQ</code> 并提交，等待 <code>start_ack</code> 返回对应值。</li>
+<li>按预计执行时间等待，或查询 <code>busy/done</code>。查询时保持控制寄存器不变。</li>
+<li>完成后读取同一次运行的状态、失效地址和实际数据。</li>
+<li>按需求清除结果、关闭访问分支并恢复正常存储器访问。</li>
+</ol>
+<p>运行期间关闭 SIB 可以缩短其他仪器的扫描路径。执行器保持自己的运行状态，直到测试完成或收到明确的终止请求。本教程程序专门验证了这一行为。</p>
+<h3 id="可运行结果">4.4 可运行结果</h3>
+<p>算例存储器为8个8位单元。March C−依次执行写0、递增读0写1、递增读1写0、递减读0写1、递减读1写0，以及最终读0，共80次读写操作。每个操作占一个教学执行周期，启动请求接收另占一次执行时钟事件。</p>
+<table>
+<thead>
+<tr class="header">
+<th>模型条件</th>
+<th>完成时STATUS</th>
+<th style="text-align: right;"><code>FAIL_ADDR</code></th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正常存储器</td>
+<td><code>0x00000022</code></td>
+<td style="text-align: right;">不使用</td>
+<td><code>start_ack=1</code>、<code>done=1</code></td>
+</tr>
+<tr class="even">
+<td>地址3的bit0固定为0</td>
+<td><code>0x00000026</code></td>
+<td style="text-align: right;">3</td>
+<td>完成整个序列并报告失败</td>
+</tr>
+</tbody>
+</table>
+<p>此结果由 <code>src/run_examples.py</code> 生成，详细数据保存在 <code>examples/bist_results.json</code>。示例验证具体注入故障的响应、记录与读回；故障模型集合和算法覆盖率的系统研究见 MBIST 教材。</p>
+<h2 id="lbist控制种子时钟图案数量与签名">5. LBIST控制：种子、时钟、图案数量与签名</h2>
+<figure>
+<img src="../assets/svg/17_lbist_control.svg" alt="图17：LBIST内部执行结构和外部配置接口" />
+<figcaption aria-hidden="true">图17：LBIST内部执行结构和外部配置接口</figcaption>
+</figure>
+<p><em>图17 常见LBIST利用PRPG产生图案，通过扫描通道加载测试状态，在规定捕获时钟下获得响应，并将响应压缩到MISR。访问接口负责提供配置及读取结果。图中OCC为片上时钟控制电路的示意位置。</em></p>
+<p>LBIST 的外部配置可能包括 PRPG 种子、MISR 初始值、图案数量、扫描长度、扫描频率、捕获时钟安排、通道屏蔽和预期签名。具体字段与可配置范围随 IP 改变。Cadence 的公开资料描述了通过 JTAG 发起 LBIST 和读出签名的方式；Synopsys 的公开资料列出采用1500/1687访问的LBIST实现。<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a><a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<h3 id="本例的160位lbist寄存器">5.1 本例的160位LBIST寄存器</h3>
+<table>
+<thead>
+<tr class="header">
+<th>位范围</th>
+<th>寄存器</th>
+<th>本例行为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>[31:0]</code></td>
+<td><code>CTRL</code></td>
+<td>请求位与MBIST相同；配置位可由产品定义</td>
+</tr>
+<tr class="even">
+<td><code>[63:32]</code></td>
+<td><code>STATUS</code></td>
+<td>与MBIST使用相同状态布局</td>
+</tr>
+<tr class="odd">
+<td><code>[95:64]</code></td>
+<td><code>SEED</code></td>
+<td>初始PRPG值；教学模型使用低4位</td>
+</tr>
+<tr class="even">
+<td><code>[127:96]</code></td>
+<td><code>EXPECTED_SIG</code></td>
+<td>预期签名；教学模型使用低4位</td>
+</tr>
+<tr class="odd">
+<td><code>[159:128]</code></td>
+<td><code>OBSERVED_SIG</code></td>
+<td>本次运行最终签名，只读</td>
+</tr>
+</tbody>
+</table>
+<p>配置修改在空闲时进行。执行器接受启动后锁存本次使用的参数，运行期间保持这些参数稳定。真实 LBIST 还应明确处理未知值来源和可观察范围，使预期签名对应确定的初始化、时钟和屏蔽条件。<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<h3 id="从测试条件得到预期签名">5.2 从测试条件得到预期签名</h3>
+<p>本例给出一个可以逐步手算的数字模型。它使用4位状态 <code>p[3:0]</code>，更新式为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>p</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mo>:</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>p</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>⊕</mo><msub><mi>p</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{t+1}=\{p_t[2:0],\ p_t[3]\oplus p_t[2]\}.
+</annotation></semantics></math></p>
+<p>初始值为 <code>0001</code>，12次采集使用以下二位组合逻辑响应：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>∧</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊕</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>∨</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊕</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y_0=(p[0]\land p[1])\oplus p[2],\qquad
+y_1=(p[1]\lor p[3])\oplus p[0].
+</annotation></semantics></math></p>
+<p>MISR 初始值为0，其更新操作先按与PRPG相同的4位反馈关系形成下一状态，再将二位响应异或到低两位。配套程序另用逐位列表和真值表计算预期结果，以检查两个计算过程得到一致签名。</p>
+<table>
+<thead>
+<tr class="header">
+<th>模型条件</th>
+<th style="text-align: right;">最终MISR</th>
+<th>完成时STATUS</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正常逻辑</td>
+<td style="text-align: right;"><code>0x9</code></td>
+<td><code>0x00000022</code></td>
+<td>与预期签名一致</td>
+</tr>
+<tr class="even">
+<td>响应<code>y0</code>固定为0</td>
+<td style="text-align: right;"><code>0xE</code></td>
+<td><code>0x00000026</code></td>
+<td>与预期签名不同，报告失败</td>
+</tr>
+</tbody>
+</table>
+<p>该模型把一次逻辑响应采集抽象为一个执行周期，便于检查访问控制与签名读回。真实扫描LBIST还包括扫描装载、捕获和末次响应排出，其完整时间按第8节估算。签名压缩存在混叠的可能，目标故障覆盖率应通过规定故障模型下的故障仿真统计。<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<h3 id="启动与读回的具体操作">5.3 启动与读回的具体操作</h3>
+<p>选择 <code>IJTAG_ACCESS</code> 并打开LBIST分支后，先写入 <code>SEED=1</code> 和 <code>EXPECTED_SIG=9</code>，保持 <code>START_REQ</code> 不变。再翻转 <code>START_REQ</code>，等待请求被接受。执行器完成后，读回 <code>STATUS</code> 与 <code>OBSERVED_SIG</code>，记录本次配置和结果。</p>
+<p>保持签名至读取完成非常重要。新的启动、局部复位或结果清除均可能改变签名，因此软件应按照本例顺序完成读取后再执行这些操作。若芯片只提供 <code>pass/fail</code>，则需要查明比较器使用的预期签名来源；如果外部比较，应同时掌握图案和时钟配置对应的预期值。</p>
+<h2 id="ieee1500怎样参与mbist和lbist控制">6. IEEE1500怎样参与MBIST和LBIST控制</h2>
+<p>1500封装的主要作用之一是给被测内核提供可复用的测试接口与隔离条件。在一个含内部LBIST的内核中，封装可以使周围逻辑看到规定的安全输出，向内部测试提供需要的控制或状态通道，并由其支持的指令选择相应模式。某个封装指令是否直接启动LBIST，必须由该内核接口明确规定。<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p>对于MBIST，1500可以包围含存储器与控制器的IP，并通过所定义的数据寄存器或测试接口传送配置与状态。若这些寄存器继续由IJTAG网络统一访问，就需要描述封装接口、仪器寄存器和网络控制之间的关系。工具支持的集成方式应与交付的CTL、ICL、PDL及实际网表一致。<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>集成对象</th>
+<th>1500封装提供的能力</th>
+<th>仍由测试资源实现的工作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>含扫描逻辑的内核</td>
+<td>WIR选择模式、WBR控制/观察接口、内核测试访问</td>
+<td>内部扫描结构、图案、捕获条件和响应检查</td>
+</tr>
+<tr class="even">
+<td>含LBIST的内核</td>
+<td>规定测试模式下的接口行为和访问方式</td>
+<td>PRPG、MISR、扫描执行与完成判断</td>
+</tr>
+<tr class="odd">
+<td>含MBIST的内核</td>
+<td>规定存储器测试资源的内核级访问及隔离方式</td>
+<td>地址/数据产生、March执行、比较与失效记录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="一个tap同时支持调试与dft">7. 一个TAP同时支持调试与DFT</h2>
+<p>已有调试TAP的芯片可以在保留原有调试行为的条件下增加DFT访问分支。首先读出当前IR长度、全部指令编码及其复位选择，再为新增寄存器分配合法指令。若某个IP自带完整TAP，则可以考虑TAP串联、片内访问选择或其他经过验证的组织方式。各方案应明确当前可访问的寄存器及其长度。</p>
+<p><code>MBIST_ACCESS</code> 可以是产品定义的指令名称，也可以采用一个 <code>IJTAG_ACCESS</code> 指令，再通过SIB选择多个MBIST控制器。设计时应同时考虑软件可见接口、扫描长度、访问权限、已有调试兼容性以及复位后的状态。具有同名指令的两颗芯片也可能使用不同编码和寄存器格式。</p>
+<h2 id="把配置时间与测试执行时间分别计算">8. 把配置时间与测试执行时间分别计算</h2>
+<p>若一次任务分为配置、内部执行和结果读取三个串行阶段，则：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">k</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_{\mathrm{total}}=T_{\mathrm{configure}}+T_{\mathrm{execute}}+T_{\mathrm{readback}}.
+</annotation></semantics></math></p>
+<p>从 Run-Test/Idle 出发并返回该状态的单次DR扫描，按本教材路径需要 <code>L+5</code> 个TCK。采用10 MHz TCK、仅开启128位MBIST寄存器且两个SIB均处于主路径时，当前扫描长度为130位，一次扫描需要135个TCK，即13.5 μs。开通分支的初次扫描另计7个TCK；IR选择另计10个TCK。</p>
+<p>如果MBIST执行时钟为100 MHz，并且4096字存储器的March C−每次访问恰占一个周期，则仅算法执行为40960周期，即409.6 μs。启动等待、宏接口延迟、最后读响应处理及诊断读取分别另计。该数值是明确假设下的计算示例。</p>
+<p>常见扫描LBIST的时间可以用下式规划：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow></msub><mo>≈</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>L</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><msub><mi>f</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></msub></mfrac><mo>+</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_{\mathrm{LBIST}}\approx T_{\mathrm{init}}+
+P\left(\frac{L_{\mathrm{scan}}}{f_{\mathrm{shift}}}+T_{\mathrm{capture}}\right)
++T_{\mathrm{drain}}.
+</annotation></semantics></math></p>
+<p>这里 <code>P</code> 为图案数，<code>L_scan</code> 为一次并行装载所需的扫描周期数，<code>T_capture</code> 为每个图案的捕获时间，<code>T_drain</code> 用于处理末次响应。装载与卸载的重叠方式、扫描压缩、多个时钟域和产品时序会影响实际周期安排。<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></p>
+<h2 id="练习与参考答案">9. 练习与参考答案</h2>
+<p><strong>练习1</strong>：读取状态需要经历Update，会不会再次启动BIST？</p>
+<p>答案：读取时要为可写位送回保持值。本例仅在请求位变化时产生新请求，维持原 <code>START_REQ</code> 可避免重复启动。若真实IP使用写1启动或自清除位，应遵照其寄存器行为生成读取过程。</p>
+<p><strong>练习2</strong>：LBIST读回0xE，预期0x9，怎样继续分析？</p>
+<p>答案：先核对种子、图案数、扫描长度、初始化、屏蔽配置和捕获时钟是否与预期签名计算一致，再检查状态是否报告控制错误、是否完整执行，最后根据产品诊断能力读取中间签名或分区结果。</p>
+<p><strong>练习3</strong>：访问MBIST寄存器只需10位还是130位？</p>
+<p>答案：第06～08章的8位寄存器是位序教学网络，开启后为10位。本章MBIST寄存器为128位，加入两个始终在主路径的SIB后为130位。工程计算应使用该芯片实际TDR和拓扑。</p>
+<p><strong>练习4</strong>：为什么不把所有扫描ATPG图案都经单一TAP传入？</p>
+<p>答案：需要先计算图案量和允许测试时间。串行TAP可承担该工作，但大规模扫描测试通常需要更高数据带宽，可使用专用并行通道或压缩结构，并由测试访问协议完成模式和控制配置。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。用于LBIST结构、JTAG配置和时钟行为背景。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Synopsys. SLM Built-in Self-Test (BIST) IP Datasheet. <a href="https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf" class="uri">https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf</a> 。用于PRPG/MISR、未知值处理和1500/1687访问支持。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Synopsys. TestMAX Access. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html</a> 。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Texas Instruments. IEEE 1149.1 (JTAG) Testability Primer. <a href="https://www.ti.com/lit/an/ssya002c/ssya002c.pdf" class="uri">https://www.ti.com/lit/an/ssya002c/ssya002c.pdf</a> 。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。用于LBIST结构、JTAG配置和时钟行为背景。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Texas Instruments. IEEE 1149.1 (JTAG) Testability Primer. <a href="https://www.ti.com/lit/an/ssya002c/ssya002c.pdf" class="uri">https://www.ti.com/lit/an/ssya002c/ssya002c.pdf</a> 。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。用于LBIST结构、JTAG配置和时钟行为背景。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Synopsys. SLM Built-in Self-Test (BIST) IP Datasheet. <a href="https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf" class="uri">https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf</a> 。用于PRPG/MISR、未知值处理和1500/1687访问支持。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Synopsys. SLM Built-in Self-Test (BIST) IP Datasheet. <a href="https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf" class="uri">https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf</a> 。用于PRPG/MISR、未知值处理和1500/1687访问支持。<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。用于LBIST结构、JTAG配置和时钟行为背景。<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>IEEE SA. IEEE 1500-2022. <a href="https://standards.ieee.org/ieee/1500/7704/" class="uri">https://standards.ieee.org/ieee/1500/7704/</a> 。<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Synopsys. TestMAX Access. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html</a> 。<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Cadence. Expanding Manufacturing Verification to the Real World with LBIST. <a href="https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html" class="uri">https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/manufacturing-verif-lbist-wp.pdf.html</a> 。用于LBIST结构、JTAG配置和时钟行为背景。<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

@@ -1,0 +1,11 @@
+{
+  "scope": "Static HTML references, asset payloads and MathML syntax.",
+  "pages": 21,
+  "local_links": 1138,
+  "embedded_assets": 24,
+  "mathml_nodes_checked": 2640,
+  "portable_math_expressions": 1320,
+  "external_runtime_resources": 0,
+  "errors": [],
+  "passed": true
+}

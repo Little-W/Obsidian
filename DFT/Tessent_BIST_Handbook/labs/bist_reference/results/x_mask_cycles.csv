@@ -1,0 +1,5 @@
+cycle,r0,r1,mask,unmasked_before,unmasked_after,masked_after
+1,0,1,0,0000,0100,0100
+2,X,0,1,0100,100X,1000
+3,1,X,2,100X,0XX0,0010
+4,0,1,0,0XX0,XX00,0000

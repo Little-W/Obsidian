@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 850" width="1280" height="850" role="img" aria-labelledby="title desc"><title id="title">通过扫描访问控制MBIST</title><desc id="desc">控制寄存器、执行时钟与失效记录各有明确的工作阶段</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="850" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="850" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">通过扫描访问控制MBIST</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">控制寄存器、执行时钟与失效记录各有明确的工作阶段</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="45" y="155" width="475" height="585" rx="16" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="65" y="191" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">TCK访问域</text>
+<rect x="690" y="155" width="545" height="585" rx="16" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="710" y="191" text-anchor="start" font-size="24" font-weight="700" fill="#B75D11">MBIST执行域</text>
+<rect x="90" y="230" width="380" height="110" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="280.0" y="276.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">CTRL与配置存储</text>
+<text x="280.0" y="312.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">Update时提交并保持</text>
+<rect x="90" y="420" width="380" height="110" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="280.0" y="466.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">STATUS与结果捕获</text>
+<text x="280.0" y="502.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">Capture后串行移出</text>
+<rect x="745" y="230" width="430" height="110" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="960.0" y="276.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">算法执行器与比较器</text>
+<text x="960.0" y="312.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">接收启动并执行测试</text>
+<rect x="745" y="425" width="430" height="100" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="960.0" y="466.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">被测存储器</text>
+<text x="960.0" y="502.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">地址、读写、数据</text>
+<rect x="745" y="605" width="430" height="90" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="960.0" y="659.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">完成状态与失效记录</text>
+<polyline points="470,270 745,270" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<rect x="533.5" y="229" width="143.0" height="28" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="605" y="250" text-anchor="middle" font-size="19" font-weight="400" fill="#145DA0">请求＋稳定配置</text>
+<polyline points="745,320 570,320 570,365 280,365 280,340" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<rect x="557.0" y="332" width="86.0" height="28" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="600" y="353" text-anchor="middle" font-size="19" font-weight="400" fill="#7251A2">接收确认</text>
+<polyline points="900,340 900,425" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="853.0" y="367" width="94.0" height="30" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="900" y="390" text-anchor="middle" font-size="21" font-weight="400" fill="#B75D11">测试访问</text>
+<polyline points="1040,425 1040,340" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="1063.5" y="367" width="73.0" height="30" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1100" y="390" text-anchor="middle" font-size="21" font-weight="400" fill="#007F7A">读响应</text>
+<polyline points="1175,285 1205,285 1205,650 1175,650" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<polyline points="745,650 610,650 610,475 470,475" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="556.0" y="558" width="94.0" height="30" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="603" y="581" text-anchor="middle" font-size="21" font-weight="400" fill="#007F7A">稳定结果</text>
+<text x="90" y="637" text-anchor="start" font-size="22" font-weight="400" fill="#145DA0">移位期间保持配置与输出</text>
+<text x="90" y="679" text-anchor="start" font-size="22" font-weight="400" fill="#145DA0">读取时保留可写控制字段</text>
+<text x="44" y="822" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">MBIST执行器负责故障激活和响应比较；1149.1/1687访问结构负责配置、启动和结果传送。</text></g></svg>

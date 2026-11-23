@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1500" width="1600" height="1500" role="img" aria-labelledby="title desc"><title id="title">图 03  IEEE 1149.1 TAP 完整状态机</title><desc id="desc">每个箭头对应一次 TCK 上升沿；左侧为 DR 扫描，右侧为 IR 扫描。</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1600" height="1500" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="1500" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">图 03  IEEE 1149.1 TAP 完整状态机</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">每个箭头对应一次 TCK 上升沿；左侧为 DR 扫描，右侧为 IR 扫描。</text>
+<polyline points="44,115 1556,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-from="Update-IR" data-to="Run-Test/Idle" data-tms="0">
+<polyline points="1120,1270 1120,1350 60,1350 60,250 580,250 580,280" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1120,1270 1120,1350 60,1350 60,250 580,250 580,280" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="1077.78125" y="1297" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1090" y="1325" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Update-DR" data-to="Run-Test/Idle" data-tms="0">
+<polyline points="310,1230 100,1230 100,385 370,385 370,360" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="310,1230 100,1230 100,385 370,385 370,360" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="192.78125" y="1183" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="205" y="1211" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Update-IR" data-to="Select-DR-Scan" data-tms="1">
+<polyline points="1290,1250 1470,1250 1470,380 570,380 570,410" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1290,1250 1470,1250 1470,380 570,380 570,410" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1432.78125" y="1072" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1445" y="1100" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Select-IR-Scan" data-to="Test-Logic-Reset" data-tms="1">
+<polyline points="1290,430 1410,430 1410,200 970,200" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1290,430 1410,430 1410,200 970,200" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1372.78125" y="292" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1385" y="320" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Update-DR" data-to="Select-DR-Scan" data-tms="1">
+<polyline points="650,1250 760,1250 760,470 650,470" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="650,1250 760,1250 760,470 650,470" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="777.78125" y="1012" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="790" y="1040" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Test-Logic-Reset" data-to="Test-Logic-Reset" data-tms="1">
+<polyline points="970,180 1040,180 1040,135 850,135 850,160" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="970,180 1040,180 1040,135 850,135 850,160" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1052.78125" y="137" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1065" y="165" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Test-Logic-Reset" data-to="Run-Test/Idle" data-tms="0">
+<polyline points="630,200 480,200 480,280" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="630,200 480,200 480,280" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="492.78125" y="227" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="505" y="255" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Run-Test/Idle" data-to="Run-Test/Idle" data-tms="0">
+<polyline points="310,300 250,300 250,340 310,340" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="310,300 250,300 250,340 310,340" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="214.78125" y="302" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="227" y="330" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Run-Test/Idle" data-to="Select-DR-Scan" data-tms="1">
+<polyline points="480,360 480,410" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="480,360 480,410" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="492.78125" y="369" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="505" y="397" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Select-DR-Scan" data-to="Select-IR-Scan" data-tms="1">
+<polyline points="650,430 950,430" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="650,430 950,430" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="797.78125" y="385" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="810" y="413" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Select-DR-Scan" data-to="Capture-DR" data-tms="0">
+<polyline points="480,490 480,540" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="480,490 480,540" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="493.78125" y="498" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="506" y="526" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Capture-DR" data-to="Shift-DR" data-tms="0">
+<polyline points="480,620 480,670" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="480,620 480,670" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="493.78125" y="628" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="506" y="656" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Capture-DR" data-to="Exit1-DR" data-tms="1">
+<polyline points="650,580 730,580 730,820 650,820" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="650,580 730,580 730,820 650,820" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="679.78125" y="534" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="692" y="562" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Shift-DR" data-to="Shift-DR" data-tms="0">
+<polyline points="310,695 255,695 255,735 310,735" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="310,695 255,695 255,735 310,735" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="215.78125" y="697" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="228" y="725" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Shift-DR" data-to="Exit1-DR" data-tms="1">
+<polyline points="480,750 480,800" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="480,750 480,800" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="493.78125" y="758" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="506" y="786" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Exit1-DR" data-to="Pause-DR" data-tms="0">
+<polyline points="480,880 480,930" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="480,880 480,930" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="493.78125" y="888" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="506" y="916" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Exit1-DR" data-to="Update-DR" data-tms="1">
+<polyline points="650,860 700,860 700,1230 650,1230" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="650,860 700,860 700,1230 650,1230" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="662.78125" y="871" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="675" y="899" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Pause-DR" data-to="Pause-DR" data-tms="0">
+<polyline points="310,955 255,955 255,995 310,995" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="310,955 255,955 255,995 310,995" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="215.78125" y="957" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="228" y="985" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Pause-DR" data-to="Exit2-DR" data-tms="1">
+<polyline points="480,1010 480,1060" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="480,1010 480,1060" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="493.78125" y="1018" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="506" y="1046" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Exit2-DR" data-to="Shift-DR" data-tms="0">
+<polyline points="310,1100 180,1100 180,780 350,780 350,750" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="310,1100 180,1100 180,780 350,780 350,750" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="197.78125" y="1054" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="210" y="1082" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Exit2-DR" data-to="Update-DR" data-tms="1">
+<polyline points="480,1140 480,1190" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="480,1140 480,1190" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="493.78125" y="1148" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="506" y="1176" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Select-IR-Scan" data-to="Capture-IR" data-tms="0">
+<polyline points="1120,490 1120,540" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1120,490 1120,540" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="1133.78125" y="498" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1146" y="526" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Capture-IR" data-to="Shift-IR" data-tms="0">
+<polyline points="1120,620 1120,670" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1120,620 1120,670" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="1133.78125" y="628" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1146" y="656" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Capture-IR" data-to="Exit1-IR" data-tms="1">
+<polyline points="1290,580 1370,580 1370,820 1290,820" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1290,580 1370,580 1370,820 1290,820" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1319.78125" y="534" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1332" y="562" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Shift-IR" data-to="Shift-IR" data-tms="0">
+<polyline points="950,695 895,695 895,735 950,735" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="950,695 895,695 895,735 950,735" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="855.78125" y="697" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="868" y="725" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Shift-IR" data-to="Exit1-IR" data-tms="1">
+<polyline points="1120,750 1120,800" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1120,750 1120,800" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1133.78125" y="758" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1146" y="786" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Exit1-IR" data-to="Pause-IR" data-tms="0">
+<polyline points="1120,880 1120,930" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1120,880 1120,930" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="1133.78125" y="888" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1146" y="916" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Exit1-IR" data-to="Update-IR" data-tms="1">
+<polyline points="1290,860 1340,860 1340,1230 1290,1230" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1290,860 1340,860 1340,1230 1290,1230" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1302.78125" y="871" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1315" y="899" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Pause-IR" data-to="Pause-IR" data-tms="0">
+<polyline points="950,955 895,955 895,995 950,995" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="950,955 895,955 895,995 950,995" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="855.78125" y="957" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="868" y="985" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Pause-IR" data-to="Exit2-IR" data-tms="1">
+<polyline points="1120,1010 1120,1060" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1120,1010 1120,1060" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1133.78125" y="1018" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1146" y="1046" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-from="Exit2-IR" data-to="Shift-IR" data-tms="0">
+<polyline points="950,1100 820,1100 820,780 990,780 990,750" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="950,1100 820,1100 820,780 990,780 990,750" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="837.78125" y="1054" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="850" y="1082" text-anchor="middle" font-size="26" font-weight="400" fill="#007F7A">0</text>
+</g>
+<g data-from="Exit2-IR" data-to="Update-IR" data-tms="1">
+<polyline points="1120,1140 1120,1190" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+<polyline points="1120,1140 1120,1190" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="1133.78125" y="1148" width="24.4375" height="35" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1146" y="1176" text-anchor="middle" font-size="26" font-weight="400" fill="#B75D11">1</text>
+</g>
+<g data-state="Test-Logic-Reset">
+<rect x="630" y="160" width="340" height="80" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="800.0" y="191.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Test-Logic-Reset</text>
+<text x="800.0" y="227.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">测试逻辑复位</text>
+</g>
+<g data-state="Run-Test/Idle">
+<rect x="310" y="280" width="340" height="80" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="480.0" y="311.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Run-Test/Idle</text>
+<text x="480.0" y="347.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">运行测试或空闲</text>
+</g>
+<g data-state="Select-DR-Scan">
+<rect x="310" y="410" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="480.0" y="441.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Select-DR-Scan</text>
+<text x="480.0" y="477.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">选择数据扫描</text>
+</g>
+<g data-state="Select-IR-Scan">
+<rect x="950" y="410" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="1120.0" y="441.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Select-IR-Scan</text>
+<text x="1120.0" y="477.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">选择指令扫描</text>
+</g>
+<g data-state="Capture-DR">
+<rect x="310" y="540" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="480.0" y="571.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Capture-DR</text>
+<text x="480.0" y="607.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">捕获</text>
+</g>
+<g data-state="Shift-DR">
+<rect x="310" y="670" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="480.0" y="701.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Shift-DR</text>
+<text x="480.0" y="737.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">移位</text>
+</g>
+<g data-state="Exit1-DR">
+<rect x="310" y="800" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="480.0" y="831.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Exit1-DR</text>
+<text x="480.0" y="867.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">第一出口</text>
+</g>
+<g data-state="Pause-DR">
+<rect x="310" y="930" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="480.0" y="961.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Pause-DR</text>
+<text x="480.0" y="997.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">暂停</text>
+</g>
+<g data-state="Exit2-DR">
+<rect x="310" y="1060" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="480.0" y="1091.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Exit2-DR</text>
+<text x="480.0" y="1127.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">第二出口</text>
+</g>
+<g data-state="Update-DR">
+<rect x="310" y="1190" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="480.0" y="1221.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Update-DR</text>
+<text x="480.0" y="1257.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">更新</text>
+</g>
+<g data-state="Capture-IR">
+<rect x="950" y="540" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="1120.0" y="571.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Capture-IR</text>
+<text x="1120.0" y="607.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">捕获</text>
+</g>
+<g data-state="Shift-IR">
+<rect x="950" y="670" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="1120.0" y="701.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Shift-IR</text>
+<text x="1120.0" y="737.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">移位</text>
+</g>
+<g data-state="Exit1-IR">
+<rect x="950" y="800" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="1120.0" y="831.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Exit1-IR</text>
+<text x="1120.0" y="867.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">第一出口</text>
+</g>
+<g data-state="Pause-IR">
+<rect x="950" y="930" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="1120.0" y="961.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Pause-IR</text>
+<text x="1120.0" y="997.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">暂停</text>
+</g>
+<g data-state="Exit2-IR">
+<rect x="950" y="1060" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="1120.0" y="1091.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Exit2-IR</text>
+<text x="1120.0" y="1127.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">第二出口</text>
+</g>
+<g data-state="Update-IR">
+<rect x="950" y="1190" width="340" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="1120.0" y="1221.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">Update-IR</text>
+<text x="1120.0" y="1257.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">更新</text>
+</g>
+<polyline points="280,1415 390,1415" fill="none" stroke="#007F7A" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<text x="415" y="1423" text-anchor="start" font-size="25" font-weight="700" fill="#007F7A">TMS = 0</text>
+<polyline points="820,1415 930,1415" fill="none" stroke="#B75D11" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<text x="955" y="1423" text-anchor="start" font-size="25" font-weight="700" fill="#B75D11">TMS = 1</text>
+<text x="44" y="1472" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">16 个状态，32 条转换。交叉处采用白色间隔分开线条；每条转换的目标由箭头确定。</text></g></svg>

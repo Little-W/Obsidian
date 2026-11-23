@@ -1,0 +1,100 @@
+{
+  "chapters": 14,
+  "figures": 21,
+  "footnotes": 85,
+  "html_pages": 16,
+  "markdown": [
+    {
+      "file": "00_DFT测试访问总体架构与阅读导航.md",
+      "footnotes": 8,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "01_IEEE1149.1与边界扫描.md",
+      "footnotes": 12,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "02_TAP状态机与逐周期操作.md",
+      "footnotes": 6,
+      "local_links": 5,
+      "passed": true
+    },
+    {
+      "file": "03_JTAG指令与板级测试.md",
+      "footnotes": 8,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "04_IEEE1500内核测试封装.md",
+      "footnotes": 6,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "05_IEEE1500测试模式与SoC集成.md",
+      "footnotes": 8,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "06_IEEE1687网络与SIB.md",
+      "footnotes": 7,
+      "local_links": 6,
+      "passed": true
+    },
+    {
+      "file": "07_ICL与PDL描述方法.md",
+      "footnotes": 5,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "08_IJTAG访问计算与网络设计.md",
+      "footnotes": 4,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "09_MBIST_LBIST与边界扫描综合控制.md",
+      "footnotes": 5,
+      "local_links": 6,
+      "passed": true
+    },
+    {
+      "file": "10_时钟复位与SoC集成.md",
+      "footnotes": 6,
+      "local_links": 5,
+      "passed": true
+    },
+    {
+      "file": "11_验证工具流程与可运行算例.md",
+      "footnotes": 6,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "12_术语速查与学习路径.md",
+      "footnotes": 4,
+      "local_links": 4,
+      "passed": true
+    },
+    {
+      "file": "90_参考资料与标准版本.md",
+      "footnotes": 0,
+      "local_links": 2,
+      "passed": true
+    },
+    {
+      "file": "README.md",
+      "footnotes": 0,
+      "local_links": 18,
+      "passed": true
+    }
+  ],
+  "offline_html": true,
+  "passed": true
+}

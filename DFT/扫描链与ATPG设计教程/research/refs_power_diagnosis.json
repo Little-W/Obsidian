@@ -1,0 +1,212 @@
+[
+  {
+    "id": "C01",
+    "title": "HighTPI: A Hierarchical Graph Based Intelligent Method for Test Point Insertion",
+    "authors": "Zhiteng Chao, Bin Sun, Hongqin Lyu, Ge Yu, Minjun Wang, Wenxing Li, Zizhen Liu, Jianan Mu, Shengwen Liang, Jing Ye, Xiaowei Li, Huawei Li",
+    "year": 2025,
+    "venue": "IEEE VTS 2025",
+    "url": "https://ieeexplore.ieee.org/document/11022820/",
+    "doi": "10.1109/VTS65138.2025.11022820",
+    "material": "正式出版摘要",
+    "status": "已发表",
+    "used_in": [
+      "10"
+    ],
+    "summary": "基于无扇出区域构建层次化超图，以监督学习筛选控制和观察候选，再进行强化学习选点。"
+  },
+  {
+    "id": "C02",
+    "title": "Coverage-Aware Scan Chain Reordering under Iso-Power Constraints for Programmable Low-Power LBIST",
+    "authors": "Yumei Hu 等（作者按正式议程）",
+    "year": 2026,
+    "venue": "IEEE VTS 2026",
+    "url": "https://tttc-vts.org/public_html/new/2026/program/",
+    "doi": "10.1109/VTS69484.2026.11563368",
+    "material": "会议议程",
+    "status": "会议已举行",
+    "used_in": [
+      "09"
+    ],
+    "summary": "正式议程列出在相同功率条件下进行可编程低功率LBIST扫描链重排的研究，仅依据题目说明主题。"
+  },
+  {
+    "id": "C03",
+    "title": "Programmable Scan Shift Frequency Ramping in Logic BIST for Power Supply Noise Mitigation in Advanced-Node Automotive and Server SoCs",
+    "authors": "Varun Singh, Scott Richter, Dale Meehl, Krishna Chakravadhanula, Benjamin Niewenhuis, Devanathan Varadarajan",
+    "year": 2026,
+    "venue": "IEEE ITC 2026",
+    "url": "https://easychair.org/smart-program/ITC2026/2026-10-13.html",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "09"
+    ],
+    "summary": "扫描移位启停时逐渐增加和减小频率，降低快速电流变化造成的供电噪声，过渡过程可制造后调整。"
+  },
+  {
+    "id": "C04",
+    "title": "Debugging and Preventing Abnormally High Vmin during Logic Scan Test Bring-up",
+    "authors": "Min-Hsin Liu, Ding-Wei Cheng, James Chien-Mo Li, Christopher Nigh, Szu Huat Goh, Mason Chern, Bing-Han Hsieh, Subhadip Kundu",
+    "year": 2025,
+    "venue": "IEEE ITC 2025",
+    "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "09"
+    ],
+    "summary": "针对高速逻辑扫描异常最低工作电压，分析问题向量及捕获路径条件，并研究制造前后的改进。"
+  },
+  {
+    "id": "C05",
+    "title": "Finding the Sweet Spot for Test Point Insertion in the Design Flow",
+    "authors": "Xiaoze Lin, Liyang Lai, Biwei Xie, Huawei Li",
+    "year": 2026,
+    "venue": "IEEE ITC 2026",
+    "url": "https://easychair.org/smart-program/ITC2026/2026-10-14.html",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "10"
+    ],
+    "summary": "在标准单元技术转换之前的AIG中完成测试点分析和插入，再执行后续综合，研究插入阶段与最终代价。"
+  },
+  {
+    "id": "C06",
+    "title": "Closing the DFT Loop: Correlating Testability challenges to RTL Constructs for Precision Test Point Insertion",
+    "authors": "Shubham Upadhyay",
+    "year": 2026,
+    "venue": "Google Research作者机构记录",
+    "url": "https://research.google/pubs/closing-the-dft-loop-correlating-testability-challenges-to-rtl-constructs-for-precision-test-point-insertion/",
+    "doi": null,
+    "material": "作者机构摘要",
+    "status": "作者机构列为2026年研究成果",
+    "used_in": [
+      "10"
+    ],
+    "summary": "根据门级可测试性分析定位困难层次，将其与RTL结构对应，进行有针对性的测试点修改。"
+  },
+  {
+    "id": "C07",
+    "title": "Scan Chain Diagnosis in Advanced Process Nodes: The Art of Balancing Resolution, Repairability, and Cost",
+    "authors": "Ankita Patidar, Sandeep Kumar Goel, Yue Tian, Frank Lee（按会议议程）",
+    "year": 2025,
+    "venue": "IEEE ITC 2025",
+    "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+    "doi": "10.1109/ITC58126.2025.00040",
+    "material": "会议正式摘要",
+    "status": "已发表",
+    "used_in": [
+      "11"
+    ],
+    "summary": "考虑先进工艺中的扫描诊断限制，研究多模式扫描、软修复以及硬件软件配合的方法。"
+  },
+  {
+    "id": "C08",
+    "title": "Testing and Diagnosis of CNOD Defects in Advanced Process Nodes: A Silicon Case Study",
+    "authors": "Sandeep Kumar Goel, Ankita Patidar, Frank Lee, Hubert Ke, Ken Wang",
+    "year": 2026,
+    "venue": "IEEE ITC 2026",
+    "url": "https://easychair.org/smart-program/ITC2026/2026-10-13.html",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "11"
+    ],
+    "summary": "面向N5连续扩散结构附近缺陷，以单元级漏电故障表示相邻单元间桥接行为，扩展单元感知测试和诊断。"
+  },
+  {
+    "id": "C09",
+    "title": "Functional Logic Diagnosis with Observation Points on Next-State Variables",
+    "authors": "Irith Pomeranz",
+    "year": 2025,
+    "venue": "IEEE ITC 2025海报",
+    "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+    "doi": null,
+    "material": "会议海报摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "11"
+    ],
+    "summary": "通过下一状态变量的观察点增加功能序列中的失败信息，面向功能中可能出现的固定与转换故障。"
+  },
+  {
+    "id": "C10",
+    "title": "IEEE 1450-2023: IEEE Standard Test Interface Language (STIL) for Digital Test Vector Data",
+    "authors": "IEEE",
+    "year": 2024,
+    "venue": "IEEE标准，2024-04-24发布",
+    "url": "https://standards.ieee.org/ieee/1450/10488/",
+    "doi": null,
+    "material": "标准官方范围及状态页",
+    "status": "Active Standard（检索日2026-11-19）",
+    "used_in": [
+      "12"
+    ],
+    "summary": "规定数字向量、格式和时序信息在CAE与ATE之间的交换，版次为1450-2023。"
+  },
+  {
+    "id": "C11",
+    "title": "TESLA: Testability Enhancement for Shift-Left Automation via Multi-LLM Collaboration",
+    "authors": "Zhiteng Chao 等",
+    "year": 2025,
+    "venue": "IEEE ITC 2025",
+    "url": "https://easychair.org/smart-program/ITC2025/2025-09-24.html",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "12"
+    ],
+    "summary": "多模型协作进行RTL阶段部分扫描选择和测试点插入，利用商业EDA反馈优化模型。"
+  },
+  {
+    "id": "C12",
+    "title": "ATPG Coverage Debug: The Shift to Agentic AI",
+    "authors": "Lana Pantskalashvili, Mahmoud Abdalwahab, Ron Press",
+    "year": 2026,
+    "venue": "IEEE ITC 2026海报P06",
+    "url": "https://easychair.org/smart-program/ITC2026/2026-10-14.html",
+    "doi": null,
+    "material": "会议海报摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "12"
+    ],
+    "summary": "协调Agent通过技能与MCP连接DFT应用，分析故障集合并执行ATPG相关任务。"
+  },
+  {
+    "id": "C13",
+    "title": "Explainable GNN-Driven Test Point Insertion on Uncontrollable I/Os",
+    "authors": "Sung-Hyuk Cho, Tae-Min Park, Jeongyeol Lee, Jae-Youn Hong, Andreas Gerstlauer, Joon-Sung Yang",
+    "year": 2026,
+    "venue": "DATE 2026",
+    "url": "https://date26.date-conference.com/programme",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "10"
+    ],
+    "summary": "GNN预测受限输入输出条件下的覆盖，并用显著性分析选择重要测试点位置。"
+  },
+  {
+    "id": "C14",
+    "title": "Test Point Insertion with ATPG-Free Self-Supervised Learning",
+    "authors": "Tae-Min Park, Sung-Hyuk Cho, Jeongyeol Lee, Jiwhan Kim, Nur Touba, Joon-Sung Yang",
+    "year": 2026,
+    "venue": "DAC 2026",
+    "url": "https://63dac.conference-program.com/presentation/?id=RESEARCH1971&sess=sess160",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "会议已举行",
+    "used_in": [
+      "10"
+    ],
+    "summary": "比特序列自编码器学习功能表示，自监督传播经过重汇合区域，由功能表示和显著性分别估计可控制性与可观察性。"
+  }
+]

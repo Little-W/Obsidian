@@ -1,91 +1,91 @@
 {
-  "package": "扫描链与 ATPG 设计",
-  "date": "2026-10-17",
+  "date": "2026-11-19",
+  "hash_algorithm": "SHA-256",
   "files": [
     {
       "path": "00_扫描链与ATPG总体架构与阅读导航.md",
-      "bytes": 7317,
-      "sha256": "7901d0518dc8bcd3ec1120da4c03f8d88eb394b2bb7dc0b2eb58e150fd3f7c80"
+      "bytes": 13453,
+      "sha256": "cda0af24d57b5a76a682bb478b313f3418e7fb686046fca189ce2e2bd5c96b84"
     },
     {
       "path": "01_扫描触发器与移位捕获原理.md",
-      "bytes": 4907,
-      "sha256": "de39ac89bce8a961bfa761e57495908e965a8a3c5f1b1113cba6a0e9fea2af34"
+      "bytes": 15488,
+      "sha256": "807d55910b2893b4b4ca4d96d3225353b6e35719c299563cca3202214ffdea6a"
     },
     {
       "path": "02_扫描架构与物理实现.md",
-      "bytes": 5397,
-      "sha256": "26f8ae678984dc3bed5d58d71d45b0f8e7d3829a929eb0852a187203b1b90331"
+      "bytes": 18132,
+      "sha256": "9f48cc525bf47f6cc957efd3a6eb0ab359d54b4b002c5de38b7d333f63b0408a"
     },
     {
       "path": "03_测试时钟复位与高速捕获.md",
-      "bytes": 4977,
-      "sha256": "b7eaea58a844462bfa1f5773218b38e2729eb10501622aa358f5be5779e1b053"
+      "bytes": 17613,
+      "sha256": "acfc91de360c87c28535580c37acce4900eca73be2c66be9c092537d4eb19cb8"
     },
     {
       "path": "04_JTAG测试访问与芯片级数据传输.md",
-      "bytes": 5932,
-      "sha256": "076165659c50e245942f1ee8dcf61f3fa974b57c126cdb27e2c00ad93912e9a2"
+      "bytes": 20124,
+      "sha256": "f510b26c44f1119bbe12b34c207d436b5a80b96a23185ffa021bbf16ead61475"
     },
     {
       "path": "05_故障模型覆盖率与测试质量.md",
-      "bytes": 5654,
-      "sha256": "c67db1e3ba506ad9f4ad2efb2b65668119ab0e348a24f4df3a3f4901975551c2"
+      "bytes": 24257,
+      "sha256": "f0c8654f34b207a7118aca3cbbaf604af9663287b82dfa0e263af2f673af6705"
     },
     {
       "path": "06_ATPG激活传播与结构搜索算法.md",
-      "bytes": 5701,
-      "sha256": "908a88370d59ebe27b10c3cf4d745c0508046af5e9381b830baed415b5fea31b"
+      "bytes": 27597,
+      "sha256": "c611926fe701c6f481e12a2cf3fa311ed42689b1016a86e5d0bd6a35e3f5d714"
     },
     {
       "path": "07_SAT求解故障模拟与测试集合优化.md",
-      "bytes": 6217,
-      "sha256": "20ab071a8006eff64c8fd10ae35d1ba690265f89ee51cc6cecc9810f0c67dacb"
+      "bytes": 25971,
+      "sha256": "8cccacfb0f33065dff4a46afa4d958a00a663d9bfb38387e7d08bf9a8f9ee6e8"
     },
     {
       "path": "08_测试压缩未知值与可编码性.md",
-      "bytes": 5208,
-      "sha256": "4cf91944f32fc855056cfbe46150c5d21c3b4ccc405cb966975d9aec3e43f150"
+      "bytes": 32736,
+      "sha256": "bf70cc87ea9aece6ce78d5aaff6866180e94f7c1e4b773f9f69c0c002d423ab6"
     },
     {
       "path": "09_测试功耗并发与运行期间测试.md",
-      "bytes": 5214,
-      "sha256": "faaedde8b548723ea0ec5b948b133038c0e419b845984458c5e53d75f9bded28"
+      "bytes": 17323,
+      "sha256": "fc5610b724e3707d17ef2be66b45d074001c9dcbdb2bc2e0adc4bbd11742d12e"
     },
     {
       "path": "10_测试点插入与可测试性设计优化.md",
-      "bytes": 4929,
-      "sha256": "626ad5a96cf73aa5ffb5ff483eae9333f0085fb8433f7facbe89b926d2c1ca70"
+      "bytes": 18576,
+      "sha256": "c558d59c0562a261ac260d4bfa766c14ec64ee5d5eca39b64847883f2001c459"
     },
     {
       "path": "11_扫描故障诊断与失败分析.md",
-      "bytes": 4595,
-      "sha256": "51ad36e8ed6f95e51117bb8406ec7f465975a152861c842fc48efecf880e9f01"
+      "bytes": 16065,
+      "sha256": "ffd3bfa78e2269fd69968bf0f67f5edfa5bb3940c79fa3cfd0c395f3d2a58433"
     },
     {
       "path": "12_设计验证工具接入与制造执行.md",
-      "bytes": 5629,
-      "sha256": "1b1c228bd4f337ac2c22f805dba2715ecdb865e56b4bb441205ef347b504e564"
+      "bytes": 19096,
+      "sha256": "3bf840b03ce0c47a8523f7e0ed7d05d929448a63700c79d055eb9eb55ee8f8b8"
     },
     {
       "path": "13_2024至2026年学术成果分析与研究路线.md",
-      "bytes": 16657,
-      "sha256": "e714d76a676931cda6209a88bab9ce5fcb8d57abc5588ff16eabb9676102959a"
+      "bytes": 23655,
+      "sha256": "1a393990a4a15b934f1587574a0caa248a649eaa9bf1d5c621f402720abd8b32"
     },
     {
       "path": "14_算例与源码说明.md",
-      "bytes": 3271,
-      "sha256": "91d6a283fb2b85da6d8747553ba0e80b438339a28038f9ab3d2958a9b28d4fd3"
+      "bytes": 13959,
+      "sha256": "4e338d0b59507ad9ae7d0ccf677c9b3c473051142b7dcb283c201fcbe0137fe6"
     },
     {
-      "path": "90_参考文献与材料证据索引.md",
-      "bytes": 9557,
-      "sha256": "821ddfc315108ff6bd1b65e2eef8c5d03f2ef286a0806ffa296277c9bc30a7d9"
+      "path": "90_参考文献与资料索引.md",
+      "bytes": 38956,
+      "sha256": "f61ea7f42692165281bfbc3958704c4ac64fc2c57b460a9f6f9a4ecaa4bb850e"
     },
     {
       "path": "README.md",
-      "bytes": 1042,
-      "sha256": "e9ccd024c04e0f28ed08855058d9f6c77449e76536e968347e85b1ea31d245f8"
+      "bytes": 2239,
+      "sha256": "24d5430dff7f6b6442629d0fa9eb81e08a14d23318f274b233e7d176596c399d"
     },
     {
       "path": "assets/01_architecture.svg",
@@ -94,8 +94,8 @@
     },
     {
       "path": "assets/02_scan_cell.svg",
-      "bytes": 10155,
-      "sha256": "95928744d1f91420414bce464b180f461173d7a06ee931f2e718b7e460a5d3b7"
+      "bytes": 10128,
+      "sha256": "46601c340bf2108ac30d6c8d078432e2d4b5f774c4f67579d46088d051190aa3"
     },
     {
       "path": "assets/03_four_chain.svg",
@@ -114,28 +114,28 @@
     },
     {
       "path": "assets/06_launch_capture.svg",
-      "bytes": 13181,
-      "sha256": "00655ef9604f938955934ac573b91b92cda7f20058703d4c9959e4ead87d545a"
+      "bytes": 13184,
+      "sha256": "148054d0f9d819644ae5bd790fce5e802d2fa9f784668b26222a29bc766fd7a0"
     },
     {
       "path": "assets/07_hold_lockup.svg",
-      "bytes": 9566,
-      "sha256": "054be9916beb3633207f68d1e266a90f9e07a5ba24d882769e0ec64b3dc64aaa"
+      "bytes": 9572,
+      "sha256": "4abb7b4e21193b713d33c28a4a9a511b558cfeda6e3f9af863d4033e2680b245"
     },
     {
       "path": "assets/08_access.svg",
-      "bytes": 12845,
-      "sha256": "ac8fa677f36101115d946bbcb2e8c0d958e918668cf3296e783a087623fef505"
+      "bytes": 12821,
+      "sha256": "2d1677de4cec979ebb0e0c61b4661e3c39e5165e059f63f7bdd0f6354701cc33"
     },
     {
       "path": "assets/09_fault_models.svg",
-      "bytes": 7209,
-      "sha256": "9c76e6da53a1fa2792d9424315c4834e337e2cf43bd9fd919f7d0c282796745d"
+      "bytes": 7233,
+      "sha256": "3d4184cf1c4333dc4605fc990565718814dd41941a0247e41c635144a1507a00"
     },
     {
       "path": "assets/10_fault_propagation.svg",
-      "bytes": 14346,
-      "sha256": "093c8d02912a3adfe1a3834c3e4dfdad4afcdb4d77b38b9465f193a60b16a797"
+      "bytes": 14349,
+      "sha256": "aba5272085dfec409c070542d424178761e789d70bcb7405b7fea9603cadb999"
     },
     {
       "path": "assets/11_search.svg",
@@ -149,8 +149,8 @@
     },
     {
       "path": "assets/13_compression.svg",
-      "bytes": 9264,
-      "sha256": "2611aa8faf7647fd7aca73ca99049525dbb8ff6fe8a403792e9f962cbc3be89c"
+      "bytes": 9258,
+      "sha256": "a2e8dfe3b2e0e77e94225d88152a83e53b70394457fe49526234c52d1f7a7a90"
     },
     {
       "path": "assets/14_unknowns.svg",
@@ -164,143 +164,188 @@
     },
     {
       "path": "assets/16_testpoints.svg",
-      "bytes": 10763,
-      "sha256": "5431e7b4b7f2cf505911aa4d881fdb097b0a9fd3a6a2e8c16e7e01c6d706901b"
+      "bytes": 10751,
+      "sha256": "5551e25fe21591b941671255c12aeab5469fc539cc1c279f8c65deff5ff843c1"
     },
     {
       "path": "assets/17_diagnosis.svg",
-      "bytes": 9328,
-      "sha256": "bb6ef630329054633db9f624efa7c9415208d4be7f97861cdde944f2a00e053a"
+      "bytes": 9280,
+      "sha256": "616c82be6be2790b1b6b8b104abda1fc33e62a7d7e12b884a9ef969c650dff5e"
     },
     {
       "path": "assets/18_validation.svg",
-      "bytes": 10629,
-      "sha256": "281ffdb60dff220795f73cf9005610dc658ba3158d7db1de03bfb99e6910d026"
+      "bytes": 10626,
+      "sha256": "8c7f4213327f4b8c4b0002b5346e0d4913577433fe5f1235fef6537ec35b4b18"
     },
     {
       "path": "assets/19_research_layers.svg",
-      "bytes": 8765,
-      "sha256": "1583dc431d0a2172d5ed0c94aa5ea17d01405b03894f8fdaa86bd7740907ba60"
+      "bytes": 8749,
+      "sha256": "1b17904f1c81e3ef6f376a45685ae9787447302fc4807f7d07320d552df058b8"
+    },
+    {
+      "path": "assets/20_gf2_encoding.svg",
+      "bytes": 11151,
+      "sha256": "ef047e7d0e96649b38127f9c769126859415020ce546f9f3b50b3ab107ae8022"
+    },
+    {
+      "path": "assets/21_lfsr_expansion.svg",
+      "bytes": 14029,
+      "sha256": "aec7c1eacd0be204f50018d7f44b3cc1df289ba902efd388699fc94982e7a339"
+    },
+    {
+      "path": "assets/22_run_length_codes.svg",
+      "bytes": 11277,
+      "sha256": "8587c9ad6cedbbfa9acc49b24b3d7a5f1aa516774f3846f16552e0c8d9744a30"
+    },
+    {
+      "path": "assets/23_response_compaction.svg",
+      "bytes": 9435,
+      "sha256": "20fc7546e6c1dbf660b6f16a683ba210737f519b5619ea5ad9d7ab7b3b2a8cf9"
     },
     {
       "path": "assets/figures_manifest.json",
-      "bytes": 35876,
-      "sha256": "f6828dca268e9358f2c80386077c9bb047a34d01282c5d7fc3aa45837d68b9a8"
+      "bytes": 39376,
+      "sha256": "5e5d6d88d6ea8ed24250dccde3a1f864fc44d5d7f0e56921a07b62189dfd9565"
     },
     {
       "path": "assets/png/01_architecture.png",
-      "bytes": 277362,
-      "sha256": "148b44cc818fa05bc2939c78ee515df7e725d27abfc8413084daef8612f2dfbc"
+      "bytes": 211377,
+      "sha256": "81f8aba6b1d596c4f9432d4f955c9c41254981e2e713cccf44d40d75d10bd543"
     },
     {
       "path": "assets/png/02_scan_cell.png",
-      "bytes": 157470,
-      "sha256": "eec8da566f8e024a5653d45e45abbb41395233d0b4f757ba8800d00e0aca37ec"
+      "bytes": 120366,
+      "sha256": "83c96d0817a7826063a065bc0ba4079ef862446bd32642a5cb13db2c9a03bc21"
     },
     {
       "path": "assets/png/03_four_chain.png",
-      "bytes": 130176,
-      "sha256": "71f5ec3b524d2c5a9a1e67dffcb719de6de4e4023caea6400e5a11faede151da"
+      "bytes": 101040,
+      "sha256": "dae83a2bdc24e08e0a8bc85b42f74d9c73bf76436bc66207d55d17d8ae04319a"
     },
     {
       "path": "assets/png/04_shift_capture.png",
-      "bytes": 184768,
-      "sha256": "38ffc617ac6f598b9db3b9f5b0af1b2aeb8c6917356c0f53896170c132b602b7"
+      "bytes": 140599,
+      "sha256": "5445d34c3ed5479a4ee8f5d2d25f9496b535961e6eef9c52060f67615e51a498"
     },
     {
       "path": "assets/png/05_chain_balance.png",
-      "bytes": 183522,
-      "sha256": "198413fcfd4eee82899d99dabd9b7093af4a1ac4e9b491b8139425fa1c4ce1c3"
+      "bytes": 149369,
+      "sha256": "05527ce4c8ed937344a1829c499c247e6d12672a4fb1d2aede069fd8d1e7110f"
     },
     {
       "path": "assets/png/06_launch_capture.png",
-      "bytes": 245801,
-      "sha256": "d6142794064083b5def092e5a1986ed27decfe4b2f02224f796f75a4da9f71a1"
+      "bytes": 178335,
+      "sha256": "93dc6c96b487d10d02177d6996eb8efda5ddaa3da79564e6b32eae975f42deb4"
     },
     {
       "path": "assets/png/07_hold_lockup.png",
-      "bytes": 198349,
-      "sha256": "c00468f152cf212d629de6f222b742ee2eb2624f2fb7e8f4919e183d4678899e"
+      "bytes": 155730,
+      "sha256": "f363dadd8d9b7d7a02417d83fe4ce0ba84deb90660dc5b4a6c25edd0c6b90109"
     },
     {
       "path": "assets/png/08_access.png",
-      "bytes": 249811,
-      "sha256": "1695809312776111a37545022e3d0c06f50d7f878a787ddcd3825f0ca3f9759b"
+      "bytes": 187912,
+      "sha256": "2be7cc89ff1047c74bfecf80a26b3810710cca57f712bb90eb31045f85052ccc"
     },
     {
       "path": "assets/png/09_fault_models.png",
-      "bytes": 216875,
-      "sha256": "3d42176f2a5e2fcc1da805fd9e29299d388e285202f5cde76dd23087aeca3161"
+      "bytes": 171339,
+      "sha256": "fc0dabf827bd4b4ef6dda747213fc99d8eaa2d5ae017aac647751fcd5956638b"
     },
     {
       "path": "assets/png/10_fault_propagation.png",
-      "bytes": 191119,
-      "sha256": "5ae6483b66d6544645a41d8a6113c86930200e28244fcd1d603732e37f09ada0"
+      "bytes": 144301,
+      "sha256": "0b6c909541d888806c4f8c67ff1c730512d899bcc546f56c2e00baf58ae15ac9"
     },
     {
       "path": "assets/png/11_search.png",
-      "bytes": 262381,
-      "sha256": "6582d5a39578c6bb07b213286032d23d87d84b0656562a4bd96ae2c377c67dfd"
+      "bytes": 198733,
+      "sha256": "edd1dd264093e450952f6ab8bc55ac407865eaae807da127113c04b327c7b6f7"
     },
     {
       "path": "assets/png/12_sat_miter.png",
-      "bytes": 151597,
-      "sha256": "d48de207791dc48eb1ee60cf9a079f80e4ef7e4b9a5140b823343c44dba508c2"
+      "bytes": 117810,
+      "sha256": "2680b6027a46c464b468e6a9671b637b8c5e8f85040aff888481fcbbd439e1bb"
     },
     {
       "path": "assets/png/13_compression.png",
-      "bytes": 228334,
-      "sha256": "6b3e18527b51155486e935f106448e2d06a7bdf08bd377c6539d21426df30409"
+      "bytes": 176264,
+      "sha256": "9e460c0da8486076d915f66fedf2be246db426c2951b9a32646f686d9bbda5d1"
     },
     {
       "path": "assets/png/14_unknowns.png",
-      "bytes": 225963,
-      "sha256": "b36118fa0de5f2a4a028b3dee8db4fa435b808cf91b10cd35a92a2ce02d4d958"
+      "bytes": 171040,
+      "sha256": "428e71b662253e369aa0c0ccc928a551d2ad43594a6ab0bc1905572c9ff52abc"
     },
     {
       "path": "assets/png/15_power.png",
-      "bytes": 263171,
-      "sha256": "bc2d6199c7e6496264dc9728ab8203e8deda91273e035c69dcbfb2787818cac8"
+      "bytes": 199762,
+      "sha256": "c2b5f0fa04a1c381a4dd422fc444c8d9f18bc933c3a8d82864bbc65d24f1f134"
     },
     {
       "path": "assets/png/16_testpoints.png",
-      "bytes": 189782,
-      "sha256": "bd721de0f5b0ea4ae77b829a309baa32bbb421d030a45e56199661b47fdeb75b"
+      "bytes": 144018,
+      "sha256": "d5c5510fdad8ef838dd84ea64b3117d80921aad66e44558594b1389c4f771a12"
     },
     {
       "path": "assets/png/17_diagnosis.png",
-      "bytes": 245031,
-      "sha256": "48208cf8214973267c10e24796de6725002d0d71805b1ec1eadb6276bd42a395"
+      "bytes": 188046,
+      "sha256": "e23f4936d0ab1eebe95f7021e1438e62de0dfa54347c9729295a189162ce0cd9"
     },
     {
       "path": "assets/png/18_validation.png",
-      "bytes": 280009,
-      "sha256": "81abb79f547f78d96d14215f84eedae0355f1104dca59792799ab7e022d74a5f"
+      "bytes": 213924,
+      "sha256": "59f0e12966c1d5a1936a35bdfe8527c2755c2f3a141fbfeebc0bea601b014803"
     },
     {
       "path": "assets/png/19_research_layers.png",
-      "bytes": 263302,
-      "sha256": "7b607b82e897d4a29a5168a0c37563a02a7036d0037a7bdb753947623d68eed0"
+      "bytes": 200868,
+      "sha256": "b0819c66818091ac4e613bb6cb9b186149fa7a654d7c09e4e3a101325942a57f"
+    },
+    {
+      "path": "assets/png/20_gf2_encoding.png",
+      "bytes": 136540,
+      "sha256": "3deefd60dcf976568fb2c09295b6ba64d020bfbe2adc3998dae032d699f04118"
+    },
+    {
+      "path": "assets/png/21_lfsr_expansion.png",
+      "bytes": 97771,
+      "sha256": "b7bd734e4866454764c204770990621193746ea9159677871ac205ab9cebc01f"
+    },
+    {
+      "path": "assets/png/22_run_length_codes.png",
+      "bytes": 180858,
+      "sha256": "65d981f6cc917dc33e5b848b0aee1200d9ed0b70127fa80a53fb4c7153baa317"
+    },
+    {
+      "path": "assets/png/23_response_compaction.png",
+      "bytes": 152682,
+      "sha256": "6c344a89132be368e5e395fdb747b32d20cd082af68ad1d2d7591150dbbdb24a"
+    },
+    {
+      "path": "checks/algorithms_results.json",
+      "bytes": 12339,
+      "sha256": "cd197ea1a638c46f057ae1572fb6a2d69160052c7e957fbcdbf0be72f0c906be"
     },
     {
       "path": "checks/book_manifest.json",
-      "bytes": 2015,
-      "sha256": "f9b7778e0f53c40ae8466c12e216e3b81c75664b47ef3fbe8a0deb38b2de0c94"
+      "bytes": 2003,
+      "sha256": "e850ece98003cb1f47cbb99f42e60a2d076527748b2d8492aa7e7621f093fba1"
     },
     {
-      "path": "checks/browser_validation.json",
-      "bytes": 10126,
-      "sha256": "769aa99a1d917a84f39f895ee69f9fdd033f1cd1c3a99b21a3af036db6e16810"
+      "path": "checks/compression_results.json",
+      "bytes": 7385,
+      "sha256": "cd9e4770d01abaff116f610615c6980f29708242e6787172f3350b3187233ea9"
     },
     {
       "path": "checks/connector_map.json",
-      "bytes": 26278,
-      "sha256": "d2d5d614f59b08d8c4f42c360569719f06234a50dd4744ad89a9ff4eac4437ed"
+      "bytes": 27876,
+      "sha256": "ca81ab8d7ee033824da0b39698c0a6319c12104136a2c34ebe584c51c6b83f0c"
     },
     {
       "path": "checks/document_validation.json",
-      "bytes": 373,
-      "sha256": "751d66719914844c5c8e17c6ddf5124565607833ffc4e4a8db770d9efe27fa59"
+      "bytes": 376,
+      "sha256": "e4606c5cd3ad2b08acf22971697ebc0f7d52520f612d1204d873bf988aa367e1"
     },
     {
       "path": "checks/geometry_checker_selftests.json",
@@ -308,134 +353,169 @@
       "sha256": "35da10abf4a0e5e3548a5ffb7596bf3eac2b8f263212fe1ee4825dd6b94de2dc"
     },
     {
+      "path": "checks/hardware_results.json",
+      "bytes": 12323,
+      "sha256": "e3465c7a53782f9cba4daee76874011b2ee5e958f2f3d2980b3efa1d8acd1410"
+    },
+    {
       "path": "checks/html_export.json",
-      "bytes": 2836,
-      "sha256": "7f0bcf8507cd2cd06bbffe1cded05cdf4a5719cafeafe8a4d350f9da27b5c7d8"
+      "bytes": 3301,
+      "sha256": "24397c6aa6bf1c7ff80c3e8f9e12e7aeaef0442c6dd1f66f451f12a3c0d8e182"
+    },
+    {
+      "path": "checks/html_validation.json",
+      "bytes": 276,
+      "sha256": "6d3dcd85efd763296aa61db703b4081f49263cfa453b7ae090c5da1db82a1b26"
     },
     {
       "path": "checks/layout_debug/01_architecture.svg",
-      "bytes": 14884,
-      "sha256": "a9eaa1d0942c4832908adc6b463cf3e88fb3e507bdecb8125e6db38202811188"
+      "bytes": 15049,
+      "sha256": "863cc30dfd373e2326929fbda0b5041af8160870634a2ae2f032aa817922fca7"
     },
     {
       "path": "checks/layout_debug/02_scan_cell.svg",
-      "bytes": 14821,
-      "sha256": "07d5d9e0689f717a051ebae89acdfb735f0a950b24cc5da6adfa2c6b3febef92"
+      "bytes": 15010,
+      "sha256": "589303dabc0bd4f91b592cb8b06e7e7179355152253eace20a8655509b8fc976"
     },
     {
       "path": "checks/layout_debug/03_four_chain.svg",
-      "bytes": 13888,
-      "sha256": "6dfaadfd05864d5ba30f727c4bd444a8e6f087844326570f6edb74f4bc9910b1"
+      "bytes": 14139,
+      "sha256": "533328b89a01e3ee64b51442c66e6b6134204bd8f31262f4d03141b262f4314b"
     },
     {
       "path": "checks/layout_debug/04_shift_capture.svg",
-      "bytes": 13484,
-      "sha256": "d1055a7c67ea033ccd4800384dd786e9dcb31e12d425f0dff1821a0b053310b4"
+      "bytes": 13574,
+      "sha256": "97dae2b4875d2f94ca4d1da543005575afeed67e51e48a91548fd7e6c0c6e5ae"
     },
     {
       "path": "checks/layout_debug/05_chain_balance.svg",
-      "bytes": 22657,
-      "sha256": "cdf372d82e0e0e8b7bacd2b0e12753d2c2575ca9052e8d71be694d810c940982"
+      "bytes": 23312,
+      "sha256": "8b339b078dedb94fd82867381d3713b6215f0f7e8b47b8e3c9563327bc77d63c"
     },
     {
       "path": "checks/layout_debug/06_launch_capture.svg",
-      "bytes": 19685,
-      "sha256": "df85059444c70e21d6a6b74848496066bee50484301e0ee878bbb7e7ce8a34fb"
+      "bytes": 20192,
+      "sha256": "c608ba05c1dbc81477ee38f30ba9e90156e25d9deb7285f044468e98bdb5bbe8"
     },
     {
       "path": "checks/layout_debug/07_hold_lockup.svg",
-      "bytes": 14258,
-      "sha256": "754e692a83d4a63f6d890df1de8d2b3cf91a451558ea2c2e088f04a92ea782ce"
+      "bytes": 14494,
+      "sha256": "f5d8b733ee654627ccda1892f7df7aa0e49a47ebc848e60a599e15b0b9628311"
     },
     {
       "path": "checks/layout_debug/08_access.svg",
-      "bytes": 19533,
-      "sha256": "eb230ae7aa537908f9f32504692b41b79671b55d2c5d1ba6b0f69740f9068c73"
+      "bytes": 19666,
+      "sha256": "e85aa88fa103c1ca62c1415c224a7c724c084d8771a7139e0fae122192388e2f"
     },
     {
       "path": "checks/layout_debug/09_fault_models.svg",
-      "bytes": 10459,
-      "sha256": "dd2ae39f2272f384281fad50e0bcbd4953c9646f2cd7319d8cbf41415a4bde1b"
+      "bytes": 10596,
+      "sha256": "7b7e3989dcd374a6c1a4df96c073585f4236b2923eafc6fa3dfcac1bba84a63f"
     },
     {
       "path": "checks/layout_debug/10_fault_propagation.svg",
-      "bytes": 21272,
-      "sha256": "ac9bd3f85fae751fa1af8a50d9cbc71073f1f77302993be6566ab1de5108e6e1"
+      "bytes": 21572,
+      "sha256": "64c8ed76c73abbff6ac6a128854b725885cddd31468b9e4b07479801ae8ea910"
     },
     {
       "path": "checks/layout_debug/11_search.svg",
-      "bytes": 17514,
-      "sha256": "0ca2500d59ce66d7bcd916b8dea8052a9e9a60a03106aad5979d6cfaf433af6c"
+      "bytes": 17810,
+      "sha256": "48102bb8bbfa2de2a342b4edf08cf17493f826e79282a80caf15e1fe7b4fd382"
     },
     {
       "path": "checks/layout_debug/12_sat_miter.svg",
-      "bytes": 13774,
-      "sha256": "cad12be88bd7c50609e9cba3a58aedb089475a154695f799a27264b82d0e7860"
+      "bytes": 13936,
+      "sha256": "fd464a3ff46783777e137162b53de62a718d9e5b3ebf40f16bc54896a5c0c30d"
     },
     {
       "path": "checks/layout_debug/13_compression.svg",
-      "bytes": 13536,
-      "sha256": "8ce3f9e74b6333fc70d3c4d7283a317ed460237b01097820bddc466a1c05f845"
+      "bytes": 13659,
+      "sha256": "0343f33b950d25a82c903c27ed2728bab827d0a8fcafe41d6192036756a20c48"
     },
     {
       "path": "checks/layout_debug/14_unknowns.svg",
-      "bytes": 10148,
-      "sha256": "5e7c756a4732f8bdb5513a5d8a90e000c62b57939b839f765ccc308bab1c7f0a"
+      "bytes": 10356,
+      "sha256": "9b24125b0f2a088c08cc17100f1392048127d97329f71517acc6fbfe48d8e9be"
     },
     {
       "path": "checks/layout_debug/15_power.svg",
-      "bytes": 13608,
-      "sha256": "5216b20a9c45e896b18f735b88b2b5cce959c8c81a790fc3cb376be0b29f1958"
+      "bytes": 13823,
+      "sha256": "c6682cfe65322bf81b4c7b417b93d63bb0310492feaf676d8dc96e3dab5b1654"
     },
     {
       "path": "checks/layout_debug/16_testpoints.svg",
-      "bytes": 15415,
-      "sha256": "7547b9e1ef186ff3546906e6a24b8211f3fc13df01502486888d1b1fe290ce8c"
+      "bytes": 15631,
+      "sha256": "52a59ea3949419d9c7fb5ccc984547ed81f0757e4719f3ef3dbebd6f78a302ca"
     },
     {
       "path": "checks/layout_debug/17_diagnosis.svg",
-      "bytes": 13742,
-      "sha256": "c50dd1f6522818b781cd03e91295b56534b431ad982213f54c81bcaab77e3246"
+      "bytes": 13777,
+      "sha256": "5d8f4a78591f0354bea832154fbcf0f488bf836326dbd0c7231babd69b475b63"
     },
     {
       "path": "checks/layout_debug/18_validation.svg",
-      "bytes": 15665,
-      "sha256": "34155ad36f69f06c5dca36dc63c321c3b9ec16b0fd475918115ec3cee536e904"
+      "bytes": 15761,
+      "sha256": "7797e055d0fddf50186a9f5f27956042a6ba43848ff6bbf218fa3431a52de929"
     },
     {
       "path": "checks/layout_debug/19_research_layers.svg",
-      "bytes": 13232,
-      "sha256": "f226bbc9a0983dce85b80b94ceb373684bc0f668857f65e1a6511d8619ec3a9f"
+      "bytes": 13319,
+      "sha256": "0e0bb1fbf64b7e052897d1c5a3f16986c5c54e8f14fdf0c56a2b3b602a0c15ea"
+    },
+    {
+      "path": "checks/layout_debug/20_gf2_encoding.svg",
+      "bytes": 17093,
+      "sha256": "13246ecef832d75d90436f829680b46e41e860ecfc2fe91971d59b26dcc28355"
+    },
+    {
+      "path": "checks/layout_debug/21_lfsr_expansion.svg",
+      "bytes": 23767,
+      "sha256": "e89b239abd5bde31a3b808d9c2386f27d3ac9d916f6a17e92e0b454a6d78307e"
+    },
+    {
+      "path": "checks/layout_debug/22_run_length_codes.svg",
+      "bytes": 18236,
+      "sha256": "51d5a6fbc87fee751fd518c0b0d00c5991db4fdadc528701e32043887018f21f"
+    },
+    {
+      "path": "checks/layout_debug/23_response_compaction.svg",
+      "bytes": 14522,
+      "sha256": "2046ebde70fcafd51cf64afdc07456ce4b9586e61877de0b09c10bab40b43019"
     },
     {
       "path": "checks/math_input.json",
-      "bytes": 24420,
-      "sha256": "b2cb6eccc4879aa8ff7c20d26234e88f00cf528e34a0c8fd855fc078befd4220"
+      "bytes": 225672,
+      "sha256": "2ec12a57937201cb1596a36d172da8bfdf899e300543856276d7899260581808"
     },
     {
-      "path": "checks/mathjax_validation.json",
-      "bytes": 207,
-      "sha256": "366de86d31ba7725203524718b7c90ff423574dcca925af8f5e1d02243b81c7f"
+      "path": "checks/overview_research_results.json",
+      "bytes": 1974,
+      "sha256": "41b4f43e2b8336af09a634fc2d4d5fa780d03101ed375b17d959d1b2fb9a2954"
+    },
+    {
+      "path": "checks/power_diagnosis_results.json",
+      "bytes": 6676,
+      "sha256": "7e5c3fd093c024a1554673bd27bc0e0561b8d89e9a511df7a1916848316dab13"
     },
     {
       "path": "checks/precise_geometry_validation.json",
-      "bytes": 3402,
-      "sha256": "2214640924a8cb82ef10db530ebc965f22d2307f59e00ecd59f0472758e59b25"
+      "bytes": 3612,
+      "sha256": "60587123c207d3859239c14b1488237a8f239e09d8545c97a325ef30173890bf"
+    },
+    {
+      "path": "checks/rebuild_results.json",
+      "bytes": 1948,
+      "sha256": "e906fbc1ffa18cf853f9510e93d2ba534df0114ebe9035be2e1eaad434789b40"
     },
     {
       "path": "checks/rendered_figure_geometry.json",
-      "bytes": 73501,
-      "sha256": "2fb98a4f6081a427a947a8ced7ff1a352ad269b24b23a75cc012e5788189aa27"
-    },
-    {
-      "path": "checks/review_interaction_validation.json",
-      "bytes": 403,
-      "sha256": "27970732a17bbbaeb027bb776f175ef551a79dc3051eeaa7f52df4d1b24dca94"
+      "bytes": 104291,
+      "sha256": "1d89b0b1a6abbab8952e26966283acb37cd97554e2aa8ad7e76c6d656734940e"
     },
     {
       "path": "checks/source_manifest.json",
-      "bytes": 8981,
-      "sha256": "2c87bc0dea2f3c4633087e71b26eacd5c70545611decc47fe0c51444ce73b01c"
+      "bytes": 39661,
+      "sha256": "cdbdd055e8a0c487762ebfbd804a08a7c8261632517aa0780ce389d007516f05"
     },
     {
       "path": "checks/teaching_results.json",
@@ -444,13 +524,13 @@
     },
     {
       "path": "checks/本版检查摘要.md",
-      "bytes": 1706,
-      "sha256": "78840a7dd3cfa212119588380177292c6b2d47258d96064928d66a8d2aa7bde8"
+      "bytes": 2252,
+      "sha256": "8f22af39ad0ff37f09e2721d2fb036602c71d2a23bf36dcf1a888b11b10bf837"
     },
     {
       "path": "checks/精确绘图检查记录.md",
-      "bytes": 1745,
-      "sha256": "ef9e3c80b6f659e656c8e0ba5b353d793180546ec2fbbc609bfcd4d70a249411"
+      "bytes": 1940,
+      "sha256": "1bd83f3912a0fd8fe6de2fd6623661409e2d488320c4954adb8b8719d5b12cfc"
     },
     {
       "path": "examples/detection_matrix.json",
@@ -459,108 +539,133 @@
     },
     {
       "path": "html/00_扫描链与ATPG总体架构与阅读导航.html",
-      "bytes": 14111,
-      "sha256": "383828fc0802e1650a2ead8e23a9a0199d76068b8128d6474bbc5ef69b9362fc"
+      "bytes": 31038,
+      "sha256": "d42854e6ceb0a8dc5caaaa522bc903b6d87f4b2319cbedd8f0aa64e6eca04c46"
     },
     {
       "path": "html/01_扫描触发器与移位捕获原理.html",
-      "bytes": 97307,
-      "sha256": "63809329eeab0d654020f938b930100f6b7692ccd8cc659d814a60cd6047bbad"
+      "bytes": 51305,
+      "sha256": "d7ae98e7038699aff74ef46b89fc63ca0ebbb35b16cb402f2e79b12a4a14c714"
     },
     {
       "path": "html/02_扫描架构与物理实现.html",
-      "bytes": 39570,
-      "sha256": "dc439526cfdb19abaf0d5762dd0a9db0eac7871b4a39f6b6b3093f29a4bee8a7"
+      "bytes": 44872,
+      "sha256": "c74f7d3d4cec57056812bf3a56148ea2f3a6b4cb76b8408686bd044f848be5e1"
     },
     {
       "path": "html/03_测试时钟复位与高速捕获.html",
-      "bytes": 65294,
-      "sha256": "0826f8f2737069a5643bd410f97c654b9d75d0c18cf2a512400df1fb6e8750b9"
+      "bytes": 47572,
+      "sha256": "354737a94ce79d76d750f6663f0855476a002b9a2c7d0a6968f3f56a67cd0e74"
     },
     {
       "path": "html/04_JTAG测试访问与芯片级数据传输.html",
-      "bytes": 11738,
-      "sha256": "602bfedd060af2553dcfd1c436d17207d81520bea10b12d105fc133bbb4fa65a"
+      "bytes": 44516,
+      "sha256": "d4f9a151b02108e5372db65911d8890b1199276535e357ecdd8c249c93d50efd"
     },
     {
       "path": "html/05_故障模型覆盖率与测试质量.html",
-      "bytes": 28051,
-      "sha256": "c46c56ec9900955a78623a281e269ad33afbf9109b652564fa6d4852b56dc4be"
+      "bytes": 63778,
+      "sha256": "69e728e6b0b94bb847e6822fdd5438ee27ff2f324b863614b112c8260a55cbdf"
     },
     {
       "path": "html/06_ATPG激活传播与结构搜索算法.html",
-      "bytes": 134587,
-      "sha256": "7548d4a29796cb07c1ec40b99e22858cff17a03bc35c6e2f4e1f100933c97a23"
+      "bytes": 98681,
+      "sha256": "9e217134eb104338312b2f68d7a56279f2ef07d197681501e794e898620d7fc9"
     },
     {
       "path": "html/07_SAT求解故障模拟与测试集合优化.html",
-      "bytes": 92126,
-      "sha256": "c88ce2910d7dc674680a5fda05300dd10452960939ac0472aa27d48d9a51bc81"
+      "bytes": 86103,
+      "sha256": "ee62f88afb9c092647a60dc199c95524fb8fa8d7703e5136f624fe0a00e60198"
     },
     {
       "path": "html/08_测试压缩未知值与可编码性.html",
-      "bytes": 87948,
-      "sha256": "b90b3306306f19e54bb22e8d3cb69d1f231047202d63e1c9b6d007c04b022e38"
+      "bytes": 109197,
+      "sha256": "e619a50e93b787b26d57e61d397f2d74f0a7b301fab400ad2709e3ca8e37c1f8"
     },
     {
       "path": "html/09_测试功耗并发与运行期间测试.html",
-      "bytes": 43429,
-      "sha256": "552e8bc596ddb9fc07efa357cb92cb2dc955ae8a3f044c693cd505783c7638b1"
+      "bytes": 55834,
+      "sha256": "2d18addcb9320d9fcc52d906426ab4312ded82be844da86edf2c6920303d09f1"
     },
     {
       "path": "html/10_测试点插入与可测试性设计优化.html",
-      "bytes": 35397,
-      "sha256": "becba6ef02b4375550db5769b9a7f9412a06fb1671d62d3707ee7d10ec6bb3ca"
+      "bytes": 48511,
+      "sha256": "928649cdd506c10eb7892762cea1410b23753cc12690f8f19c2b947407569f0b"
     },
     {
       "path": "html/11_扫描故障诊断与失败分析.html",
-      "bytes": 44509,
-      "sha256": "5b30201c73fbe4a30dec5694d477606c81bac7f3c19b7ca00cc127905fbc9337"
+      "bytes": 45708,
+      "sha256": "ff26522e9810061347280a111b7b8687bbed0ccb7f9c60ca655cb6806441b11e"
     },
     {
       "path": "html/12_设计验证工具接入与制造执行.html",
-      "bytes": 10695,
-      "sha256": "ef8a68ce7aac9fd7c8a4f33809bfacdf16d7ec49d2d293dc1460d3cffb7c2a57"
+      "bytes": 34567,
+      "sha256": "6938ab4fe9948921005401829f70590e663258e580e6147845d94f2d8eea9c80"
     },
     {
       "path": "html/13_2024至2026年学术成果分析与研究路线.html",
-      "bytes": 61322,
-      "sha256": "397773a6c7dedea1f34c8cc2859ad385d6df426bab39be07add08b5f445a27e5"
+      "bytes": 46034,
+      "sha256": "fc404978b5eb762bd0158552b572a57c26fdac77486e6da96beabe3f7caff3c6"
     },
     {
       "path": "html/14_算例与源码说明.html",
-      "bytes": 8358,
-      "sha256": "4888837a41569d9b61ec067a26c1f59c6e1a8f3eaeb28729f38fa6302fab02a6"
+      "bytes": 32842,
+      "sha256": "9661e2b4dd51d7bad73b499d587a21314903d56adc244f1a73959bc1117edd81"
     },
     {
-      "path": "html/90_参考文献与材料证据索引.html",
-      "bytes": 16245,
-      "sha256": "41d3bbb4a133c56365fca76a89a0bd793d32a4090f4a7c7e701be22403cddd3f"
+      "path": "html/90_参考文献与资料索引.html",
+      "bytes": 51211,
+      "sha256": "94b5c38c9aa2fd97d5066f4506e09aea41e015f92e519b5cd04c6c3363a938e3"
     },
     {
       "path": "html/README.html",
-      "bytes": 5075,
-      "sha256": "0241874e7471676997b593ab56df26e1e7a4e45c4fcdb2f25636db3824b50b55"
+      "bytes": 7103,
+      "sha256": "bd44cf6dcf5049f98e2231652afa7aa258ba5b01883b74f13299551610c9db24"
     },
     {
       "path": "html/book.css",
-      "bytes": 5552,
-      "sha256": "59b3332bf78a09933810d4dab6c66f9d0e3dc31a6c3d922c308e442ef1903993"
+      "bytes": 6175,
+      "sha256": "e9723a3ce8bae47d5a2c35c1b06bb19ebb0b89e7cdfff0582f8f8b29df63a6bf"
+    },
+    {
+      "path": "research/refs_algorithms.json",
+      "bytes": 6424,
+      "sha256": "d1083c52680cb0495f55f1773ea4b0631a73d8cedec43f214ff8aecab86e96fb"
+    },
+    {
+      "path": "research/refs_compression.json",
+      "bytes": 6766,
+      "sha256": "858362fc3ed9c07d73dcd7e7600563c9443716a084f2846769f74d65735c5b30"
+    },
+    {
+      "path": "research/refs_foundations.json",
+      "bytes": 5360,
+      "sha256": "b5c0c615433a89ce8b79bdf7e3eaa1f7af3ae8eac5d350289ab16e15c893ad56"
+    },
+    {
+      "path": "research/refs_hardware.json",
+      "bytes": 8217,
+      "sha256": "78c1f124edcb760ff3bad5fa2904b4acc32356bb9103bda5a99e21e2c3a37e81"
+    },
+    {
+      "path": "research/refs_power_diagnosis.json",
+      "bytes": 8480,
+      "sha256": "f95d36a019bde4e264eccfd35962e8571367226894d91f4157403514eebf2fd6"
     },
     {
       "path": "src/build_drawing_review.py",
-      "bytes": 7425,
-      "sha256": "fb67b6c3ccad5b30905b6b9cfdd9f5a43d526d68d89aa73abdc829e70587aac3"
+      "bytes": 7404,
+      "sha256": "b5169f4b66a28a4cafcdea0b0fc1cfde3122c7d33f99c55d04feeed5c94c7819"
+    },
+    {
+      "path": "src/build_references.py",
+      "bytes": 4745,
+      "sha256": "2189333fbdc226b6b2c91320a928c9f449b9faf1b78b0dd67d7c85dd46193a92"
     },
     {
       "path": "src/check_html.py",
-      "bytes": 5005,
-      "sha256": "1e45903096131ae06e02ed7dd2a7c739746d79e682e7fcd9ed940c62567fe4fb"
-    },
-    {
-      "path": "src/check_mathjax.js",
-      "bytes": 979,
-      "sha256": "b7781a330fb6a58a0431a64e2804458f1d17ab89e4ffead777d5f335c198ea2f"
+      "bytes": 5437,
+      "sha256": "24f8d37239aff2aa473bb8824f210a48e7e73f881b416fe693e55210388f0239"
     },
     {
       "path": "src/check_review_interaction.py",
@@ -573,34 +678,54 @@
       "sha256": "debaed3daaf40a35bd44ecc54df82512270c50f63ea413b57446215dd73362f2"
     },
     {
-      "path": "src/generate_figures.py",
-      "bytes": 21244,
-      "sha256": "fda3d2b8196163a2f91b29a2b4bbab9c25eb784aef9d74ede1c94b07dacd88db"
+      "path": "src/examples_algorithms.py",
+      "bytes": 22108,
+      "sha256": "e97d1637d5627a2f284d9f887eaa4c38fed6f6b9661bcc7f727c27c2b25aaf4d"
     },
     {
-      "path": "src/mathjax_common.js",
-      "bytes": 1488,
-      "sha256": "e83fdf77d3835651ba039a71384e3c78908524f2f3748a155f32eb6f33531c3c"
+      "path": "src/examples_compression.py",
+      "bytes": 22361,
+      "sha256": "be43432d14dc30acf95ede704550a466edc5548879380bd8221f513049e16c7b"
+    },
+    {
+      "path": "src/examples_hardware.py",
+      "bytes": 13779,
+      "sha256": "e6d04f547fc6c52a3597fba4365ad3d8cdf534a071f52bcfee74a9ff929e962d"
+    },
+    {
+      "path": "src/examples_overview_research.py",
+      "bytes": 4922,
+      "sha256": "550e740a3808bcd67924aecc384c4f5166c9c542ae2b575cdeebfa71b1f9486b"
+    },
+    {
+      "path": "src/examples_power_diagnosis.py",
+      "bytes": 9672,
+      "sha256": "f328cc23c8e3e59e36f18af77112f67f4c1a8ae9cba8d52000d7684ced1a3893"
+    },
+    {
+      "path": "src/generate_compression_figures.py",
+      "bytes": 5468,
+      "sha256": "a3d1a7390ab53af52dfad73e714b432e669478e075c3b2e12c1dab53505b4c17"
+    },
+    {
+      "path": "src/generate_figures.py",
+      "bytes": 21195,
+      "sha256": "4c55598a86105e7d4aca30630b42506ab6e5bd32668c4d38a756ff9e3d8a54a4"
     },
     {
       "path": "src/rebuild.py",
-      "bytes": 1234,
-      "sha256": "c83b5a9b303aa4609e6183f0cdbbe86dae1ab7e1ad2978dba61ef16783906163"
+      "bytes": 1957,
+      "sha256": "09ece8a3523ac451f8485a5e1300f374283fe9c8af053c5319fc90fa5be1f0e5"
     },
     {
       "path": "src/render_html.py",
-      "bytes": 16137,
-      "sha256": "aec0b1bb26df50ded066b51cc5de42154f4167d49fd4215f9064b7ec0dd9398d"
-    },
-    {
-      "path": "src/render_math.js",
-      "bytes": 593,
-      "sha256": "c343784cf0e3c2b9dbfd57d597878de4d6d626d31f2dcaa2cca3ff960174a59f"
+      "bytes": 15971,
+      "sha256": "1fed4f4caac1584c08457e5c79b9f5d408451f91a18cd2cb91198aab7fa33cb9"
     },
     {
       "path": "src/requirements-optional.txt",
-      "bytes": 337,
-      "sha256": "12bdac0ef98d7be37cf15b76d19ac1b0c66b56914c50cc8cb34c293dd5e3b1f3"
+      "bytes": 415,
+      "sha256": "ec1bb86fe7e95736bfb09815655901d525b581845c84561fdc56dbea2f387019"
     },
     {
       "path": "src/svg_geometry.py",
@@ -614,33 +739,49 @@
     },
     {
       "path": "src/test_geometry_checks.py",
-      "bytes": 3059,
-      "sha256": "106e643d1a809161fc773b36df51aa831f697ac7f242215879c299fc5292be6b"
+      "bytes": 3051,
+      "sha256": "2a98c90fb6bbb5a9f9c516f2f19215d96b3cf6d3bd818a60f96641a4fc509745"
     },
     {
       "path": "src/validate_book.py",
-      "bytes": 3761,
-      "sha256": "5d99f1f9fb91ce90acb8f0b1a47430c6dc0e37b1d41db8ae0ddfc716195f8061"
+      "bytes": 3771,
+      "sha256": "d774b680a221efbd661c522d0cb8da2cfc6177af2a21ee4596b3b9e230c235cf"
+    },
+    {
+      "path": "src/validate_figures.py",
+      "bytes": 5010,
+      "sha256": "b01559fc2816d291899be35c8f5ef0bd629211f2b8a8747f840c71f33b025af2"
     },
     {
       "path": "src/validate_precise_figures.py",
-      "bytes": 11681,
-      "sha256": "8bd1a064fc4778314e16da3c89f8397d164e9e98226621fd2bb17b1598c20567"
+      "bytes": 11685,
+      "sha256": "4a6d034ac34c443901fc70b56b2d6e81ddd95491b2c9ff542847b0116970c468"
+    },
+    {
+      "path": "src/write_package_index.py",
+      "bytes": 4100,
+      "sha256": "07db51fb0999ee555cf976074824fba7ce0f37afecd4259474c4c14740fcfb63"
+    },
+    {
+      "path": "扫描链与ATPG设计教程_完整阅读版.html",
+      "bytes": 1482615,
+      "sha256": "2d8df97e4276b6cab791f90a8e47b4d486e2cd733a42b6074ed2208e045df65b"
     },
     {
       "path": "插图索引.html",
-      "bytes": 6045,
-      "sha256": "9b316669bf04e752cbec9c9f386b757fbb46ee8912a1b7cfc0b3f72605f197a5"
+      "bytes": 5467,
+      "sha256": "b6f001f3a2fc1c83040810154a4b267b6fe6127ae72a925a470979a798321f3c"
     },
     {
       "path": "精确绘图检查.html",
-      "bytes": 20848,
-      "sha256": "c2f31169a631e195b9a01ed863265a1b3f00cd5e6a6cd693588e2ec948696edf"
+      "bytes": 23370,
+      "sha256": "af85a63bfef20528038b5359c2265d0e48f6525ccc42445b1c2451bbb58a6eec"
     },
     {
       "path": "阅读入口.html",
-      "bytes": 6780,
-      "sha256": "d7fb39539101de0740ed151e24f3b3020584d3130d42c1dd3196237f98228972"
+      "bytes": 4561,
+      "sha256": "c1c35f4bcaff067575438e7048c40d6fc7d8d9715eb8c90156c6a3da605268b5"
     }
-  ]
+  ],
+  "file_count": 156
 }

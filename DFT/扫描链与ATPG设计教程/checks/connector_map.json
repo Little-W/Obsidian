@@ -154,7 +154,7 @@
     "id": "mode",
     "source": "se",
     "target": "mux",
-    "meaning": "SE 为选择控制，不是数据",
+    "meaning": "SE 控制多路选择器选择输入数据",
     "points": [
       [
         650.0,
@@ -736,7 +736,7 @@
     "id": "d-stem",
     "source": "d",
     "target": "d-fanout",
-    "meaning": "d 是两个门共用的输入，不是独立变量",
+    "meaning": "d 同时连接两个门，两个分支共享输入值",
     "points": [
       [
         330,
@@ -1304,7 +1304,7 @@
     "arrow": true
   },
   {
-    "figure": "图17  检测与唯一定位并不相同",
+    "figure": "图17  故障检测与候选区分",
     "file": "assets/17_diagnosis.svg",
     "id": "e1",
     "source": "n0",
@@ -1323,7 +1323,7 @@
     "arrow": true
   },
   {
-    "figure": "图17  检测与唯一定位并不相同",
+    "figure": "图17  故障检测与候选区分",
     "file": "assets/17_diagnosis.svg",
     "id": "e2",
     "source": "n1",
@@ -1342,7 +1342,7 @@
     "arrow": true
   },
   {
-    "figure": "图17  检测与唯一定位并不相同",
+    "figure": "图17  故障检测与候选区分",
     "file": "assets/17_diagnosis.svg",
     "id": "e3",
     "source": "n2",
@@ -1451,6 +1451,98 @@
       [
         600.0,
         1440
+      ]
+    ],
+    "arrow": true
+  },
+  {
+    "figure": "图20 规定位方程与自由变量",
+    "file": "assets/20_gf2_encoding.svg",
+    "id": "cube-to-equations",
+    "source": "cube",
+    "target": "equations",
+    "meaning": "规定位决定参与求解的行",
+    "points": [
+      [
+        600.0,
+        420
+      ],
+      [
+        600.0,
+        510
+      ]
+    ],
+    "arrow": true
+  },
+  {
+    "figure": "图20 规定位方程与自由变量",
+    "file": "assets/20_gf2_encoding.svg",
+    "id": "equations-to-reduced",
+    "source": "equations",
+    "target": "reduced",
+    "meaning": "行异或得到相同解集",
+    "points": [
+      [
+        600.0,
+        800
+      ],
+      [
+        600.0,
+        890
+      ]
+    ],
+    "arrow": true
+  },
+  {
+    "figure": "图20 规定位方程与自由变量",
+    "file": "assets/20_gf2_encoding.svg",
+    "id": "branch0",
+    "source": "reduced",
+    "target": "solution0",
+    "meaning": "枚举自由变量为零",
+    "points": [
+      [
+        330.0,
+        1120
+      ],
+      [
+        330,
+        1180
+      ],
+      [
+        320,
+        1180
+      ],
+      [
+        320.0,
+        1240
+      ]
+    ],
+    "arrow": true
+  },
+  {
+    "figure": "图20 规定位方程与自由变量",
+    "file": "assets/20_gf2_encoding.svg",
+    "id": "branch1",
+    "source": "reduced",
+    "target": "solution1",
+    "meaning": "枚举自由变量为一",
+    "points": [
+      [
+        870.0,
+        1120
+      ],
+      [
+        870,
+        1180
+      ],
+      [
+        880,
+        1180
+      ],
+      [
+        880.0,
+        1240
       ]
     ],
     "arrow": true

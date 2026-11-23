@@ -1,0 +1,5 @@
+PDL teaching example check: PASS
+Tcl code blocks checked: 4
+Instrument procedures executed: ConfigureAndStart, CheckCompleted
+Recorded operations: {write CTRL 0x24} apply {write CTRL 0x25} apply {read STATUS 0bXXXX1010} apply
+Scope: Tcl parsing and recorded command order.

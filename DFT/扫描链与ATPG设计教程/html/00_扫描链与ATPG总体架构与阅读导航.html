@@ -1,132 +1,287 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>扫描链与 ATPG 总体架构与阅读导航 · 扫描链与 ATPG 设计</title><link rel="stylesheet" href="book.css"></head>
-<body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">从内部状态访问到制造测试<br>硬件 · 算法 · 质量 · 验证</div><a class="home" href="../阅读入口.html">← 资料库首页</a><details class="mobile-index"><summary>展开文档目录</summary></details><nav><a class="current" href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a class="" href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a class="" href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a class="" href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a class="" href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a class="" href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a class="" href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a class="" href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a class="" href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a class="" href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a class="" href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a class="" href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a class="" href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a class="" href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a class="" href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a class="" href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">90 · 参考文献与材料证据索引</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">SCAN · ATPG · 设计原理</div><h1 id="00 扫描链与 ATPG 总体架构与阅读导航">00 扫描链与 ATPG 总体架构与阅读导航</h1>
-<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
-<h2 id="1. 扫描测试范围">1. 扫描测试范围</h2>
-<p>扫描链与自动测试向量生成（Automatic Test Pattern Generation，ATPG）是一套相互依赖、但不能互相替代的技术。扫描链改变电路的测试访问方式，让内部状态更容易设置和读出；ATPG 根据电路、故障模型和测试限制，寻找能够把正常电路与故障电路区分开的输入。ATPG 通常在工作站或服务器上运行，不是每颗芯片都内置的“自动写测试软件”。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s01">S01</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html#s04">S04</a></p>
-<p>本文与《MBIST 设计架构与方法》互为参照。存储器内建自测试通常用片上控制器执行 March 等有规律的存储器读写；扫描测试主要处理数字逻辑、寄存器及可访问的接口。二者可以共享测试管理、时钟、电源和访问接口，却使用不同的对象模型与生成方法。对大容量 SRAM，逐个扫描其全部存储单元通常不是合理替代方案。</p>
-<p><strong>资料检索截止：2026 年 10 月 17 日。</strong> 最新研究覆盖已核实的 DAC 2024—2025、ITC 2025—2026、VTS 2026 及相关作者预印本。正式会议议程只能证明工作被列入议程，不能代替完整实验论文。检索不声称穷尽所有数据库、商业内部算法或尚未公开的成果。</p>
-<p><a href="../assets/01_architecture.svg" target="_blank" rel="noopener" title="打开原生插图"><img src="../assets/01_architecture.svg" alt="图1 扫描测试完整架构" /></a></p>
-<h2 id="2. 测试流程与职责">2. 测试流程与职责</h2>
-<p>设计阶段先准备门级电路、标准单元库、时钟复位规则、工作模式和电源域说明。扫描插入工具替换或选用可扫描触发器，连接扫描链，按需要加入压缩、测试点、片上时钟控制器和访问控制。ATPG 工具读取实际测试结构，生成测试向量及期望响应；故障模拟检查这些向量到底覆盖了什么。自动测试设备再按规定的电压、时序、引脚方向和比较窗口向芯片施加向量，最后保存失败信息用于诊断。这里“工具生成了一个向量”与“硅上确实能够正确执行该向量”是两项不同的结论。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>扫描链与 ATPG 总体架构与阅读导航</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">原理、计算、实例与学术研究<br>2026 年 11 月</div><a class="home" href="../阅读入口.html">阅读导航</a><details class="mobile-index"><summary>展开章节目录</summary></details><nav><a class="current" href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">90 · 参考文献与资料索引</a></nav></aside><div class="reading"><main class="paper"><h1 id="扫描链与-atpg-总体架构与阅读导航">00 扫描链与 ATPG 总体架构与阅读导航</h1>
+<p><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
+<p>本教程介绍数字逻辑扫描测试从硬件到算法、再到制造执行的完整过程。各技术章节按照概念、原理、公式、计算例子、工程使用和练习答案展开。读者可先理解四级扫描链和四门组合电路，再把相同方法用于更大的设计。</p>
+<p><strong>资料检索截止：2026 年 11 月 19 日。</strong> 近期研究集中在 2024 至 2026 年，来源包括 DAC、ITC、VTS、DATE、相关期刊及作者公开论文。第 13 章组织研究方向，第 90 章列出出处、网址、DOI 与本教程实际使用的资料类型。</p>
+<h2 id="为什么需要扫描链和-atpg">1. 为什么需要扫描链和 ATPG</h2>
+<h3 id="内部状态决定了测试难度">1.1 内部状态决定了测试难度</h3>
+<p>一个具有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 个状态位的电路，在抽象状态空间中可能有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>F</mi></msup><annotation encoding="application/x-tex">2^F</annotation></semantics></math> 种状态。正常功能操作通过输入和时钟逐步改变状态，某些内部节点可能需要很长的指令或协议序列才能达到所需值。另一些错误即使产生，也可能被后续逻辑遮蔽。</p>
+<p>扫描设计给选定触发器增加测试输入，使它们在扫描使能时按串行方式连接。测试时可把内部状态装成规定值，再短暂恢复功能连接进行捕获，最后把响应移出。这样，状态设置与观察就具有明确的周期和位序。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#s01">S01</a></p>
+<p>自动测试向量生成（Automatic Test Pattern Generation，ATPG）根据电路、故障模型和限制条件求解输入，使正常电路与故障电路产生不同的可观察响应。ATPG 软件通常运行在工作站或服务器上，生成的测试数据随后被设备重复用于大量芯片。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#s04">S04</a></p>
+<h3 id="一个最小的故障检测例子">1.2 一个最小的故障检测例子</h3>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=a\land b</annotation></semantics></math>，目标故障是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 固定为 0。首先使正常的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>，从而在故障位置形成差异。再令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math>，使与门不会把差异遮蔽。正常输出为 1，故障输出为 0，因此输入 <code>11</code> 可以检测该故障。</p>
+<p>如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math>，正常和故障电路的输出都为 0。这个例子包含 ATPG 的三个基本动作：激活故障、传播错误、观察差异。复杂算法主要研究如何在大量门、分支和约束中高效找到同时满足这些条件的赋值。</p>
+<h2 id="从设计输入到芯片响应">2. 从设计输入到芯片响应</h2>
+<figure>
+<img src="../assets/01_architecture.svg" alt="图1 扫描测试完整架构" />
+<figcaption aria-hidden="true">图1 扫描测试完整架构</figcaption>
+</figure>
 <div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
 <thead>
-<tr>
-  <th>层次</th>
-  <th>输入与输出</th>
-  <th>主要问题</th>
+<tr class="header">
+<th>阶段</th>
+<th>主要输入</th>
+<th>主要输出</th>
+<th>需要回答的问题</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-  <td>测试硬件</td>
-  <td>功能电路 → 可测试电路</td>
-  <td>内部状态可否设置和观察，功能与时序是否受到影响？</td>
+<tr class="odd">
+<td>测试结构规划</td>
+<td>状态单元、时钟、电源、引脚、质量目标</td>
+<td>扫描分组、访问、压缩、时钟方案</td>
+<td>哪些状态可设置，哪些响应可观察？</td>
 </tr>
-<tr>
-  <td>生成与评估</td>
-  <td>测试电路和故障模型 → 向量、期望值、覆盖报告</td>
-  <td>是否真正激活并观察错误，未检测原因是什么？</td>
+<tr class="even">
+<td>扫描插入与实现</td>
+<td>功能网表和测试要求</td>
+<td>含测试结构的网表及链列表</td>
+<td>功能模式是否正确，移位和捕获时序是否满足？</td>
 </tr>
-<tr>
-  <td>数据与时钟传输</td>
-  <td>外部比特流 → 片上各条扫描链</td>
-  <td>带宽、引脚、时钟域、功率与未知值怎样处理？</td>
+<tr class="odd">
+<td>ATPG</td>
+<td>实际测试电路、库、故障集合、协议</td>
+<td>向量、期望响应、故障分类</td>
+<td>每个目标为何可检测或暂未检测？</td>
 </tr>
-<tr>
-  <td>制造执行</td>
-  <td>测试程序 → 芯片响应</td>
-  <td>自动测试设备是否按正确周期施加和比较？</td>
+<tr class="even">
+<td>故障模拟与向量验证</td>
+<td>二值向量及实际测试结构</td>
+<td>检测矩阵、覆盖及协议验证结果</td>
+<td>压缩、屏蔽与时钟操作后是否仍能检测？</td>
 </tr>
-<tr>
-  <td>诊断与改进</td>
-  <td>失败响应 → 候选故障与下一步检查</td>
-  <td>是扫描结构、功能逻辑、时钟、电压还是约束问题？</td>
+<tr class="odd">
+<td>ATE 程序生成</td>
+<td>向量、引脚、波形、比较时刻</td>
+<td>设备执行数据</td>
+<td>设备实际施加的周期是否符合协议？</td>
+</tr>
+<tr class="even">
+<td>制造测试与诊断</td>
+<td>芯片响应及失败记录</td>
+<td>合格判断、候选缺陷与分析结果</td>
+<td>失败出现在哪里，哪些故障可以解释？</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="3. ATPG 测试对象与边界">3. ATPG 测试对象与边界</h2>
-<p>它不是按照“把每个封装引脚都拉高拉低一次”来定义完成情况。测试对象通常是指定电路中的故障位置，例如某条连线固定为零、某个转换过慢或某个单元内部缺陷。内部扫描触发器提供大量可控制与可观察位置，因此很多测试并不要求在功能引脚上直接看到完整内部行为。</p>
-<p>数字输入输出的部分逻辑可以被覆盖，但驱动强度、漏电流、模拟精度、收发器眼图、电源完整性、协议互操作和完整软件功能需要相应测试。边界扫描也不能自动替代模拟参数测试。ATPG 只依据给定模型与限制工作，并不知道某个寄存器“对安全最重要”或某个软件功能“最常使用”；这些信息需要通过对象选择、故障权重和额外测试要求加入。</p>
-<p>因此，较高的结构故障覆盖率不能替代功能验证，也不能证明不存在设计错误。功能验证检查实现是否符合需求；制造测试主要区分同一个实现中健康与有缺陷的器件。即使 ATPG 能自动生成大部分制造数字测试，人工仍需要制定模式、约束、风险和检查计划。</p>
-<h2 id="4. 架构设计约束">4. 架构设计约束</h2>
-<p>扫描覆盖多少触发器，哪些状态必须排除？外部可用多少测试数据通道，片上可并行多少链？启动与捕获使用什么时钟关系，哪些路径允许或禁止测试？压缩后是否还能编码目标向量并观察错误？失败时能否保存足够信息，同时满足数据和安全控制？这些答案共同决定结构，而不是先指定一个压缩比再补救其余问题。</p>
-<p><strong>全扫描不等于无限自由。</strong> 在一个理想组合测试切面中，扫描寄存器的输出可以看作额外输入，输入端可以看作额外输出；但是多周期约束、捕获相关性、部分扫描、时钟门控、未知值、电源隔离和编码限制会减少真实可施加状态。原理模型的简化必须在工程阶段逐项恢复。</p>
-<h2 id="5. 阅读路径">5. 阅读路径</h2>
-<p>入门阅读可按 01→02→05→06→07→08 推进，并以四个触发器与四门电路算例对照原理。做硬件集成时重点读 02、03、04、12。做算法研究时读 05—10 和 13，先固定故障集合、硬件结构与时间预算，再比较新方法。做硅后问题定位时结合 03、04、11、12，而不是只看总覆盖率。</p>
-<p>位序、故障矩阵、SAT 示例、最小测试集合和压缩反例均为独立构造，附有可运行程序。研究章节明确区分作者报告、作者材料中能够核实的条件，以及本文给出的分析与实验建议。</p>
-<h2 id="6. 文档目录">6. 文档目录</h2>
+<p>每一步都需要使用上一步实际生成的结构。例如物理实现改变了扫描单元次序，后续向量转换就需要读取更新后的链列表；压缩器改变了输入关系，ATPG 就需要按新的方程生成外部数据。</p>
+<h2 id="主要硬件部件的职责">3. 主要硬件部件的职责</h2>
+<h3 id="扫描触发器链和测试使能">3.1 扫描触发器、链和测试使能</h3>
+<p>扫描触发器通常在功能数据输入和扫描数据输入之间选择。扫描使能决定数据来源，时钟决定采样时刻。一条链的末端输出在每个移位周期暴露一个原有状态位。多条并行链缩短最长链，但需要相应输入输出能力。第 01 章用逐周期状态表解释装入、捕获和卸出。</p>
+<h3 id="时钟控制与复位处理">3.2 时钟控制与复位处理</h3>
+<p>移位一般使用较低频率，捕获可能需要功能频率。片上时钟控制器（OCC）负责按协议提供测试时钟脉冲，测试使能切换、复位释放和电源隔离都需要确定的时间关系。第 03 章分别计算建立时间、保持时间和复位恢复、撤除时间。</p>
+<h3 id="测试访问与压缩">3.3 测试访问与压缩</h3>
+<p>JTAG 可用于选择测试指令、访问数据寄存器及配置片上仪器。大规模扫描还可以使用专用测试通道、核级包装及高速数据传输结构。第 04 章将访问控制和实际扫描数据量分别计算。</p>
+<p>输入解压缩器把较少的外部变量转换成多个扫描输入，响应压缩器减少输出数据。第 08 章分别解释编码型方法、线性解压缩、广播扫描和签名计算，并给出有解与冲突的完整算例。</p>
+<h3 id="测试点与诊断观察">3.4 测试点与诊断观察</h3>
+<p>控制测试点帮助内部节点达到特定值，观察测试点在错误被遮蔽前保存结果。选择位置时应同时计算功能延迟、面积、链长和测试集合变化。诊断则需要更多能区分候选缺陷的信息，第 10、11 章将这两类需求联系起来。</p>
+<h2 id="全书统一使用的四门电路">4. 全书统一使用的四门电路</h2>
+<p>第 05 至 07 章采用如下电路，输入顺序固定为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c,d)</annotation></semantics></math>，输出顺序为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y,z)</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>∨</mo><mi>c</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mo>⊕</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>∧</mo><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+n_1=a\land b,\qquad n_2=n_1\lor c,\qquad
+y=n_2\oplus d,\qquad z=n_1\land d.
+</annotation></semantics></math></p>
+<p>输入 <code>1100</code> 对应 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>c</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=1,b=1,c=0,d=0</annotation></semantics></math>，正常电路有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_1=n_2=1</annotation></semantics></math>，输出为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math> 固定为 0，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n_2=0</annotation></semantics></math>，输出为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>，因此该输入检测目标故障。</p>
+<p>若把最后一位设为 X，得到 <code>110X</code>，两种补全都检测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math> 固定为 0：</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-  <th>编号</th>
-  <th>独立文档</th>
+<tr class="header">
+<th>输入</th>
+<th>正常输出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y,z)</annotation></semantics></math></th>
+<th>故障输出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y,z)</annotation></semantics></math></th>
+<th>有差异的输出</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-  <td>01</td>
-  <td><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">扫描触发器与移位捕获原理</a></td>
+<tr class="odd">
+<td><code>1100</code></td>
+<td><code>10</code></td>
+<td><code>00</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
 </tr>
-<tr>
-  <td>02</td>
-  <td><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">扫描架构与物理实现</a></td>
-</tr>
-<tr>
-  <td>03</td>
-  <td><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">测试时钟复位与高速捕获</a></td>
-</tr>
-<tr>
-  <td>04</td>
-  <td><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">JTAG 测试访问与芯片级数据传输</a></td>
-</tr>
-<tr>
-  <td>05</td>
-  <td><a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">故障模型覆盖率与测试质量</a></td>
-</tr>
-<tr>
-  <td>06</td>
-  <td><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">ATPG 激活传播与结构搜索算法</a></td>
-</tr>
-<tr>
-  <td>07</td>
-  <td><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">SAT 求解故障模拟与测试集合优化</a></td>
-</tr>
-<tr>
-  <td>08</td>
-  <td><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">测试压缩未知值与可编码性</a></td>
-</tr>
-<tr>
-  <td>09</td>
-  <td><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">测试功耗并发与运行期间测试</a></td>
-</tr>
-<tr>
-  <td>10</td>
-  <td><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">测试点插入与可测试性设计优化</a></td>
-</tr>
-<tr>
-  <td>11</td>
-  <td><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">扫描故障诊断与失败分析</a></td>
-</tr>
-<tr>
-  <td>12</td>
-  <td><a href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">设计验证工具接入与制造执行</a></td>
-</tr>
-<tr>
-  <td>13</td>
-  <td><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">2024 至 2026 年学术成果分析与研究路线</a></td>
-</tr>
-<tr>
-  <td>14</td>
-  <td><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码说明</a></td>
-</tr>
-<tr>
-  <td>90</td>
-  <td><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">参考文献与材料证据索引</a></td>
+<tr class="even">
+<td><code>1101</code></td>
+<td><code>01</code></td>
+<td><code>10</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table></div>
+<p>这个例子说明未规定位可以保留后续选择空间。第 06 章从门结构推导它，第 07 章用正常和故障双电路的 SAT 表达验证它。</p>
+<p>故障清单包含 8 个信号的两种干线固定故障，共 16 个；另有 8 个门输入引脚的两种分支固定故障，共 16 个。合计 32 个目标。扫描可访问状态被视为额外输入和输出的做法，是把顺序电路的部分测试问题转化为组合求解的基础。</p>
+<h2 id="三种费用怎样共同决定设计">5. 三种费用怎样共同决定设计</h2>
+<h3 id="向量数链长与时间">5.1 向量数、链长与时间</h3>
+<p>设一个教学模块有 8 个扫描位，分成 2 条长度为 4 的链，共执行 3 条向量。输入和输出可以重叠，每次捕获一个周期，则需要首次装入、两次重叠装入卸出及最后卸出，总移位周期为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>L</mi><mo>max</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>4</mn><mo>=</mo><mn>16</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{\mathrm{shift}}=(P+1)L_{\max}=(3+1)\times4=16.
+</annotation></semantics></math></p>
+<p>若移位为 20 MHz，捕获为 100 MHz，总时间为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mn>16</mn><mrow><mn>20</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>3</mn><mrow><mn>100</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac><mo>=</mo><mn>0.83</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T=\frac{16}{20\times10^6}+\frac{3}{100\times10^6}=0.83\ \mu s.
+</annotation></semantics></math></p>
+<p>输入的有效激励共 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">3\times8=24</annotation></semantics></math> bit，最后卸出期间的填充由设备生成。若链数增至 4、链长变为 2，且其他条件不变，总时间变为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>20</mn><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>+</mo><mn>3</mn><mi>/</mi><mn>100</mn><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>0.43</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">8/20\mathrm{MHz}+3/100\mathrm{MHz}=0.43\ \mu s</annotation></semantics></math>。若并发活动超过功率限制，就需要重新选择链数、频率或测试安排。</p>
+<h3 id="覆盖率分母">5.2 覆盖率分母</h3>
+<p>假设故障清单有 10 个目标，已检测 8 个，完整求解确认不可测试 1 个，另有 1 个达到搜索预算。以全部故障计，故障覆盖率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>80</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/10=80\%</annotation></semantics></math>。若测试覆盖率的定义排除已证明不可测试的目标，则为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>88.89</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/(10-1)\approx88.89\%</annotation></semantics></math>。</p>
+<p>随后检测到最后一个可测试目标，两个比率分别为 90% 和 100%。记录实际检测数及每个分类的原始数量，能够解释报告中的不同百分比。第 05 章给出更完整的分类和计算。</p>
+<h3 id="计算时间与重复执行成本">5.3 计算时间与重复执行成本</h3>
+<p>ATPG 生成时间主要发生在设计或测试程序准备阶段，测试应用时间则会在每颗芯片上发生。若一种算法多花 30 min 生成时间，但每颗芯片节省 1 ms，在理想串行成本模型中，测试 180 万颗时节省的总设备时间为 30 min。实际分析还应考虑多工位并行、测试设备价格和生产计划。</p>
+<p>因此教程始终分别统计软件运行时间、测试数据量、芯片测试时间、硬件代价和检测质量。它们共同决定某个优化是否适合具体项目。</p>
+<h2 id="扫描测试与其他测试工作的关系">6. 扫描测试与其他测试工作的关系</h2>
+<p>功能验证检查电路实现是否满足规格。结构制造测试依据给定故障模型区分正常器件与缺陷器件。两者使用的参考对象和覆盖指标不同，可以共享部分仿真和形式化工具。</p>
+<p>逻辑扫描主要处理数字逻辑、状态寄存器及可访问接口。大容量存储阵列通常由 MBIST 执行针对存储单元及地址相关故障的读写序列，March 算法属于这一体系。扫描测试与 MBIST 可以共享管理、时钟和访问接口，但需要各自的故障模型与执行方式。</p>
+<p>边界扫描关注芯片外部连接及测试访问；参数测试、模拟测试、高速接口测量和系统测试则有各自的刺激与观察量。总体测试计划可将这些方法组合起来，覆盖数字结构、电气参数和工作场景。</p>
+<h2 id="阅读顺序与可完成的学习任务">7. 阅读顺序与可完成的学习任务</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阅读目标</th>
+<th>推荐顺序</th>
+<th>完成后应能独立计算或解释</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>建立基础</td>
+<td>01、05、06、07</td>
+<td>扫描位序、故障激活传播、SAT 子句与向量合并</td>
+</tr>
+<tr class="even">
+<td>设计扫描硬件</td>
+<td>01、02、03、04、12</td>
+<td>链分配、线长、时序、TAP 操作与测试协议</td>
+</tr>
+<tr class="odd">
+<td>理解向量压缩</td>
+<td>07、08、09</td>
+<td>立方体合并、游程编码、种子求解、签名与活动</td>
+</tr>
+<tr class="even">
+<td>优化覆盖</td>
+<td>05、06、10、12</td>
+<td>故障分类、可测试性指标、测试点和报告分析</td>
+</tr>
+<tr class="odd">
+<td>进行故障诊断</td>
+<td>03、04、11、12</td>
+<td>失败位置、候选字典、信息增益和执行条件</td>
+</tr>
+<tr class="even">
+<td>开展算法研究</td>
+<td>05 至 10、13、14</td>
+<td>定义比较问题、实现小型求解器、设计消融实验</td>
+</tr>
+</tbody>
+</table></div>
+<p>建议每读完一个算法章节，先手算表格中的小例子，再执行第 14 章对应程序，最后改变一两个输入参数观察结果。例如改变压缩矩阵的一行、增加一个规定位，或给集合覆盖候选增加费用，能够直观看到理论条件怎样影响答案。</p>
+<h2 id="章节目录">8. 章节目录</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>文档</th>
+<th>核心算例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01</td>
+<td><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">扫描触发器与移位捕获原理</a></td>
+<td>四级链逐周期状态及测试时间</td>
+</tr>
+<tr class="even">
+<td>02</td>
+<td><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">扫描架构与物理实现</a></td>
+<td>整数链数分配、最短连线次序</td>
+</tr>
+<tr class="odd">
+<td>03</td>
+<td><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">测试时钟复位与高速捕获</a></td>
+<td>LOC/LOS 状态、建立与保持余量</td>
+</tr>
+<tr class="even">
+<td>04</td>
+<td><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">JTAG 测试访问与芯片级数据传输</a></td>
+<td>TAP 状态、IR/DR 和 SIB 周期</td>
+</tr>
+<tr class="odd">
+<td>05</td>
+<td><a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">故障模型覆盖率与测试质量</a></td>
+<td>覆盖率、条件故障及等价关系</td>
+</tr>
+<tr class="even">
+<td>06</td>
+<td><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">ATPG 激活传播与结构搜索算法</a></td>
+<td>D 代数、PODEM 决策和 SCOAP</td>
+</tr>
+<tr class="odd">
+<td>07</td>
+<td><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">SAT 求解故障模拟与测试集合优化</a></td>
+<td>CNF、故障模拟与最少测试集合</td>
+</tr>
+<tr class="even">
+<td>08</td>
+<td><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">测试压缩未知值与可编码性</a></td>
+<td>Golomb/FDR/Huffman、消元与签名</td>
+</tr>
+<tr class="odd">
+<td>09</td>
+<td><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">测试功耗并发与运行期间测试</a></td>
+<td>活动计算、动态规划和多核安排</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">测试点插入与可测试性设计优化</a></td>
+<td>控制点、观察点及边际收益</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">扫描故障诊断与失败分析</a></td>
+<td>诊断字典、信息增益及候选更新</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><a href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">设计验证工具接入与制造执行</a></td>
+<td>报告计算、ATE 时刻和流程检查</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">2024 至 2026 年学术成果分析与研究路线</a></td>
+<td>论文指标、消融实验和计算预算</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码说明</a></td>
+<td>程序运行、输入修改与检查结果</td>
+</tr>
+<tr class="odd">
+<td>90</td>
+<td><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">参考文献与资料索引</a></td>
+<td>原始文献、标准与官方文档</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="入门练习与答案">9. 入门练习与答案</h2>
+<p><strong>练习 1。</strong> 二输入或门 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>∨</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=a\lor b</annotation></semantics></math>，如何检测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 固定为 1？</p>
+<p><strong>答案：</strong> 使正常 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0</annotation></semantics></math> 激活故障，再令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math> 传播差异。正常输出 0，故障输出 1。</p>
+<p><strong>练习 2。</strong> 在第 5 节的 8 位扫描模块中，如果装入和卸出不能重叠，3 条向量需要多少移位周期？</p>
+<p><strong>答案：</strong> 每条向量分别装入 4 周期、卸出 4 周期，共 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">3\times8=24</annotation></semantics></math> 周期。加三个捕获周期后，总时间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi>/</mi><mn>20</mn><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>+</mo><mn>3</mn><mi>/</mi><mn>100</mn><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>1.23</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">24/20\mathrm{MHz}+3/100\mathrm{MHz}=1.23\ \mu s</annotation></semantics></math>。</p>
+<p><strong>练习 3。</strong> 若 10 个故障中检测 9 个，另 1 个尚未完成求解，能否把可测试目标分母直接写成 9？</p>
+<p><strong>答案：</strong> 当前已知检测数为 9，未完成求解的目标保留在待解决集合中；只有按所用定义确认其不可测试或不属于目标集合后，才调整相应分母。</p>
 <hr />
-<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">下一篇</a></p>
-<div class="footer">资料检索截止：2026-10-17。此页为 Markdown 的离线阅读副本；编辑后需重新生成。图示、算例模型与论文证据范围分别说明。</div></main></div></body></html>
+<p><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">下一篇</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">完整算例</a></p>
+<div class="footer">资料检索截止：2026-11-19。公式使用原生 MathML，图片与公式均可离线阅读。教学算例的运行方式见第 14 章。</div></main></div></body></html>

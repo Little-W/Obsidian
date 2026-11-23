@@ -1,0 +1,39 @@
+{
+  "scope": "LBIST chapters 04–08 and lbist_tessent documentation and Tcl completeness",
+  "passed": true,
+  "issues": [],
+  "markdown_files": 6,
+  "chapter_bytes": 79350,
+  "file_bytes": {
+    "docs/lbist/04_Tessent工程准备与规则检查.md": 14697,
+    "docs/lbist/05_LBIST控制器与扫描结构插入.md": 15477,
+    "docs/lbist/06_故障仿真与测试点优化.md": 17166,
+    "docs/lbist/07_测试生成仿真与芯片运行.md": 15319,
+    "docs/lbist/08_综合实现与完整实验.md": 16691,
+    "labs/lbist_tessent/README.md": 5041
+  },
+  "tcl_files_and_fenced_blocks_checked": 25,
+  "tool_commands_with_sources": 60,
+  "exercise_counts": {
+    "04_Tessent工程准备与规则检查.md": {
+      "questions": 3,
+      "answers": 3
+    },
+    "05_LBIST控制器与扫描结构插入.md": {
+      "questions": 3,
+      "answers": 3
+    },
+    "06_故障仿真与测试点优化.md": {
+      "questions": 3,
+      "answers": 3
+    },
+    "07_测试生成仿真与芯片运行.md": {
+      "questions": 3,
+      "answers": 3
+    },
+    "08_综合实现与完整实验.md": {
+      "questions": 3,
+      "answers": 3
+    }
+  }
+}

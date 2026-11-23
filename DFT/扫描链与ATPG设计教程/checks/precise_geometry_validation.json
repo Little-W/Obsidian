@@ -1,17 +1,9 @@
 {
-  "method": "Browser SVG getBBox + exact port and segment geometry; no OCR",
-  "font_environment": {
-    "noto": true,
-    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36"
-  },
-  "minimum_connector_text_clearance_px": 10,
-  "minimum_frame_text_clearance_px": 6,
-  "small_grid_digit_frame_clearance_px": 4,
-  "note": "Checks concern geometry only. Semantic connections are manually reviewed against the illustrations.",
-  "figures": 19,
-  "text_objects": 285,
-  "connectors": 72,
-  "arrowheads": 68,
+  "method": "Inkscape rendered glyph bounds and exact SVG port/segment geometry",
+  "figures": 23,
+  "text_objects": 374,
+  "connectors": 76,
+  "arrowheads": 72,
   "issue_count": 0,
   "results": [
     {
@@ -146,6 +138,35 @@
       "connectors": 0,
       "arrowheads": 0,
       "issues": []
+    },
+    {
+      "file": "assets/20_gf2_encoding.svg",
+      "text_objects": 17,
+      "connectors": 4,
+      "arrowheads": 4,
+      "issues": []
+    },
+    {
+      "file": "assets/21_lfsr_expansion.svg",
+      "text_objects": 32,
+      "connectors": 0,
+      "arrowheads": 0,
+      "issues": []
+    },
+    {
+      "file": "assets/22_run_length_codes.svg",
+      "text_objects": 23,
+      "connectors": 0,
+      "arrowheads": 0,
+      "issues": []
+    },
+    {
+      "file": "assets/23_response_compaction.svg",
+      "text_objects": 17,
+      "connectors": 0,
+      "arrowheads": 0,
+      "issues": []
     }
-  ]
+  ],
+  "passed": true
 }

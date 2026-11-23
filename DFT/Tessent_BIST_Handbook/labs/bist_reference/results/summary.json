@@ -1,0 +1,460 @@
+{
+  "status": "PASS",
+  "scope": "Independent executable teaching models",
+  "result_mode": "full",
+  "python_version": "3.12.14",
+  "iverilog_version": "Icarus Verilog version 11.0 (stable) ()",
+  "lbist": {
+    "seed": 1,
+    "seed_hex": "0x01",
+    "prpg_width": 8,
+    "feedback_mask": "0x1D",
+    "scan_chains": 2,
+    "chain_length": 4,
+    "patterns": 32,
+    "execution_cycles": 164,
+    "capture_cycles": 32,
+    "prpg_advance_cycles": 128,
+    "compaction_cycles": 128,
+    "final_drain_cycles": 4,
+    "signature": 230,
+    "signature_hex": "0xE6",
+    "signature_before_drain": 36,
+    "alternate_seed_hex": "0x5A",
+    "alternate_signature_hex": "0xEA",
+    "mask2_signature_hex": "0x6C",
+    "fault_sites": 16,
+    "fault_instances": 32,
+    "raw_detected": 32,
+    "signature_detected": 32,
+    "observed_aliases": 0,
+    "mask2_raw_detected": 32,
+    "mask2_signature_detected": 24,
+    "mask2_lost_faults": [
+      "n4/SA0",
+      "n4/SA1",
+      "n5/SA0",
+      "n5/SA1",
+      "n6/SA0",
+      "n6/SA1",
+      "n7/SA0",
+      "n7/SA1"
+    ]
+  },
+  "small_examples": {
+    "lfsr4_period": 15,
+    "lfsr8_period": 255,
+    "hand_cycles": [
+      {
+        "cycle": 1,
+        "lfsr_before": 1,
+        "feedback": 0,
+        "phase_bits": 1,
+        "lfsr_after": 2
+      },
+      {
+        "cycle": 2,
+        "lfsr_before": 2,
+        "feedback": 0,
+        "phase_bits": 2,
+        "lfsr_after": 4
+      },
+      {
+        "cycle": 3,
+        "lfsr_before": 4,
+        "feedback": 0,
+        "phase_bits": 1,
+        "lfsr_after": 8
+      },
+      {
+        "cycle": 4,
+        "lfsr_before": 8,
+        "feedback": 1,
+        "phase_bits": 2,
+        "lfsr_after": 3
+      },
+      {
+        "cycle": 5,
+        "lfsr_before": 3,
+        "feedback": 0,
+        "phase_bits": 3,
+        "lfsr_after": 6
+      },
+      {
+        "cycle": 6,
+        "lfsr_before": 6,
+        "feedback": 0,
+        "phase_bits": 3,
+        "lfsr_after": 12
+      },
+      {
+        "cycle": 7,
+        "lfsr_before": 12,
+        "feedback": 1,
+        "phase_bits": 3,
+        "lfsr_after": 11
+      },
+      {
+        "cycle": 8,
+        "lfsr_before": 11,
+        "feedback": 1,
+        "phase_bits": 1,
+        "lfsr_after": 5
+      },
+      {
+        "cycle": 9,
+        "lfsr_before": 5,
+        "feedback": 0,
+        "phase_bits": 0,
+        "lfsr_after": 10
+      },
+      {
+        "cycle": 10,
+        "lfsr_before": 10,
+        "feedback": 1,
+        "phase_bits": 0,
+        "lfsr_after": 7
+      },
+      {
+        "cycle": 11,
+        "lfsr_before": 7,
+        "feedback": 0,
+        "phase_bits": 2,
+        "lfsr_after": 14
+      },
+      {
+        "cycle": 12,
+        "lfsr_before": 14,
+        "feedback": 1,
+        "phase_bits": 1,
+        "lfsr_after": 15
+      },
+      {
+        "cycle": 13,
+        "lfsr_before": 15,
+        "feedback": 1,
+        "phase_bits": 0,
+        "lfsr_after": 13
+      },
+      {
+        "cycle": 14,
+        "lfsr_before": 13,
+        "feedback": 1,
+        "phase_bits": 2,
+        "lfsr_after": 9
+      },
+      {
+        "cycle": 15,
+        "lfsr_before": 9,
+        "feedback": 1,
+        "phase_bits": 3,
+        "lfsr_after": 1
+      }
+    ],
+    "misr4_cycles": [
+      {
+        "cycle": 1,
+        "misr_before": 0,
+        "r0": 1,
+        "r1": 0,
+        "after_linear": 0,
+        "injection": 1,
+        "misr_after": 1
+      },
+      {
+        "cycle": 2,
+        "misr_before": 1,
+        "r0": 0,
+        "r1": 1,
+        "after_linear": 2,
+        "injection": 4,
+        "misr_after": 6
+      },
+      {
+        "cycle": 3,
+        "misr_before": 6,
+        "r0": 1,
+        "r1": 1,
+        "after_linear": 12,
+        "injection": 5,
+        "misr_after": 9
+      },
+      {
+        "cycle": 4,
+        "misr_before": 9,
+        "r0": 0,
+        "r1": 0,
+        "after_linear": 1,
+        "injection": 0,
+        "misr_after": 1
+      }
+    ],
+    "misr4_signature": 1,
+    "x_mask_cycles": [
+      {
+        "cycle": 1,
+        "r0": 0,
+        "r1": 1,
+        "mask": 0,
+        "unmasked_before": "0000",
+        "unmasked_after": "0100",
+        "masked_after": "0100"
+      },
+      {
+        "cycle": 2,
+        "r0": "X",
+        "r1": 0,
+        "mask": 1,
+        "unmasked_before": "0100",
+        "unmasked_after": "100X",
+        "masked_after": "1000"
+      },
+      {
+        "cycle": 3,
+        "r0": 1,
+        "r1": "X",
+        "mask": 2,
+        "unmasked_before": "100X",
+        "unmasked_after": "0XX0",
+        "masked_after": "0010"
+      },
+      {
+        "cycle": 4,
+        "r0": 0,
+        "r1": 1,
+        "mask": 0,
+        "unmasked_before": "0XX0",
+        "unmasked_after": "XX00",
+        "masked_after": "0000"
+      }
+    ],
+    "x_mask": {
+      "responses": [
+        [
+          0,
+          1
+        ],
+        [
+          null,
+          0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "masks": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "masked_fill_signatures": [
+        0,
+        0
+      ],
+      "unmasked_fill_signatures": [
+        0,
+        12
+      ],
+      "ternary_unmasked_final": "XX00",
+      "ternary_masked_final": "0000",
+      "all_unknown_assignments": [
+        {
+          "unknown_values": [
+            0,
+            0
+          ],
+          "unmasked": 0,
+          "masked": 0
+        },
+        {
+          "unknown_values": [
+            0,
+            1
+          ],
+          "unmasked": 8,
+          "masked": 0
+        },
+        {
+          "unknown_values": [
+            1,
+            0
+          ],
+          "unmasked": 4,
+          "masked": 0
+        },
+        {
+          "unknown_values": [
+            1,
+            1
+          ],
+          "unmasked": 12,
+          "masked": 0
+        }
+      ],
+      "unmasked_unknown_rejected": true
+    },
+    "alias_example": {
+      "cycles": 4,
+      "all_error_streams": 256,
+      "nonzero_error_streams": 255,
+      "nonzero_aliases": 15,
+      "fraction": "15/255",
+      "all_stream_signature_histogram": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "stream_a": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stream_b": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "signature": 0
+    },
+    "and8": {
+      "independent_input_probability": 0.00390625,
+      "patterns": 32,
+      "detection_probability_32": 0.1177190870502508,
+      "patterns_for_99_percent": 1177,
+      "four_inputs_forced_high_probability": 0.0625,
+      "test_point_detection_probability_32": 0.8732112136229997,
+      "test_point_patterns_for_99_percent": 72,
+      "deterministic_input": 255,
+      "good_output": 1,
+      "sa0_output": 0,
+      "actual_lbist_stimulus_detections": 0,
+      "actual_control_point_detections": 2,
+      "deterministic_supplement_detections": 1
+    }
+  },
+  "mbist": {
+    "depth": 16,
+    "width": 8,
+    "algorithm": "March C-minus",
+    "operations": 160,
+    "element_directions": [
+      "up",
+      "up",
+      "up",
+      "down",
+      "down",
+      "down"
+    ],
+    "writes": 80,
+    "reads": 80,
+    "comparison_cycles": 80,
+    "execution_cycles": 240,
+    "fault_instances": 512,
+    "detected": 512,
+    "instances_per_type": {
+      "SA0": 128,
+      "SA1": 128,
+      "TF01": 128,
+      "TF10": 128
+    },
+    "sample_address": 3,
+    "sample_bit": 2,
+    "sample_first_failures": [
+      {
+        "run_id": 27,
+        "fault_type": "SA0",
+        "address": 3,
+        "bit": 2,
+        "detected": 1,
+        "first_cycle": 75,
+        "first_element": 2,
+        "expected": 255,
+        "actual": 251,
+        "failed_comparisons": 2
+      },
+      {
+        "run_id": 155,
+        "fault_type": "SA1",
+        "address": 3,
+        "bit": 2,
+        "detected": 1,
+        "first_cycle": 27,
+        "first_element": 1,
+        "expected": 0,
+        "actual": 4,
+        "failed_comparisons": 3
+      },
+      {
+        "run_id": 283,
+        "fault_type": "TF01",
+        "address": 3,
+        "bit": 2,
+        "detected": 1,
+        "first_cycle": 75,
+        "first_element": 2,
+        "expected": 255,
+        "actual": 251,
+        "failed_comparisons": 2
+      },
+      {
+        "run_id": 411,
+        "fault_type": "TF10",
+        "address": 3,
+        "bit": 2,
+        "detected": 1,
+        "first_cycle": 150,
+        "first_element": 3,
+        "expected": 0,
+        "actual": 4,
+        "failed_comparisons": 2
+      }
+    ]
+  },
+  "verification": {
+    "python_checks_passed": true,
+    "rtl": "passed",
+    "rtl_compiled": true,
+    "rtl_simulated": true,
+    "cycle_comparison_passed": true,
+    "lbist_requests": 71,
+    "lbist_trace_rows_compared": 11480,
+    "mbist_runs": 515,
+    "mbist_trace_rows_compared": 123600,
+    "same_seed_restart": true,
+    "busy_start_ignored": true,
+    "zero_seed_rejected": true,
+    "restart_after_zero_seed": true,
+    "mbist_restart_clears_failure": true,
+    "four_cycle_error_streams_enumerated": 256,
+    "nonzero_zero_signature_errors": 15
+  },
+  "source_sha256": {
+    "reference_models.py": "6cf0d5545e2f8d9cd263fd89e359f74e7fd8ee0a77adeb494dc62c3fa7de068b",
+    "run_examples.py": "0b3be13b816618806a0ebf57f6c2c13a95ec8c028be3a30756d2c66874f940d8",
+    "rtl/lbist_demo.sv": "74e5c72468167f3118470c3ce2ae2f12b88a85e2942e229f5d523fd706e3549b",
+    "rtl/march_cminus.sv": "3f0d9246d45c173749d262992c765db768c0bc2d02d2eaa43499f36d59b0de87",
+    "rtl/sync_sram_model.sv": "2bca54e22dfc56c09f4ce5ff31dc4361e2914ecf191812117b64ab077aef67b4",
+    "tb/tb_bist.sv": "3caa57ecc982cd74a8790264ec47dcc6cb294d9d9d1d50183fde5ffddce8943d"
+  }
+}

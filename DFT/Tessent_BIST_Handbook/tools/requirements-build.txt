@@ -1,0 +1,4 @@
+mistune>=3,<4
+Pillow>=10
+# JavaScript build dependencies: mathjax-full 3.x, sharp
+# Reading the generated HTML requires no build dependencies.

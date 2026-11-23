@@ -1,0 +1,395 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>08_IJTAG访问计算与网络设计</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="ijtag-访问计算与网络设计">08 IJTAG 访问计算与网络设计</h1>
+<p><a href="../阅读入口.html">文档入口</a> · <a href="07_ICL与PDL描述方法.html">上一篇：ICL 与 PDL 描述方法</a> · <a href="09_MBIST_LBIST与边界扫描综合控制.html">下一篇：MBIST、LBIST 与边界扫描的系统控制</a></p>
+<h2 id="学习目标与先修知识">1. 学习目标与先修知识</h2>
+<p>本章把扫描位数、TAP 状态转换、网络配置和仪器执行时间分别计算。读完后，应能够核算一次完整访问所需的 TCK 周期，比较固定通路与可配置通路的访问成本，并根据 MBIST、LBIST 和状态轮询的特点选择网络组织方式。</p>
+<p>先修知识为 TAP 状态机以及第 06 章两个 SIB 的教学网络。本章所有数值均为明确给定结构下的推导结果，不使用厂商芯片的未公开性能数据。</p>
+<p>访问时间分析通常需要分别计入仪器数据、网络选择数据及 JTAG 操作所需周期。既有研究对平面网络、层次网络，以及顺序和并发访问进行了系统分析；本章以更小的实例逐项说明计算方法。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h2 id="一次-dr-扫描需要多少-tck-周期">2. 一次 DR 扫描需要多少 TCK 周期</h2>
+<h3 id="明确起止状态">2.1 明确起止状态</h3>
+<p>本章每次 DR 扫描都从 <code>Run-Test/Idle</code> 出发，并返回同一状态；不使用暂停状态；移入至少一位数据；最后一位在 <code>TMS=1</code> 时移位并离开 <code>Shift-DR</code>。设有效通路长度为 <code>L</code>，则操作如下。</p>
+<table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th style="text-align: right;">TMS</th>
+<th>操作后的 TAP 状态</th>
+<th style="text-align: right;">周期数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>进入数据寄存器路径</td>
+<td style="text-align: right;">1</td>
+<td><code>Select-DR-Scan</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>选择捕获</td>
+<td style="text-align: right;">0</td>
+<td><code>Capture-DR</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>完成捕获并进入移位</td>
+<td style="text-align: right;">0</td>
+<td><code>Shift-DR</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>移入并移出前 <code>L−1</code> 位</td>
+<td style="text-align: right;">0</td>
+<td><code>Shift-DR</code></td>
+<td style="text-align: right;"><code>L−1</code></td>
+</tr>
+<tr class="odd">
+<td>移入并移出最后一位</td>
+<td style="text-align: right;">1</td>
+<td><code>Exit1-DR</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>进入更新</td>
+<td style="text-align: right;">1</td>
+<td><code>Update-DR</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>返回空闲</td>
+<td style="text-align: right;">0</td>
+<td><code>Run-Test/Idle</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>因此：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>L</mi><mo>+</mo><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{DR}}(L)=L+5.
+</annotation></semantics></math></p>
+<p>其中 <code>L</code> 是实际移位周期，另外 5 个周期来自上述固定状态路线。最后一位同时完成移位和离开 <code>Shift-DR</code>，计数时把它包括在 <code>L</code> 中。TAP 的状态转换和数据边沿要求参照第 02 章。<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>同样从 <code>Run-Test/Idle</code> 出发并返回，指令寄存器访问多经过一次 <code>Select-IR-Scan</code>，因此本路线下：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">R</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">R</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">R</mi></mrow></msub><mo>+</mo><mn>6</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{IR}}(L_{\mathrm{IR}})=L_{\mathrm{IR}}+6.
+</annotation></semantics></math></p>
+<p>连续操作可采用其他合法路线，例如从 <code>Update-DR</code> 直接前往下一次 <code>Select-DR-Scan</code>。比较不同程序时，应记录实际起止状态和状态序列，并重新计算固定部分。</p>
+<h3 id="板上其他器件也要计入">2.2 板上其他器件也要计入</h3>
+<p>若目标芯片的 IJTAG 通路长 10 位，板上串联的另两颗芯片各选中 1 位 <code>BYPASS</code>，板级有效 DR 长度是 <code>10+1+1=12</code> 位。按本节路线，一次板级扫描为 17 个 TCK 周期。</p>
+<p>选择指令时还需要移过板上各器件的指令寄存器。指令寄存器的长度与当前数据寄存器的长度应分别从器件描述中取得。选中某颗器件的 <code>BYPASS</code> 可以缩短数据扫描，其指令寄存器仍参与整个板级指令扫描。</p>
+<h2 id="两个-sib-的完整访问成本">3. 两个 SIB 的完整访问成本</h2>
+<p>继续使用第 06 章的物理顺序：<code>SIB_M</code>、可插入的 8 位 <code>M</code>、<code>SIB_L</code>、可插入的 5 位 <code>L</code>。复位后两个 SIB 都关闭。</p>
+<p>完成一次打开、写入、读取、关闭的过程：</p>
+<table>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th style="text-align: right;">本次移位长度</th>
+<th style="text-align: right;">TAP 固定周期</th>
+<th style="text-align: right;">合计周期</th>
+<th style="text-align: right;">操作后有效长度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>打开 MBIST 分支</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>写入 MBIST 数据寄存器</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td>读取 MBIST 数据寄存器</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>关闭 MBIST 分支</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>总计</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>这里尚未计入芯片指令选择、仪器执行等待和外部软件传输。若本例芯片具有 4 位指令寄存器，进入 IJTAG 需要一次指令扫描，增加 <code>4+6=10</code> 个周期；若从未知 TAP 状态开始，先连续输入 5 次 <code>TMS=1</code>，再输入一次 <code>TMS=0</code> 进入 <code>Run-Test/Idle</code>，增加 6 个周期。此时总数为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mn>6</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>52</mn><mo>=</mo><mn>68</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{total}}=6+10+52=68.
+</annotation></semantics></math></p>
+<p><code>68</code> 对应上述初始化和访问路线。若测试程序此前已经处于正确指令及已知状态，可以从该实际状态继续计算。</p>
+<h2 id="动态选择何时减少访问时间">4. 动态选择何时减少访问时间</h2>
+<h3 id="三种结构使用相同仪器数据">4.1 三种结构使用相同仪器数据</h3>
+<p>考虑重复访问 MBIST 数据寄存器 <code>q</code> 次，每次完成一次 Capture、Shift 和 Update。比较以下三个明确方案：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>稳定访问时包含的位</th>
+<th style="text-align: right;">初始配置成本</th>
+<th style="text-align: right;">每次访问成本</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>固定串联通路</td>
+<td><code>M</code> 的 8 位与 <code>L</code> 的 5 位，共 13 位</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td>动态通路，仅打开 <code>M</code></td>
+<td>两个 SIB 与 <code>M</code>，共 10 位</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td>动态通路，同时打开 <code>M</code>、<code>L</code></td>
+<td>两个 SIB 与两个寄存器，共 15 位</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<p>为比较通路组织本身，三种方案都从入口已选中的状态开始，不计复位、IR 扫描和测试执行等待；访问后保持当前选择状态。因而：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>18</mn><mi>q</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{fixed}}=18q,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi mathvariant="normal">M</mi></msub><mo>=</mo><mn>7</mn><mo>+</mo><mn>15</mn><mi>q</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{M}}=7+15q,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">M</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">L</mi></mrow></msub><mo>=</mo><mn>7</mn><mo>+</mo><mn>20</mn><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{M,L}}=7+20q.
+</annotation></semantics></math></p>
+<figure>
+<img src="../assets/svg/15_access_cost.svg" alt="图 15：不同重复访问次数下的 TCK 周期比较" />
+<figcaption aria-hidden="true">图 15：不同重复访问次数下的 TCK 周期比较</figcaption>
+</figure>
+<p><em>图 15 使用上式计算。横向比较相同访问次数；纵向比较访问次数增加后，初始配置成本在总成本中的占比。</em></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">访问次数 <code>q</code></th>
+<th style="text-align: right;">固定 13 位通路</th>
+<th style="text-align: right;">仅打开 <code>M</code></th>
+<th style="text-align: right;">同时打开 <code>M</code>、<code>L</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">207</td>
+</tr>
+</tbody>
+</table>
+<p>仅打开 <code>M</code> 的方案在 <code>7+15q&lt;18q</code> 时使用更少周期，即整数 <code>q≥3</code>。当只访问一次时，初始打开操作使其多用 4 个周期。这个例子说明网络选择应根据操作次数计算，不能只比较已经配置完成后的扫描长度。</p>
+<h3 id="恢复全关闭状态的成本">4.2 恢复全关闭状态的成本</h3>
+<p>若流程要求访问后恢复两个 SIB 都关闭，还需增加一次使用旧 10 位通路的扫描，成本为 15。此时仅打开 <code>M</code> 的总成本变为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">M</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mn>22</mn><mo>+</mo><mn>15</mn><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{M,close}}=22+15q.
+</annotation></semantics></math></p>
+<p>与固定通路相比，整数 <code>q≥8</code> 时才使用更少周期。例如 <code>q=8</code> 时，固定通路为 144 周期，动态通路含关闭操作为 142 周期。文档和测量报告应明确是否包括恢复操作。</p>
+<h2 id="层次网络的收益与配置次数">5. 层次网络的收益与配置次数</h2>
+<h3 id="一个可逐项计算的分组实例">5.1 一个可逐项计算的分组实例</h3>
+<p>设有 16 个仪器，每个数据寄存器长 64 位。每次只访问其中一个仪器，其他寄存器都可绕过。比较以下结构：</p>
+<ul>
+<li>平面结构：根部串联 16 个 SIB，每个 SIB 控制一个仪器。</li>
+<li>两层结构：根部串联 4 个分组 SIB，每组包含 4 个仪器 SIB；选中的组展开后，组内 4 个 SIB 可见。</li>
+</ul>
+<p>两个结构都从所有 SIB 关闭开始，操作后保持访问目标打开。按每次扫描增加 5 周期计算：</p>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th style="text-align: right;">平面结构</th>
+<th style="text-align: right;">两层结构</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>硬件中的 SIB 总数</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td>初始可见 SIB 数</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>第一次配置</td>
+<td style="text-align: right;"><code>16+5=21</code></td>
+<td style="text-align: right;">打开分组：<code>4+5=9</code></td>
+</tr>
+<tr class="even">
+<td>第二次配置</td>
+<td style="text-align: right;">无</td>
+<td style="text-align: right;">打开仪器：<code>8+5=13</code></td>
+</tr>
+<tr class="odd">
+<td>目标打开后的有效长度</td>
+<td style="text-align: right;"><code>16+64=80</code></td>
+<td style="text-align: right;"><code>4+4+64=72</code></td>
+</tr>
+<tr class="even">
+<td>每次仪器访问成本</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr class="odd">
+<td>首次配置后访问 1 次</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="even">
+<td>首次配置后访问 10 次</td>
+<td style="text-align: right;">871</td>
+<td style="text-align: right;">792</td>
+</tr>
+</tbody>
+</table>
+<p>两层结构增加了 4 个 SIB，并增加一次配置扫描；它同时减少了访问期间经过的选择位数量。在该给定结构和访问方式下，总周期由上表直接得到。若经常同时访问多个分组，或仪器位宽不同，应重新列出各次实际通路。</p>
+<h3 id="怎样确定分组">5.2 怎样确定分组</h3>
+<p>网络设计时可收集每个仪器的长度、访问次数、常见共同访问对象、复位频率和电源域，形成实际使用场景。例如：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>使用场景</th>
+<th>可考虑的组织方式</th>
+<th>需要检查的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>高频读取短状态</td>
+<td>把短状态放在较容易到达的通路</td>
+<td>是否增加其他访问的选择位</td>
+</tr>
+<tr class="even">
+<td>很少读取的大容量诊断记录</td>
+<td>使用可绕过的独立分支</td>
+<td>进入诊断分支需要几次扫描</td>
+</tr>
+<tr class="odd">
+<td>多个 MBIST 常同时配置</td>
+<td>把共同配置和个别状态分别组织</td>
+<td>广播写入与独立读回是否都可完成</td>
+</tr>
+<tr class="even">
+<td>LBIST 配置短、签名较长</td>
+<td>区分配置、运行状态与签名访问</td>
+<td>轮询期间是否必须移过完整签名</td>
+</tr>
+<tr class="odd">
+<td>仪器分布于多个电源域</td>
+<td>根据电源状态建立可用分支</td>
+<td>断电区域是否影响必要的根部通路</td>
+</tr>
+</tbody>
+</table>
+<p>早期 IJTAG 网络自动化研究已把仪器访问时间与 SIB 数量作为共同考虑的设计因素。对于具体芯片，可以使用自己的操作统计和结构约束计算候选网络。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<h2 id="访问时间与-mbistlbist-执行时间">6. 访问时间与 MBIST、LBIST 执行时间</h2>
+<h3 id="单个测试任务">6.1 单个测试任务</h3>
+<p>一次顺序执行的 MBIST 测试，可以分为配置、执行等待和结果读取：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">j</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_{\mathrm{job}}=T_{\mathrm{configure}}+T_{\mathrm{execute}}+T_{\mathrm{result}}.
+</annotation></semantics></math></p>
+<p>其中配置与读回通常受 TCK 和串行长度影响；执行部分受算法操作数、存储器时序、执行时钟以及控制器安排影响。若程序轮询 <code>busy</code>，轮询访问占用外部扫描接口，同时会与测试执行在时间上重叠，统计时需要按实际时间轴计算。</p>
+<p>LBIST 的执行部分包括图案生成、内部扫描移位、捕获和响应压缩。最终签名的读回时间只占其整个流程的一部分。签名宽度、测试图案数以及时钟设置应各自记录。</p>
+<h3 id="两个测试任务并行执行">6.2 两个测试任务并行执行</h3>
+<p>假设资源条件允许 MBIST 与 LBIST 同时运行。MBIST 在 <code>0 μs</code> 接受启动，执行 <code>200 μs</code>；LBIST 在 <code>20 μs</code> 接受启动，执行 <code>500 μs</code>。两者都结束的最早时刻为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>+</mo><mn>200</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>20</mn><mo>+</mo><mn>500</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>520</mn><mspace width="0.222em"></mspace><mi>μ</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max(0+200,\ 20+500)=520\ \mu s.
+</annotation></semantics></math></p>
+<p>随后还需要完成所需结果读取。两次启动的 20 μs 差异可能来自串行配置，也可能来自系统控制要求，应使用实际确认时刻记录。</p>
+<p>打开两个 SIB 可以使两个仪器的寄存器出现在同一通路中。两个测试是否同时执行，还需要各自接受启动，并满足时钟、功率和资源条件。关闭一个正在运行仪器的访问分支，可以减少访问另一仪器时的位数；结果保存时间和重新进入该分支的成本也应计入。</p>
+<h2 id="从网络结构形成测试程序">7. 从网络结构形成测试程序</h2>
+<p>网络结构确定后，建议按以下顺序建立程序和测量结果。</p>
+<ol type="1">
+<li>记录初始状态：TAP 状态、当前指令、各 SIB 更新值、各仪器请求和完成状态。</li>
+<li>为每次操作列出本次有效通路，记录所有经过的寄存器及其位宽。</li>
+<li>生成读写位流，并为当前未操作的控制字段指定保持值。</li>
+<li>记录每次 Capture、Shift 和 Update，检查结构改变的时间。</li>
+<li>按状态路线累加 TCK 周期，并记录执行时钟及等待时间。</li>
+<li>从移出数据中提取仪器结果，检查结果是否属于对应启动请求。</li>
+<li>按测试程序要求保持或恢复网络配置。</li>
+</ol>
+<p>对 MBIST 的一次测试，记录至少包含算法选择、存储器组、启动确认、完成和失败状态。对 LBIST，记录至少包含种子或配置选择、图案数量和签名。对板级边界扫描，记录指令、驱动数据、输出使能、捕获数据和比较结果。</p>
+<p>工具生成的外部访问文件也可按照上述步骤检查。Siemens 的公开 IJTAG 资料描述了从 ICL 网络生成仪器访问以及进行网络相关验证的能力；项目中应以实际安装版本支持的输出文件和报告为准。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<h2 id="练习与参考答案">8. 练习与参考答案</h2>
+<h3 id="练习-1一次扫描的时间">练习 1：一次扫描的时间</h3>
+<p>通路长 31 位，使用本章 <code>Run-Test/Idle</code> 到 <code>Run-Test/Idle</code> 的 DR 路线，TCK 为 10 MHz。一次扫描需要多少周期和时间？</p>
+<p><strong>答案：</strong> <code>31+5=36</code> 周期。每周期为 <code>0.1 μs</code>，扫描用时 <code>3.6 μs</code>，未计主机通信开销。</p>
+<h3 id="练习-2计算重复访问">练习 2：计算重复访问</h3>
+<p>第 4 节中，访问 MBIST 5 次且不关闭分支，固定通路和仅打开 <code>M</code> 分别需要多少周期？</p>
+<p><strong>答案：</strong> 固定通路为 <code>18×5=90</code>；仅打开 <code>M</code> 为 <code>7+15×5=82</code>。如果最后关闭，则后者为 97。</p>
+<h3 id="练习-3改变-lbist-寄存器宽度">练习 3：改变 LBIST 寄存器宽度</h3>
+<p>若 <code>L</code> 从 5 位增加至 32 位，两个分支都打开时有效长度和一次 DR 扫描周期分别是多少？</p>
+<p><strong>答案：</strong> 有效长度为 <code>2+8+32=42</code> 位；一次扫描为 47 周期。只打开 MBIST 时仍为 10 位、15 周期。</p>
+<h3 id="练习-4板级串联器件">练习 4：板级串联器件</h3>
+<p>目标芯片有效通路为 42 位，另有三颗器件各处于 1 位 <code>BYPASS</code>。采用本章 DR 路线需要多少周期？</p>
+<p><strong>答案：</strong> 整板有效长度为 <code>42+3=45</code> 位，扫描为 50 周期。</p>
+<h3 id="练习-5判断优化对象">练习 5：判断优化对象</h3>
+<p>把 MBIST 状态读取从 100 个 TCK 周期缩短到 20 个周期，TCK 为 10 MHz，每次测试仅读一次状态，MBIST 执行耗时 2 ms。总时间减少多少？</p>
+<p><strong>答案：</strong> 状态访问减少 80 个 TCK 周期，即 <code>8 μs</code>。其他过程保持相同的顺序执行条件下，总时间减少 <code>8 μs</code>。若状态读取与执行等待重叠，应按实际时间轴重新计算完成时刻。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Ghani Zadegan F, Ingelsson U, Carlsson G, Larsson E. Access Time Analysis for IEEE P1687. IEEE Transactions on Computers, 2012, 61(10): 1459–1472. DOI: 10.1109/TC.2011.155. 作者公开全文：<a href="https://www.diva-portal.org/smash/get/diva2%3A558022/FULLTEXT01.pdf" class="uri">https://www.diva-portal.org/smash/get/diva2%3A558022/FULLTEXT01.pdf</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>IEEE 1149.1 Working Group. Standard Test Access Port and Boundary-Scan Architecture. <a href="https://grouper.ieee.org/groups/1149/1/" class="uri">https://grouper.ieee.org/groups/1149/1/</a> ；Texas Instruments. IEEE Standard 1149.1 (JTAG) Testability Primer. <a href="https://www.ti.com/lit/an/ssya002c/ssya002c.pdf" class="uri">https://www.ti.com/lit/an/ssya002c/ssya002c.pdf</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Ghani Zadegan F, Ingelsson U, Carlsson G, Larsson E. Design Automation for IEEE P1687. Design, Automation &amp; Test in Europe, 2011. DOI: 10.1109/DATE.2011.5763228. 作者所在机构资料页：<a href="https://portal.research.lu.se/en/publications/design-automation-for-ieee-p1687/" class="uri">https://portal.research.lu.se/en/publications/design-automation-for-ieee-p1687/</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Siemens. Tessent IJTAG. 产品资料。<a href="https://static.sw.cdn.siemens.com/siemens-disw-assets/public/3fhajguyzbra67guOlrW90/zh-CN/Siemens-SW-Tessent-IJTAG-FS-82810-C3.pdf" class="uri">https://static.sw.cdn.siemens.com/siemens-disw-assets/public/3fhajguyzbra67guOlrW90/zh-CN/Siemens-SW-Tessent-IJTAG-FS-82810-C3.pdf</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

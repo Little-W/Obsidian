@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LBIST 导读 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../docs/lbist/README.md" download>下载本页 Markdown 源文件</a></p><h1 id="lbist-导读">LBIST 导读</h1>
+<p><a href="index.html">返回总目录</a></p>
+<p>本部分从扫描结构中的实际数据移动开始，逐步建立 PRPG、相位变换、捕获、响应压缩和签名比较的完整过程，然后进入 Tessent Hybrid TK/LBIST 工程。</p>
+<h2 id="章节路线">章节路线</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>章节</th>
+  <th>学习问题</th>
+  <th>配套结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="lbist_01.html">01 背景与结构</a></td>
+  <td>每个硬件模块负责什么，为什么采用并行扫描</td>
+  <td>八节点功能电路、两条扫描链</td>
+</tr>
+<tr>
+  <td><a href="lbist_02.html">02 PRPG、扫描与MISR</a></td>
+  <td>如何逐周期计算刺激和签名，如何求解种子</td>
+  <td>状态表、种子方程、MISR 别名枚举</td>
+</tr>
+<tr>
+  <td><a href="lbist_03.html">03 覆盖率、未知值与功耗</a></td>
+  <td>难测故障为什么需要更多图形，屏蔽如何影响检测</td>
+  <td>故障字典、概率、三值计算与活动数量</td>
+</tr>
+<tr>
+  <td><a href="lbist_04.html">04 工程准备与规则检查</a></td>
+  <td>库、设计标识、时钟和对象怎样进入工具</td>
+  <td>site_setup、环境检查、规则报告</td>
+</tr>
+<tr>
+  <td><a href="lbist_05.html">05 控制器与扫描结构插入</a></td>
+  <td>RTL IP 与门级扫描如何连接</td>
+  <td>DftSpecification、IP 和 scan 阶段</td>
+</tr>
+<tr>
+  <td><a href="lbist_06.html">06 故障仿真与测试点优化</a></td>
+  <td>怎样生成 LBIST 图形并分析未检测故障</td>
+  <td>NCP、故障源、PatDB、覆盖率比较</td>
+</tr>
+<tr>
+  <td><a href="lbist_07.html">07 测试生成与运行</a></td>
+  <td>怎样通过访问网络执行测试并读取签名</td>
+  <td>PatternsSpecification、测试平台、运行过程</td>
+</tr>
+<tr>
+  <td><a href="lbist_08.html">08 综合实现与完整实验</a></td>
+  <td>怎样连接时序、功率和完整项目</td>
+  <td>工程检查、文件索引、递进实验</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="先观察一个完整的小系统">先观察一个完整的小系统</h2>
+<p>在 <a href="lab_bist_reference.html">参考案例</a> 中，<code>seed=0x01</code>、32 次捕获产生签名 <code>0xE6</code>。完整测试为 164 个执行周期，其中 128 个装载移位周期、32 个捕获周期和 4 个最后卸载周期。MISR 累积 128 对有效响应，第一次装载的初始链内容不计入签名。</p>
+<p>可以先查看 <code>results/lbist_patterns.csv</code>，将第一次装入的 <code>0x5A</code> 代入功能方程得到 <code>0x3E</code>，再查看 <code>results/lbist_cycles.csv</code> 中的捕获和后续移位。对照源码后，再运行同一测试平台验证 RTL 与参考计算。</p>
+<h2 id="再进入-tessent-项目">再进入 Tessent 项目</h2>
+<p><a href="lab_lbist_tessent.html">Tessent LBIST 实验目录</a> 将工具过程分为环境检查、IP 检查/生成、扫描检查/生成、故障检查/仿真和图形检查/生成。外部综合发生在 RTL IP 生成以后、门级扫描处理以前。</p>
+<p>学习工具过程时，每次保存当前设计标识、查询到的实例、完整配置和运行报告。修改测试点、扫描结构、种子或响应屏蔽后，重新生成相应故障结果和金标准签名。</p>
+<h2 id="延伸阅读">延伸阅读</h2>
+<p><a href="common_04.html">近期研究与方法扩展</a> 介绍多周期测试点选择、权重调整、扫描链活动控制、综合阶段可测试性和片上诊断研究，并给出可在本书模型上开展的实验。</p>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

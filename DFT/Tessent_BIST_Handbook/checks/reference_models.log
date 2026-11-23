@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "rtl": "passed",
+  "lbist_signature": "0xE6",
+  "lbist_faults": "32/32",
+  "mbist_faults": "512/512",
+  "rtl_rows_compared": 135080,
+  "summary": "/workspace/scratch/c359a39f297c/work_bist/Tessent_BIST_Handbook/labs/bist_reference/results/summary.json"
+}

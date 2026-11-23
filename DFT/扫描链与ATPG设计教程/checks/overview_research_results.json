@@ -1,0 +1,99 @@
+{
+  "overview_circuit": [
+    {
+      "input": "1100",
+      "good": [
+        1,
+        0
+      ],
+      "faulty": [
+        0,
+        0
+      ]
+    },
+    {
+      "input": "1101",
+      "good": [
+        0,
+        1
+      ],
+      "faulty": [
+        1,
+        0
+      ]
+    }
+  ],
+  "scan_time_us": {
+    "overlap": 0.83,
+    "four_chains": 0.42999999999999994,
+    "separate": 1.2299999999999998
+  },
+  "generation_cost_break_even_chips": 1800000.0,
+  "small_coverage": {
+    "initial_fault_percent": 80.0,
+    "initial_test_percent": 88.88888888888889,
+    "final_fault_percent": 90.0,
+    "final_test_percent": 100.0
+  },
+  "decision_cost": {
+    "original_ms": 20.0,
+    "unbatched_ms": 30.0,
+    "batched_ms": 13.8
+  },
+  "mixed_loc_los_minimum_covers": [
+    [
+      "L0",
+      "S0"
+    ]
+  ],
+  "deft_table_ii_arithmetic": {
+    "reference_patterns": 1786,
+    "assisted_patterns": 1298,
+    "reduction_percent": 27.32362821948488,
+    "reference_time_s": 1285.19,
+    "assisted_time_s": 3160.39,
+    "time_ratio": 2.4590838708673424
+  },
+  "probability_update": {
+    "initial": [
+      0.4,
+      0.6
+    ],
+    "gradient": [
+      0.4,
+      -0.4
+    ],
+    "updated": [
+      0.5,
+      0.5
+    ],
+    "initial_detection_probability": 0.16,
+    "updated_detection_probability": 0.25
+  },
+  "event_simulation_counts": {
+    "dense": 10000000,
+    "active": 500000
+  },
+  "fault_accounting": {
+    "detected_initial": 920,
+    "reset_constraints": 40,
+    "blocked": 30,
+    "resource_limited": 10,
+    "total": 1000,
+    "after_reset_fix_percent": 96.0,
+    "after_excluding_reset_percent": 95.83333333333334
+  },
+  "ablation": {
+    "combined_reduction_percent": 15.0,
+    "second_step_reduction_percent": 5.555555555555555
+  },
+  "aggregation_exercise": {
+    "mean_reduction_percent": 30.0,
+    "aggregate_reduction_percent": 13.636363636363635
+  },
+  "screening_exercise": {
+    "full_minutes": 600,
+    "filtered_minutes": 130
+  },
+  "passed": true
+}

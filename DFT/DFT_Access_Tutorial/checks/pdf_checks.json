@@ -1,0 +1,771 @@
+{
+  "pdf": "DFT_Protocols_Tutorial.pdf",
+  "pages": 98,
+  "bytes": 5253294,
+  "chapters": {
+    "00": 3,
+    "01": 9,
+    "02": 16,
+    "03": 24,
+    "04": 32,
+    "05": 39,
+    "06": 47,
+    "07": 55,
+    "08": 63,
+    "09": 69,
+    "10": 78,
+    "11": 84,
+    "12": 90,
+    "90": 95
+  },
+  "content": {
+    "note_references": 127,
+    "figures": 21,
+    "tables": 87,
+    "reference_entries": 85,
+    "math": 31,
+    "code_blocks": 15
+  },
+  "text_characters": 102269,
+  "fonts": [
+    {
+      "name": "AAAAAA+DFTTutorialCJK-Bold-607e00cb339e",
+      "type": "TrueType",
+      "embedded_bytes": 46436
+    },
+    {
+      "name": "AAAAAB+DFTTutorialCJK-Bold-607e00cb339e",
+      "type": "TrueType",
+      "embedded_bytes": 60596
+    },
+    {
+      "name": "AAAAAC+DFTTutorialCJK-Bold-607e00cb339e",
+      "type": "TrueType",
+      "embedded_bytes": 16332
+    },
+    {
+      "name": "AAAAAA+DFTTutorialCJK-Regular-607e00cb339e",
+      "type": "TrueType",
+      "embedded_bytes": 46960
+    },
+    {
+      "name": "AAAAAB+DFTTutorialCJK-Regular-607e00cb339e",
+      "type": "TrueType",
+      "embedded_bytes": 58728
+    },
+    {
+      "name": "AAAAAC+DFTTutorialCJK-Regular-607e00cb339e",
+      "type": "TrueType",
+      "embedded_bytes": 62820
+    },
+    {
+      "name": "AAAAAD+DFTTutorialCJK-Regular-607e00cb339e",
+      "type": "TrueType",
+      "embedded_bytes": 34588
+    },
+    {
+      "name": "AAAAAA+DejaVuSansMono",
+      "type": "TrueType",
+      "embedded_bytes": 25896
+    }
+  ],
+  "page_bounds_violations": [],
+  "internal_links": 41,
+  "outline_entries": 145,
+  "page_details": [
+    {
+      "page": 1,
+      "words": 61,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 2,
+      "words": 650,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 3,
+      "words": 58,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 4,
+      "words": 54,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 5,
+      "words": 133,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 6,
+      "words": 111,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 7,
+      "words": 143,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 8,
+      "words": 29,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 9,
+      "words": 111,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 10,
+      "words": 88,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 11,
+      "words": 72,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 12,
+      "words": 62,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 13,
+      "words": 112,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 14,
+      "words": 164,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 15,
+      "words": 204,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 16,
+      "words": 61,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 17,
+      "words": 65,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 18,
+      "words": 130,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 19,
+      "words": 110,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 20,
+      "words": 104,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 21,
+      "words": 164,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 22,
+      "words": 152,
+      "images": 6,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 23,
+      "words": 145,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 24,
+      "words": 100,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 25,
+      "words": 60,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 26,
+      "words": 124,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 27,
+      "words": 101,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 28,
+      "words": 236,
+      "images": 3,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 29,
+      "words": 171,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 30,
+      "words": 120,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 31,
+      "words": 195,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 32,
+      "words": 63,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 33,
+      "words": 99,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 34,
+      "words": 111,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 35,
+      "words": 146,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 36,
+      "words": 148,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 37,
+      "words": 129,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 38,
+      "words": 124,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 39,
+      "words": 114,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 40,
+      "words": 53,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 41,
+      "words": 154,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 42,
+      "words": 75,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 43,
+      "words": 105,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 44,
+      "words": 121,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 45,
+      "words": 127,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 46,
+      "words": 218,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 47,
+      "words": 109,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 48,
+      "words": 54,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 49,
+      "words": 132,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 50,
+      "words": 81,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 51,
+      "words": 98,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 52,
+      "words": 42,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 53,
+      "words": 198,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 54,
+      "words": 59,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 55,
+      "words": 79,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 56,
+      "words": 41,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 57,
+      "words": 133,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 58,
+      "words": 156,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 59,
+      "words": 112,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 60,
+      "words": 103,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 61,
+      "words": 110,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 62,
+      "words": 167,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 63,
+      "words": 118,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 64,
+      "words": 158,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 65,
+      "words": 61,
+      "images": 4,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 66,
+      "words": 112,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 67,
+      "words": 94,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 68,
+      "words": 200,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 69,
+      "words": 53,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 70,
+      "words": 88,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 71,
+      "words": 95,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 72,
+      "words": 54,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 73,
+      "words": 93,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 74,
+      "words": 51,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 75,
+      "words": 73,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 76,
+      "words": 66,
+      "images": 2,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 77,
+      "words": 73,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 78,
+      "words": 72,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 79,
+      "words": 42,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 80,
+      "words": 65,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 81,
+      "words": 37,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 82,
+      "words": 41,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 83,
+      "words": 80,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 84,
+      "words": 26,
+      "images": 1,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 85,
+      "words": 80,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 86,
+      "words": 71,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 87,
+      "words": 67,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 88,
+      "words": 61,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 89,
+      "words": 98,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 90,
+      "words": 119,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 91,
+      "words": 138,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 92,
+      "words": 137,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 93,
+      "words": 106,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 94,
+      "words": 143,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 95,
+      "words": 190,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 96,
+      "words": 234,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 97,
+      "words": 204,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    },
+    {
+      "page": 98,
+      "words": 20,
+      "images": 0,
+      "width": 595.28,
+      "height": 841.89
+    }
+  ],
+  "rendered_samples": [
+    "page_001.png",
+    "page_002.png",
+    "page_004.png",
+    "page_017.png",
+    "page_022.png",
+    "page_095.png"
+  ]
+}

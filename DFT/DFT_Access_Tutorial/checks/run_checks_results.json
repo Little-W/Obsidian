@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "protocol_models",
+      "passed": true,
+      "output": "Protocol checks: 121/121 passed\nToy LBIST signatures: good=0x9, fault=0xE\nExamples written to examples/"
+    },
+    {
+      "name": "pdl_teaching_procedures",
+      "passed": true,
+      "output": "PDL teaching example check: PASS\nTcl code blocks checked: 4\nInstrument procedures executed: ConfigureAndStart, CheckCompleted\nRecorded operations: {write CTRL 0x24} apply {write CTRL 0x25} apply {read STATUS 0bXXXX1010} apply\nScope: Tcl parsing and recorded command order."
+    },
+    {
+      "name": "documents_and_figures",
+      "passed": true,
+      "output": "Document checks passed: 14 chapters, 21 figures, 85 footnotes"
+    }
+  ]
+}

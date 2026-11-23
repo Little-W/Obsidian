@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1420" viewBox="0 0 1200 1420" role="img" aria-labelledby="fig-title fig-description" version="1.1" data-layout-version="precise-ports-v2">
+  <title id="fig-title">图22 Golomb 与 FDR 的手算编码</title>
+  <desc id="fig-description">示例游程含 L 个零及后续一个 1。长度序列为 0、1、3、7、12。</desc>
+  <metadata>{"layout": "named ports + orthogonal routes", "font_policy": "editable text; no embedded fonts", "version": 2}</metadata>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#1967A4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#118575" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#D97A16" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#B84051" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#4F6278" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#738A9F" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+      <path d="M 0 0 L 14 7 L 0 14 Z" fill="#92517C" />
+    </marker>
+  </defs>
+  <g id="layer-background">
+    <rect width="1200" height="1420" fill="#FFFFFF" />
+  </g>
+  <g id="layer-shapes">
+    <rect id="golomb" x="70" y="260" width="510" height="350" rx="12" fill="#FFFFFF" stroke="#1967A4" stroke-width="2" data-kind="node" data-obstacle="true" />
+    <rect id="fdr" x="620" y="260" width="510" height="350" rx="12" fill="#FFFFFF" stroke="#118575" stroke-width="2" data-kind="node" data-obstacle="true" />
+    <polyline id="row-0" points="70,910 1130,910" fill="none" stroke="#DBE3EC" stroke-width="2" data-kind="rule" />
+    <polyline id="row-1" points="70,1045 1130,1045" fill="none" stroke="#DBE3EC" stroke-width="2" data-kind="rule" />
+    <polyline id="row-2" points="70,1180 1130,1180" fill="none" stroke="#DBE3EC" stroke-width="2" data-kind="rule" />
+  </g>
+  <g id="layer-connectors" />
+  <g id="layer-text">
+    <text id="text-0001" x="64" y="80" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="48" font-weight="700" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">图22 Golomb 与 FDR 的手算编码</text>
+    <text id="text-0002" x="64" y="145" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#4F6278" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">示例游程含 L 个零及后续一个 1。长度序列为 0、1、3、7、12。</text>
+    <text id="text-0003" x="325.0" y="308" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#1967A4" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="golomb">Golomb：m = 4</text>
+    <text id="text-0004" x="325.0" y="366" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="golomb">L = 7 = 1 × 4 + 3</text>
+    <text id="text-0005" x="325.0" y="416" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="golomb">商 q = 1；余数 r = 3</text>
+    <text id="text-0006" x="325.0" y="466" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="golomb">商码 10；余数码 11</text>
+    <text id="text-0007" x="325.0" y="516" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="golomb">连接后得到 1011，共 4 bit</text>
+    <text id="text-0008" x="875.0" y="308" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#118575" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="fdr">FDR：L = 7</text>
+    <text id="text-0009" x="875.0" y="366" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="fdr">所在组长度为 6～13</text>
+    <text id="text-0010" x="875.0" y="416" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="fdr">组前缀为 110</text>
+    <text id="text-0011" x="875.0" y="466" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="fdr">组内偏移 1 编码为 001</text>
+    <text id="text-0012" x="875.0" y="516" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#172D46" text-anchor="middle" dominant-baseline="central" data-kind="text" data-padding="20" data-owner="fdr">连接后得到 110001，共 6 bit</text>
+    <text id="text-0013" x="70" y="720" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="36" font-weight="700" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">对完整游程集合统计</text>
+    <text id="text-0014" x="80" y="825" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="700" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">原始数据</text>
+    <text id="text-0015" x="330" y="825" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="28" font-weight="400" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">1 + 2 + 4 + 8 + 13</text>
+    <text id="text-0016" x="1050" y="873" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#118575" text-anchor="end" dominant-baseline="central" data-kind="text" data-padding="12">28 bit</text>
+    <text id="text-0017" x="80" y="960" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="700" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">Golomb</text>
+    <text id="text-0018" x="330" y="960" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="28" font-weight="400" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">000 / 001 / 011 / 1011 / 111000</text>
+    <text id="text-0019" x="1050" y="1008" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#118575" text-anchor="end" dominant-baseline="central" data-kind="text" data-padding="12">19 bit</text>
+    <text id="text-0020" x="80" y="1095" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="700" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">FDR</text>
+    <text id="text-0021" x="330" y="1095" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="28" font-weight="400" fill="#172D46" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">00 / 01 / 1001 / 110001 / 110110</text>
+    <text id="text-0022" x="1050" y="1143" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="32" font-weight="400" fill="#118575" text-anchor="end" dominant-baseline="central" data-kind="text" data-padding="12">20 bit</text>
+    <text id="text-0023" x="64" y="1310" font-family="&quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Source Han Sans SC&quot;, sans-serif" font-size="30" font-weight="400" fill="#4F6278" text-anchor="start" dominant-baseline="central" data-kind="text" data-padding="12">位数统计包含游程码字；实际协议另需计算长度及控制字段。</text>
+  </g>
+  <g id="layer-junctions" />
+  <g id="review-only-overlay" pointer-events="none">
+    <rect x="57.456" y="47.056" width="732.272" height="65.50399999999999" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="67.456" y="57.056" width="712.272" height="45.504" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="55.05" y="121.05000000000001" width="849.08" height="47.989999999999995" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="65.05" y="131.05" width="829.08" height="27.99" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="182.124" y="282.952" width="286.688" height="49.232" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="192.124" y="292.952" width="266.688" height="29.232" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="209.73" y="345.41" width="231.89" height="42.379999999999995" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="219.73" y="355.41" width="211.89" height="22.38" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="188.25" y="391.9" width="273.65" height="52.37" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="198.25" y="401.9" width="253.65" height="32.37" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="186.81" y="441.9" width="276.26" height="50.33" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="196.81" y="451.9" width="256.26" height="30.33" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="140.145" y="492.2" width="370.19" height="48.41" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="150.145" y="502.2" width="350.19" height="28.41" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="774.802" y="285.004" width="201.944" height="46.964" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="784.802" y="295.004" width="181.944" height="26.964" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="732.535" y="342.05" width="284.12" height="47.81" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="742.535" y="352.05" width="264.12" height="27.81" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="777.925" y="392.05" width="193.94" height="47.81" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="787.925" y="402.05" width="173.94" height="27.81" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="717.88" y="442.02" width="313.55" height="47.9" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="727.88" y="452.02" width="293.55" height="27.9" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="673.495" y="492.2" width="403.49" height="48.41" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="683.495" y="502.2" width="383.49" height="28.41" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="61.152" y="692.684" width="341.66" height="54.416" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="71.152" y="702.684" width="321.66" height="34.416" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="70.672" y="799.96" width="146.07999999999998" height="50.208" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="80.672" y="809.96" width="126.08" height="30.208" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="322.464" y="804.752" width="221.544" height="41.251999999999995" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="332.464" y="814.752" width="201.544" height="21.252" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="957.952" y="849.688" width="101.6" height="45.888000000000005" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="967.952" y="859.688" width="81.6" height="25.888" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="71.728" y="936.624" width="141.344" height="45.984" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="81.728" y="946.624" width="121.344" height="25.984" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="321.4" y="938.408" width="406.568" height="47.244" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="331.4" y="948.408" width="386.568" height="27.244" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="959.488" y="984.688" width="100.064" height="45.888000000000005" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="969.488" y="994.688" width="80.064" height="25.888" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="72.912" y="1073.45" width="79.744" height="43.712" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="82.912" y="1083.45" width="59.744" height="23.712" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="321.4" y="1073.41" width="422.108" height="47.244" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="331.4" y="1083.41" width="402.108" height="27.244" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="957.952" y="1119.69" width="101.6" height="45.888000000000005" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="967.952" y="1129.69" width="81.6" height="25.888" fill="none" stroke="#E08617" stroke-width="1" />
+    <rect x="55.14" y="1285.99" width="809.27" height="50.239999999999995" fill="#E8951C" fill-opacity="0.035" stroke="#D47B10" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 4" />
+    <rect x="65.14" y="1295.99" width="789.27" height="30.24" fill="none" stroke="#E08617" stroke-width="1" />
+  </g>
+</svg>

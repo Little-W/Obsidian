@@ -36,7 +36,7 @@
     "reference": "**Ronga, D.; Faehn, E.; Girard, P.; Virazel, A.（2026）.** *A hardware context monitoring for testing complex dynamic SRAM faults in digital test environment.* **Microprocessors and Microsystems**, 124（Part B）, 105305. [DOI: 10.1016/j.micpro.2026.105305](https://doi.org/10.1016/j.micpro.2026.105305)；[期刊页面](https://www.sciencedirect.com/science/article/pii/S0141933126000621)。动态故障数字仿真的操作历史建模。"
   },
   "R13": {
-    "reference": "**van de Goor 等早期地址测试与关联故障研究（1996 年起）.** *March LR: a Test for Realistic Linked Faults.* [DOI: 10.1109/VTEST.1996.510868](https://doi.org/10.1109/VTEST.1996.510868)；[Delft 相关研究材料](https://repository.tudelft.nl/file/File_1b7c1fe4-459e-4d45-b50e-528eebc1f76b)。March LR、地址译码器变体以及不同长度表达的背景。"
+    "reference": "VAN DE GOOR A J, GAYDADJIEV G N, YARMOLIK V N, MIKITJUK V G. March LR: A Test for Realistic Linked Faults[C]. VTS, 1996: 272-280. DOI: [10.1109/VTEST.1996.510868](https://doi.org/10.1109/VTEST.1996.510868). [作者机构记录](https://repository.tudelft.nl/record/uuid:1b8dcadb-890c-4d4c-954f-89800b0872f4)."
   },
   "R14": {
     "reference": "**Jidin 等（2026）.** *A comprehensive review of memory BIST algorithms for SRAM static fault detection.* **Indonesian Journal of Electrical Engineering and Computer Science**, 43(2), 400–412. [DOI: 10.11591/ijeecs.v43.i2.pp400-412](https://doi.org/10.11591/ijeecs.v43.i2.pp400-412)。2026 年静态故障算法综述、March MSS 和短序列的覆盖权衡。"
@@ -57,7 +57,7 @@
     "reference": "**（2024）.** *A Novel March Test Algorithm for Testing 8T SRAM-Based IMC Architectures.* **Design, Automation and Test in Europe（DATE）**. [DOI: 10.23919/DATE58400.2024.10546583](https://doi.org/10.23919/DATE58400.2024.10546583)。存内计算故障测试。"
   },
   "R20": {
-    "reference": "**Lin, Z.-T. 等（2025 年在线发表、2026 年期刊卷期）.** *Analysis and Design of Memory Testing Algorithm for Computing-in-Memory Using MBIST.* **ACM Journal on Emerging Technologies in Computing Systems**. [DOI: 10.1145/3766540](https://doi.org/10.1145/3766540)。资料层次：文献记录。用于列出存内计算测试算法研究。"
+    "reference": "LIN Z T, et al. Analysis and Design of Memory Testing Algorithm for Computing-in-Memory Using MBIST[J]. ACM Journal on Emerging Technologies in Computing Systems, 2026, 22(2): Article 11, 1–26. DOI: [10.1145/3766540](https://doi.org/10.1145/3766540)。[出版社登记的原始摘要与出版信息](https://api.crossref.org/works/10.1145/3766540)。资料层次：出版社摘要；引用范围为算法名称、研究背景和所研究的故障类别。"
   },
   "R21": {
     "reference": "**Yuan, S. 等（2026）.** *Impact of Magnetic Coupling on Testing Contact and Interconnect Defects in STT-MRAMs.* **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems**. [DOI: 10.1109/TCAD.2026.3700944](https://doi.org/10.1109/TCAD.2026.3700944)；[代尔夫特理工大学研究信息](https://research.tudelft.nl/en/publications/impact-of-magnetic-coupling-on-testing-contact-and-interconnect-d/)。面向磁性存储器的缺陷驱动优化。"
@@ -198,7 +198,7 @@
     "reference": "YÜKSEL İ E, OLGUN A, BOSTANCI F N, et al. ColumnDisturb: Understanding Column-based Read Disturbance in Real DRAM Chips and Implications for Future Systems[C]//MICRO. 2025. [作者扩展稿 arXiv:2510.14750](https://arxiv.org/abs/2510.14750)。相关期刊文章：ColumnDisturb Vulnerability in Modern DRAM Chips[J]. IEEE Micro, 2026，在线日期 2026-07-03. DOI: [10.1109/MM.2026.3708511](https://doi.org/10.1109/MM.2026.3708511)。"
   },
   "FM17": {
-    "reference": "BAI Z, LUO H, WANG X, et al. A Unified Device-Level Physical Framework for DRAM Read Disturbance[EB/OL]. 2026-11-13. [arXiv:2611.17634](https://arxiv.org/abs/2611.17634)。预印本，引用范围为已公开摘要所述器件机制与建模方向。"
+    "reference": "BAI Z, LUO H, WANG X, et al. A Unified Device-Level Physical Framework for DRAM Read Disturbance[EB/OL]. 2026-11-13. [arXiv:2611.17634](https://arxiv.org/abs/2611.17634)。预印本，引用范围为已公开摘要所述器件机制与建模方向。\n\n---"
   },
   "FM18": {
     "reference": "CHAKRABORTY K, MAZUMDER P. New March Tests for Multiport RAM Devices[J]. Journal of Electronic Testing: Theory and Applications, 2000, 16: 389–395. [作者全文](https://web.eecs.umich.edu/~mazum/PAPERS-MAZUM/30_MarchTests.pdf)，[IBM 研究记录](https://research.ibm.com/publications/new-march-tests-for-multiport-ram-devices)。"
@@ -216,10 +216,10 @@
     "reference": "AMMOURA L, FLOTTES M L, GIRARD P, et al. A Novel March Test Algorithm for Testing 8T SRAM-Based IMC Architectures[C]//Design, Automation and Test in Europe. 2024. DOI: [10.23919/DATE58400.2024.10546583](https://doi.org/10.23919/DATE58400.2024.10546583). [会议官方全文](https://past.date-conference.com/proceedings-archive/2024/DATA/434_pdf_upload.pdf)。原文第 3 页列出 March C−8，第 5 页列出 March 8T-RPD 和 March IMC-8T。"
   },
   "FM23": {
-    "reference": "LIN Z T, et al. Analysis and Design of Memory Testing Algorithm for Computing-in-Memory Using MBIST[J]. ACM Journal on Emerging Technologies in Computing Systems, 在线发表 2025，卷期 2026. DOI: [10.1145/3766540](https://doi.org/10.1145/3766540)。资料层次：文献记录。引用范围为题名与出版信息。"
+    "reference": "LIN Z T, et al. Analysis and Design of Memory Testing Algorithm for Computing-in-Memory Using MBIST[J]. ACM Journal on Emerging Technologies in Computing Systems, 2026, 22(2): Article 11, 1–26. DOI: [10.1145/3766540](https://doi.org/10.1145/3766540)。[出版社登记的原始摘要与出版信息](https://api.crossref.org/works/10.1145/3766540)。资料层次：出版社摘要；引用范围为算法名称、研究背景和所研究的故障类别。"
   },
   "FM24": {
-    "reference": "IEEE. IEEE Std 1838-2019: Test Access Architecture for Three-Dimensional Stacked Integrated Circuits[S]. [官方范围说明](https://standards.ieee.org/ieee/1838/5073/)。IEEE. IEEE Std 1687-2014: Access and Control of Instrumentation Embedded within a Semiconductor Device[S]. [官方范围说明](https://standards.ieee.org/standard/1687-2014.html)。"
+    "reference": "IEEE. IEEE Std 1838-2019: Test Access Architecture for Three-Dimensional Stacked Integrated Circuits[S]. [官方范围说明](https://standards.ieee.org/ieee/1838/5073/)。IEEE. IEEE Std 1687-2014: Access and Control of Instrumentation Embedded within a Semiconductor Device[S]. [官方范围说明](https://standards.ieee.org/standard/1687-2014.html)。\n\n---"
   },
   "MS01": {
     "reference": "HAMDIOUI S, VAN DE GOOR A J, RODGERS M. March SS: A Test for All Static Simple RAM Faults[C]. MTDT, 2002: 95-100. DOI: [10.1109/MTDT.2002.1029769](https://doi.org/10.1109/MTDT.2002.1029769). [作者论文全文](https://citeseerx.ist.psu.edu/document?doi=077e15535387cef36b362fbb57a1fc45f34abc18&repid=rep1&type=pdf)."
@@ -268,5 +268,50 @@
   },
   "SG06": {
     "reference": "ZHU R, WANG H, GUO C, et al. Learn to Generate Complementary March Tests[J]. IEEE Transactions on Very Large Scale Integration Systems, 2026, 34(9): 3034–3038. DOI: [10.1109/TVLSI.2026.3699930](https://doi.org/10.1109/TVLSI.2026.3699930). [出版记录](https://ieeexplore.ieee.org/document/11558135/)，[作者论文目录](https://tommyguoct.github.io/Research.html). 本章方法、参数与序列依据论文第 II–IV 节及表 I。"
+  },
+  "BG03_Goor": {
+    "reference": "VAN DE GOOR A J. Using March Tests to Test SRAMs[J]. IEEE Design & Test of Computers, 1993, 10(1): 8–14. DOI: [10.1109/54.199799](https://doi.org/10.1109/54.199799). [作者所在大学保存的论文](https://repository.tudelft.nl/record/uuid%3Afcfc792d-e8cf-4c0f-ab07-0c064f328eca)。用于 MATS+、March C−、March B 的目标故障及地址、读取条件。"
+  },
+  "BG03_Textbook": {
+    "reference": "WANG L T, WU C W, WEN X, eds. VLSI Test Principles and Architectures: Design for Testability[M]. Morgan Kaufmann, 2006. Chapter 8, Memory Testing and Built-In Self-Test, §§8.2.4–8.2.5, pp. 468–472. ISBN: 978-0-12-370597-6. [大学课程提供的教材](https://lniv.fe.uni-lj.si/courses/pev/TestPrinciples.pdf)。用于经典算法形式、March X 的目标故障及位导向和字导向分析条件。"
+  },
+  "BG03_Mentor": {
+    "reference": "MENTOR GRAPHICS. ASIC/IC Design-for-Test Process Guide, V8.6_1[M]. December 1997, Chapter 5, pp. 5-13–5-15. [厂商手册存档](https://device.report/m/1a54ffea1193ae78692892fa6a70a8899bda33b90f0eb22fea97f9b72bba0a85)。用于 March C、March C−/March1、March C+/March2 的设计关系和附加读取目的。"
+  },
+  "BG03_Diagnosis": {
+    "reference": "MASNITA M I, ZUHA W H W, SIDEK R M, et al. March-based SRAM Diagnostic Algorithm for Distinguishing Stuck-At and Transition Faults[J]. IEICE Electronics Express, 2009, 6(15): 1091–1097. DOI: [10.1587/elex.6.1091](https://doi.org/10.1587/elex.6.1091). [出版方论文](https://www.jstage.jst.go.jp/article/elex/6/15/6_15_1091/_pdf/-char/en)。§4.1 分析 MATS++ 的 SAF/TF 检测；§5.2 讨论八元素 March CL 的诊断背景，并引用 Vardanian 与 Zorian 的 2002 年故障定位研究。"
+  },
+  "BG04_SR": {
+    "reference": "HAMDIOUI S, VAN DE GOOR A J. An Experimental Analysis of Spot Defects in SRAMs: Realistic Fault Models and Tests[C]. ATS, 2000: 131-138. DOI: [10.1109/ATS.2000.893615](https://doi.org/10.1109/ATS.2000.893615). [作者上传全文](https://www.researchgate.net/publication/3882263_An_experimental_analysis_of_spot_defects_in_SRAMs_Realistic_fault_models_and_tests). 原文第 5 节提出 March SR，并说明 simple 现实故障目标。"
+  },
+  "BG04_AB2005": {
+    "reference": "BENSO A, BOSIO A, DI CARLO S, DI NATALE G, PRINETTO P. March AB, March AB1: New March Tests for Unlinked Dynamic Memory Faults[C]. ITC, 2005: 834-841. DOI: [10.1109/TEST.2005.1584047](https://doi.org/10.1109/TEST.2005.1584047). [作者机构全文](https://iris.polito.it/bitstream/11583/1499950/1/2005-ITC-MarchAB.pdf). 原文图 1、2 与第 2、4 节分别给出序列、两操作动态故障集合和检测条件。"
+  },
+  "BG04_AZ12": {
+    "reference": "JIDIN A Z, HUSSIN R, LEE W F, et al. Generation of New Low-Complexity March Algorithms for Optimum Faults Detection in SRAM[J]. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 2023, 42(8): 2738-2751. DOI: [10.1109/TCAD.2022.3229281](https://doi.org/10.1109/TCAD.2022.3229281). [作者机构记录与摘要](https://eprints.utem.edu.my/id/eprint/27493/). 提出 13N 的 AZ1 与 14N 的 AZ2；本文背景说明使用作者机构摘要，执行形式另参见所列 AZ 与 AZ2 全文。"
+  },
+  "BG04_RAW": {
+    "reference": "HAMDIOUI S, AL-ARS Z, VAN DE GOOR A J, RODGERS M. Dynamic Faults in Random-Access-Memories: Concept, Fault Models and Tests[J]. Journal of Electronic Testing, 2003, 19(2): 195-205. DOI: [10.1023/A:1022802010738](https://doi.org/10.1023/A:1022802010738). [作者上传全文](https://www.researchgate.net/publication/220648796_Dynamic_Faults_in_Random-Access-Memories_Concept_Fault_Models_and_Tests). 第 6 节给出 RAW1、RAW，目标为该文定义的写后读动态故障集合。"
+  },
+  "BG05_AB1": {
+    "reference": "BENSO A, BOSIO A, DI CARLO S, DI NATALE G, PRINETTO P. March AB, March AB1: New March Tests for Unlinked Dynamic Memory Faults[C]//IEEE International Test Conference. 2005: 834–841. DOI: [10.1109/TEST.2005.1584047](https://doi.org/10.1109/TEST.2005.1584047). [作者机构记录](https://iris.polito.it/handle/11583/1499950)，[作者稿](https://iris.polito.it/retrieve/handle/11583/1499950/47086)。第 2–4 节说明两操作动态模型、AB1 的 `11N` 目标集合及检测条件。"
+  },
+  "BG11_MULTI": {
+    "reference": "CHAKRABORTY K, MAZUMDER P. *New March Tests for Multiport RAM Devices*. Journal of Electronic Testing, 2000, 16: 389–395。[作者公开全文](https://web.eecs.umich.edu/~mazum/PAPERS-MAZUM/30_MarchTests.pdf)。引用第1至5节的故障定义、读取保护与M1、M2、M3设计目标；沿用本章FM18。"
+  },
+  "BG11_FRAM": {
+    "reference": "TEXAS INSTRUMENTS. *MSP430 FRAM Quality and Reliability*, SLAA526A，2014修订。[官方技术文档](https://www.ti.com/lit/an/slaa526a/slaa526a.pdf)。引用第1.3节的感测与写回说明；沿用本章FM19的器件范围。"
+  },
+  "BG11_RD": {
+    "reference": "BISHNOI R, EBRAHIMI M, OBORIL F, TAHOORI M B. *Read Disturb Fault Detection in STT-MRAM*. ITC, 2014. DOI: [10.1109/TEST.2014.7035342](https://doi.org/10.1109/TEST.2014.7035342)。[IEEE原始摘要](https://ieeexplore.ieee.org/document/7035342/)。用于说明读取可能引起位翻转及论文的电流感测方向；本章重复读取模板按明确的数字故障模型构造。"
+  },
+  "BG11_C8": {
+    "reference": "TSAI T L, LI J F, HSU C L, SUN C T. *Testing of In-Memory-Computing 8T SRAMs*. DFT, 2019. DOI: [10.1109/DFT.2019.8875487](https://doi.org/10.1109/DFT.2019.8875487)。[作者机构记录与摘要](https://scholars.ncu.edu.tw/en/publications/testing-of-in-memory-computing-8t-srams/)。用于核实March C−8的作者、发表信息和存储／计算两种模式的测试目标；操作排列同时依据本章FM22公开全文第III节。"
+  },
+  "BG11_IMCDEF": {
+    "reference": "AMMOURA L, FLOTTES M L, GIRARD P, NOEL J P, VIRAZEL A. *Analysis of Resistive Defects on a Foundry 8T SRAM-Based IMC Architecture*. Microelectronics Reliability, 2023, 147: 115029. DOI: [10.1016/j.microrel.2023.115029](https://doi.org/10.1016/j.microrel.2023.115029)。[出版方摘要](https://www.sciencedirect.com/science/article/abs/pii/S0026271423001294)。用于说明8T读端口的电阻性开路、短路分析背景。"
+  },
+  "BG11_CC": {
+    "reference": "LIN Z T, LI S Y, ZHANG Q M, et al. *Analysis and Design of Memory Testing Algorithm for Computing-in-Memory Using MBIST*. ACM Journal on Emerging Technologies in Computing Systems, 2026, 22(2): Article 11, 1–26. DOI: [10.1145/3766540](https://doi.org/10.1145/3766540)。[ACM提交至Crossref的原始摘要](https://api.crossref.org/works/10.1145/3766540)。摘要说明March CC把计算操作加入读写序列，并研究六类单单元故障与九类双单元故障；沿用本章FM23。"
   }
 }

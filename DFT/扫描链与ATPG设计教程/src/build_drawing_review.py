@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Build an offline drawing inspection page with switchable geometry overlays.
-Run generate_figures.py and validate_precise_figures.py first.
+Run both figure generators and validate_figures.py first.
 The overlays are separate review assets, never substituted into the handbook.
 """
 from pathlib import Path
@@ -22,7 +22,7 @@ def main():
         original.getroot().append(g)
         for t in v['texts']:
             x,y,w,h=t['box']
-            # Orange: exact getBBox. Pale wider area: 10px text exclusion.
+            # Orange: rendered glyph bounds. Pale area: 10px text exclusion.
             g.append(tag('rect',{'x':x-10,'y':y-10,'width':w+20,'height':h+20,'fill':'#E8951C','fill-opacity':.035,
                       'stroke':'#D47B10','stroke-opacity':.5,'stroke-width':.8,'stroke-dasharray':'4 4'}))
             g.append(tag('rect',{'x':x,'y':y,'width':w,'height':h,'fill':'none','stroke':'#E08617','stroke-width':1}))
@@ -44,13 +44,13 @@ def main():
 <div class="toolbar"><button id="toggle" type="button" aria-pressed="false">显示连接点与文字避让区域</button></div><main><header><h1>扫描链与 ATPG 插图精确几何检查</h1>
 <p><a href="阅读入口.html">返回文档阅读入口</a> · <a href="checks/precise_geometry_validation.json">机器可读检查结果</a></p>
 <p>''' + f'{report["figures"]} 张图、{report["text_objects"]} 个文字对象、{report["connectors"]} 条连接（其中 {report["arrowheads"]} 条带箭头）。当前检查问题数：{report["issue_count"]}。' + '''</p>
-<p>橙色实框是浏览器实际测量的文字矩形；橙色虚框是向外扩展 10 像素的文字避让区域；青色圆圈是连线起止位置。检查图与正文插图分开保存，不会把辅助框带入正文。</p>
+<p>橙色实框是Inkscape 实际测量的文字矩形；橙色虚框是向外扩展 10 像素的文字避让区域；青色圆圈是连线起止位置。检查图与正文插图分开保存，不会把辅助框带入正文。</p>
 <p>几何检查包括端点、进入方向、文字和边框、箭头尖端、路径穿过模块，以及没有明确连接点的交叉。当前字体环境为 Noto Sans CJK SC。换用其他字体或修改文字以后，应重新检查；没有附带字体文件。</p><nav>'''+''.join(f'<a href="#figure-{n}">图 {n:02d}</a>' for n,_ in sorted(figs))+'''</nav></header>'''+''.join(t for _,t in sorted(figs))+'''
 </main><script>let debug=false;document.getElementById('toggle').addEventListener('click',()=>{debug=!debug;document.querySelectorAll('img[data-normal]').forEach(i=>i.src=debug?i.dataset.debug:i.dataset.normal);const b=document.getElementById('toggle');b.textContent=debug?'隐藏辅助检查区域':'显示连接点与文字避让区域';b.setAttribute('aria-pressed',String(debug));});</script></body></html>'''
     (ROOT/'精确绘图检查.html').write_text(doc,encoding='utf-8')
     (ROOT/'checks/connector_map.json').write_text(json.dumps(edges,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     lines=['# 精确绘图检查记录','',f'共 {report["figures"]} 张图，{report["text_objects"]} 个文字对象，{report["connectors"]} 条连接（{report["arrowheads"]} 条带箭头）。问题数：{report["issue_count"]}。','',
-           '使用 Chromium 的 SVG getBBox 测量当前字体文字，不使用 OCR。文字与连接线、箭头尖端至少保留 10 像素；普通边框与文字至少保留 6 像素，小型数据矩阵的单个数字采用 4 像素检查范围。卡片内部文字通常另设 20 像素内边距。','',
+           '使用 Inkscape 测量当前字体的 SVG 文字范围。文字与连接线、箭头尖端至少保留 10 像素；普通边框与文字至少保留 6 像素，小型数据矩阵的单个数字采用 4 像素检查范围。卡片内部文字通常另设 20 像素内边距。','',
            '节点连接点从矩形位置和边计算，箭头尖端与标记参考坐标重合。所有连接采用水平或垂直线段；分支与合并只允许在明确标记的连接点相交。','',
            '| 文件 | 文字对象 | 连接 | 箭头 | 问题 |','|---|---:|---:|---:|---:|']
     for r in report['results']:lines.append(f'| `{r["file"]}` | {r["text_objects"]} | {r["connectors"]} | {r["arrowheads"]} | {len(r["issues"])} |')

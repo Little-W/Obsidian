@@ -1,0 +1,11 @@
+cycle,state_before,tms,tdi,tdo,state_after,instruction
+7,Run-Test/Idle,1,0,,Select-DR-Scan,1
+8,Select-DR-Scan,1,0,,Select-IR-Scan,1
+9,Select-IR-Scan,0,0,,Capture-IR,1
+10,Capture-IR,0,0,,Shift-IR,1
+11,Shift-IR,0,0,1,Shift-IR,1
+12,Shift-IR,0,1,0,Shift-IR,1
+13,Shift-IR,0,0,0,Shift-IR,1
+14,Shift-IR,1,1,0,Exit1-IR,1
+15,Exit1-IR,1,0,,Update-IR,10
+16,Update-IR,0,0,,Run-Test/Idle,10

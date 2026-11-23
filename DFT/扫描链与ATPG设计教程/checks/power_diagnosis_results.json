@@ -1,0 +1,363 @@
+{
+  "scan_fill": {
+    "1000": {
+      "count": 5,
+      "steps": [
+        {
+          "cycle": 1,
+          "input": 0,
+          "before": "0110",
+          "after": "0011",
+          "transitions": 2
+        },
+        {
+          "cycle": 2,
+          "input": 0,
+          "before": "0011",
+          "after": "0001",
+          "transitions": 1
+        },
+        {
+          "cycle": 3,
+          "input": 0,
+          "before": "0001",
+          "after": "0000",
+          "transitions": 1
+        },
+        {
+          "cycle": 4,
+          "input": 1,
+          "before": "0000",
+          "after": "1000",
+          "transitions": 1
+        }
+      ]
+    },
+    "1001": {
+      "count": 12,
+      "steps": [
+        {
+          "cycle": 1,
+          "input": 1,
+          "before": "0110",
+          "after": "1011",
+          "transitions": 3
+        },
+        {
+          "cycle": 2,
+          "input": 0,
+          "before": "1011",
+          "after": "0101",
+          "transitions": 3
+        },
+        {
+          "cycle": 3,
+          "input": 0,
+          "before": "0101",
+          "after": "0010",
+          "transitions": 3
+        },
+        {
+          "cycle": 4,
+          "input": 1,
+          "before": "0010",
+          "after": "1001",
+          "transitions": 3
+        }
+      ]
+    },
+    "1100": {
+      "count": 6,
+      "steps": [
+        {
+          "cycle": 1,
+          "input": 0,
+          "before": "0110",
+          "after": "0011",
+          "transitions": 2
+        },
+        {
+          "cycle": 2,
+          "input": 0,
+          "before": "0011",
+          "after": "0001",
+          "transitions": 1
+        },
+        {
+          "cycle": 3,
+          "input": 1,
+          "before": "0001",
+          "after": "1000",
+          "transitions": 2
+        },
+        {
+          "cycle": 4,
+          "input": 1,
+          "before": "1000",
+          "after": "1100",
+          "transitions": 1
+        }
+      ]
+    },
+    "1101": {
+      "count": 13,
+      "steps": [
+        {
+          "cycle": 1,
+          "input": 1,
+          "before": "0110",
+          "after": "1011",
+          "transitions": 3
+        },
+        {
+          "cycle": 2,
+          "input": 0,
+          "before": "1011",
+          "after": "0101",
+          "transitions": 3
+        },
+        {
+          "cycle": 3,
+          "input": 1,
+          "before": "0101",
+          "after": "1010",
+          "transitions": 4
+        },
+        {
+          "cycle": 4,
+          "input": 1,
+          "before": "1010",
+          "after": "1101",
+          "transitions": 3
+        }
+      ]
+    }
+  },
+  "dynamic_programming": {
+    "minimum": 5,
+    "target": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "stages": [
+      {
+        "0": 0,
+        "1": 4
+      },
+      {
+        "0": 0
+      },
+      {
+        "0": 0,
+        "1": 2
+      },
+      {
+        "1": 1
+      }
+    ],
+    "exhaustive_cases": 9330
+  },
+  "power_example": {
+    "dynamic_power_mW": 4.800000000000001,
+    "resistive_droop_mV": 41.99999999999999,
+    "inductive_droop_mV": 20.0
+  },
+  "schedule": {
+    "optimal_duration": 10,
+    "example_starts": {
+      "A": 0,
+      "B": 6,
+      "C": 0
+    },
+    "sequential_duration": 13,
+    "stagger_power": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      6,
+      5
+    ]
+  },
+  "lbist": {
+    "single_fault_probability": 0.0009765625,
+    "patterns_for_99_percent": 4714
+  },
+  "test_points": {
+    "functional_checks": 12,
+    "greedy": [
+      {
+        "selected": "A",
+        "newly_detectable": 4,
+        "covered": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "remaining_budget": 2
+      },
+      {
+        "selected": "C",
+        "newly_detectable": 2,
+        "covered": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "remaining_budget": 1
+      },
+      {
+        "selected": "D",
+        "newly_detectable": 2,
+        "covered": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "remaining_budget": 0
+      }
+    ],
+    "shift_cycles_before": 101000,
+    "shift_cycles_after": 87720,
+    "shift_reduction_percent": 13.14851485148515
+  },
+  "diagnosis": {
+    "dictionary": {
+      "f1": [
+        "10",
+        "00",
+        "01"
+      ],
+      "f2": [
+        "10",
+        "01",
+        "10"
+      ],
+      "f3": [
+        "00",
+        "10",
+        "01"
+      ],
+      "f4": [
+        "00",
+        "11",
+        "10"
+      ]
+    },
+    "tests": [
+      {
+        "test": "t1",
+        "information_bits": 1.0,
+        "nonuniform_information_bits": 0.8112781244591328,
+        "groups": {
+          "10": [
+            "f1",
+            "f2"
+          ],
+          "00": [
+            "f3",
+            "f4"
+          ]
+        },
+        "detected_faults": 2
+      },
+      {
+        "test": "t2",
+        "information_bits": 2.0,
+        "nonuniform_information_bits": 1.75,
+        "groups": {
+          "00": [
+            "f1"
+          ],
+          "01": [
+            "f2"
+          ],
+          "10": [
+            "f3"
+          ],
+          "11": [
+            "f4"
+          ]
+        },
+        "detected_faults": 3
+      },
+      {
+        "test": "t3",
+        "information_bits": 1.0,
+        "nonuniform_information_bits": 0.954434002924965,
+        "groups": {
+          "01": [
+            "f1",
+            "f3"
+          ],
+          "10": [
+            "f2",
+            "f4"
+          ]
+        },
+        "detected_faults": 4
+      }
+    ],
+    "prior_entropy": 1.75,
+    "scan_output": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compactor": {
+      "000": "00",
+      "001": "01",
+      "010": "11",
+      "011": "10",
+      "100": "10",
+      "101": "11",
+      "110": "01",
+      "111": "00"
+    },
+    "likelihood_ratio": 6859
+  },
+  "report_examples": {
+    "initial": {
+      "fault_coverage_percent": 96.5,
+      "test_coverage_percent": 97.47474747474747
+    },
+    "current": {
+      "fault_coverage_percent": 97.7,
+      "test_coverage_percent": 98.68686868686869
+    }
+  },
+  "execution_time": {
+    "shift_cycles": 3264,
+    "total_us": 79.68
+  },
+  "exercises": {
+    "activity_0000_to_1111": 4,
+    "bandwidth_two_schedule_duration": 13,
+    "online_test_occupancy_percent": 0.5,
+    "four_candidates_split_3_1_bits": 0.8112781244591328,
+    "chain_position_from_sample_two": 5,
+    "coverage_exercise": {
+      "fault_coverage_percent": 95.0,
+      "test_coverage_percent": 95.95959595959596
+    },
+    "forty_vector_execution_us": 66.0
+  },
+  "status": "passed"
+}

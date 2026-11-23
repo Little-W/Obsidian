@@ -1,0 +1,185 @@
+[
+  {
+    "id": "R01",
+    "title": "Survey of Test Vector Compression Techniques",
+    "authors": [
+      "Nur A. Touba"
+    ],
+    "year": 2006,
+    "venue": "IEEE Design & Test of Computers, 23(4):294–303",
+    "url": "https://users.ece.utexas.edu/~touba/research/dt06.pdf",
+    "doi": "10.1109/MDT.2006.105",
+    "material": "作者公开全文",
+    "status": "",
+    "summary": "编码型压缩、线性解压缩及广播扫描的分类与设计取舍。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R02",
+    "title": "Embedded Deterministic Test",
+    "authors": [
+      "Janusz Rajski",
+      "Jerzy Tyszer",
+      "Mark Kassab",
+      "Nilanjan Mukherjee"
+    ],
+    "year": 2004,
+    "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 23(5):776–792",
+    "url": "https://ieee-ceda.org/media/embedded-deterministic-test",
+    "doi": "10.1109/TCAD.2004.826558",
+    "material": "IEEE CEDA 原始论文记录与摘要",
+    "status": "",
+    "summary": "嵌入式确定性测试和连续流线性解压缩的设计背景。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R03",
+    "title": "System-on-a-Chip Test-Data Compression and Decompression Architectures Based on Golomb Codes",
+    "authors": [
+      "Anshuman Chandra",
+      "Krishnendu Chakrabarty"
+    ],
+    "year": 2001,
+    "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 20(3):355–368",
+    "url": "https://asu.elsevierpure.com/en/publications/system-on-a-chip-test-data-compression-and-decompression-architec/",
+    "doi": "10.1109/43.913754",
+    "material": "作者机构出版记录与摘要",
+    "status": "",
+    "summary": "基于 Golomb 码的测试数据压缩和硬件解压缩。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R04",
+    "title": "Test Data Compression and Test Resource Partitioning for System-on-a-Chip Using Frequency-Directed Run-Length (FDR) Codes",
+    "authors": [
+      "Anshuman Chandra",
+      "Krishnendu Chakrabarty"
+    ],
+    "year": 2003,
+    "venue": "IEEE Transactions on Computers, 52(8):1076–1088",
+    "url": "https://asu.elsevierpure.com/en/publications/test-data-compression-and-test-resource-partitioning-for-system-o/",
+    "doi": "10.1109/TC.2003.1223641",
+    "material": "作者机构出版记录与摘要",
+    "status": "",
+    "summary": "按游程分组的 FDR 编码及测试资源分配。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R05",
+    "title": "An Efficient Test Vector Compression Scheme Using Selective Huffman Coding",
+    "authors": [
+      "Abhijit Jas",
+      "Jayabrata Ghosh-Dastidar",
+      "Mom-Eng Ng",
+      "Nur A. Touba"
+    ],
+    "year": 2003,
+    "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 22(6):797–806",
+    "url": "https://users.ece.utexas.edu/~touba/research/tcad03.pdf",
+    "doi": "10.1109/TCAD.2003.811452",
+    "material": "作者公开全文",
+    "status": "",
+    "summary": "只对部分高频数据块使用 Huffman 码，控制解码硬件规模。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R06",
+    "title": "Test Data Compression Using Dictionaries with Selective Entries and Fixed-Length Indices",
+    "authors": [
+      "Lei Li",
+      "Krishnendu Chakrabarty",
+      "Nur A. Touba"
+    ],
+    "year": 2003,
+    "venue": "ACM Transactions on Design Automation of Electronic Systems, 8(4):470–490",
+    "url": "https://users.ece.utexas.edu/~touba/research/todaes03.pdf",
+    "doi": "10.1145/944027.944032",
+    "material": "作者公开全文",
+    "status": "",
+    "summary": "选择字典条目并使用定长索引压缩测试数据。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R07",
+    "title": "Compression-Aware ATPG",
+    "authors": [
+      "Xing Wang",
+      "Zezhong Wang",
+      "Naixing Wang",
+      "Weiwei Zhang",
+      "Yu Huang"
+    ],
+    "year": 2022,
+    "venue": "IEEE International Test Conference:108–117",
+    "url": "https://ieeexplore.ieee.org/abstract/document/9983878",
+    "doi": "10.1109/ITC50671.2022.00018",
+    "material": "IEEE 正式摘要",
+    "status": "",
+    "summary": "在测试生成过程中同时考虑线性解压缩带来的输入关系。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R08",
+    "title": "A test data compression method based on sliding-window encoding and matching length reuse",
+    "authors": [
+      "Yuanfa Ji",
+      "Haihui Zhang",
+      "Xiyan Sun",
+      "Furong Jiang",
+      "Qiang Fu"
+    ],
+    "year": 2026,
+    "venue": "Integration, 108:102663, May 2026",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0167926026000180",
+    "doi": "10.1016/j.vlsi.2026.102663",
+    "material": "出版者摘要",
+    "status": "",
+    "summary": "结合未知位处理、滑动窗口编码与匹配长度复用，减少测试数据。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R09",
+    "title": "Reconfigurable LFSR Self-Testing for 3-D Stacked Integrated Circuit",
+    "authors": [],
+    "year": 2026,
+    "venue": "IEEE Transactions on Components, Packaging and Manufacturing Technology, 16(10):2257–2269",
+    "url": "https://xplorestaging.ieee.org/document/11664164/",
+    "doi": "10.1109/TCPMT.2026.3726181",
+    "material": "IEEE 正式摘要",
+    "status": "在线发表：2026-08-24；期次：2026-10",
+    "summary": "在堆叠前后复用并重构各层 LFSR，使测试生成结构适应不同组装阶段。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R10",
+    "title": "Partitioned Test Compaction for Mixed Launch-on-Capture and Launch-on-Shift Test Sets",
+    "authors": [
+      "Irith Pomeranz"
+    ],
+    "year": 2026,
+    "venue": "IEEE Access, 14:140605–140615",
+    "url": "https://ieeexplore.ieee.org/abstract/document/11683748/",
+    "doi": "10.1109/ACCESS.2026.3732257",
+    "material": "IEEE 正式摘要",
+    "status": "发表日期：2026-09-08",
+    "summary": "根据给定混合测试集合的检测关系划分故障，分别缩减 LOC 与 LOS 子集，再检查共同可检测部分。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "R11",
+    "title": "A hybrid bitmask–dictionary approach for efficient test data compression in VLSI systems",
+    "authors": [
+      "V. Karthikeyan",
+      "K. Subbulakshmi",
+      "Y. Palin Visu"
+    ],
+    "year": 2026,
+    "venue": "Integration, 110:102774, September 2026",
+    "url": "https://www.sciencedirect.com/science/article/pii/S016792602600129X",
+    "doi": "10.1016/j.vlsi.2026.102774",
+    "material": "出版者摘要与方法简介",
+    "status": "",
+    "summary": "通过字典匹配和位掩码表达相近测试块，结合自适应掩码与动态字典生成。",
+    "accessed": "2026-11-19"
+  }
+]

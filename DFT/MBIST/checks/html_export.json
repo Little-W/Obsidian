@@ -11,8 +11,8 @@
     {
       "source": "01_存储器接口与测试控制器.md",
       "html": "html/01_存储器接口与测试控制器.html",
-      "source_sha256": "e8ffc5652af86f4f8164e2dbc49c190cbf21e21924e56d692734c529055e6b0f",
-      "html_sha256": "fc23822d4eb66b0401bb9f3447cb5373d1bc2c874e5bc9b2e5eb81fd0a3ec79b",
+      "source_sha256": "c985d19816336624f0064cbcec66b2e472476d098d199187c0748b3d2364ad5d",
+      "html_sha256": "bd9f2c3e27811be2cd53816a03c44eebcccccc678d76f663682935730c27c617",
       "math_count": 13
     },
     {
@@ -25,22 +25,22 @@
     {
       "source": "03_March基础与经典算法.md",
       "html": "html/03_March基础与经典算法.html",
-      "source_sha256": "a88b60cbbbc7bc103fc69fd88be69a3c25ff0cef7b3438c76c1b73714778d1c0",
-      "html_sha256": "e23c094e6663328849c1fc9bfd9711fa3fe45e543af1fb57bcd8d1e20fb24363",
-      "math_count": 19
+      "source_sha256": "96ddd2b0fde3f1c33b7623f6e8cf7a8e843528b3eb1f225d903fcfd8fe24cbd8",
+      "html_sha256": "2059c7f24104a0cfc01f3aa29f53dfbe26d3ae0d71ccb2888c28d46cf0c74848",
+      "math_count": 27
     },
     {
       "source": "04_增强March与复杂故障测试.md",
       "html": "html/04_增强March与复杂故障测试.html",
-      "source_sha256": "2dd6f3a3ff8c6bf9a9f0a52cb2f3bb750966d394b822f18158012c4c550217f8",
-      "html_sha256": "9a3902cf4abfafb1675988abbb8955ddc6e7c8f3f9535971df286ca159157dc9",
+      "source_sha256": "0e8b70bd8e6c662542abefae93b8c3d0583f523da6c73c1ed5f3966f7711c3fe",
+      "html_sha256": "9374d1cc8bd2d787b73ea231acda16931574240978901c63e55edf66f091a4c2",
       "math_count": 6
     },
     {
       "source": "05_测试算法生成与选择.md",
       "html": "html/05_测试算法生成与选择.html",
-      "source_sha256": "37a9d1e57ad5ff1b54ac8f3bef0e1d0cdaf7fe42074ff5ce4af6fd7de224625b",
-      "html_sha256": "80746578ef1aea7515b31a0641c94fd5154d139aacc05912a956a50d920147c7",
+      "source_sha256": "fd0e604c0a51b2cfb4f870d626bfcc201e74b56e22ff216576c86e1a70833f60",
+      "html_sha256": "652af0ac461f6d90503a2db1bd46b96124bb98e0cd4292df820020856a4eeb5a",
       "math_count": 115
     },
     {
@@ -60,8 +60,8 @@
     {
       "source": "08_自适应与运行期间测试.md",
       "html": "html/08_自适应与运行期间测试.html",
-      "source_sha256": "42064011904ab155c6cf8ecf2e57f31d7885324852e07120e79beefa16d0c68e",
-      "html_sha256": "9bce329f9aa92d3abcbd20fd150e9c96d392a2727e8d629124a260d5e0796461",
+      "source_sha256": "f8feac6c7224fcd1a1c89ca3a4cb59ae3cd71d9887462187cee28561a8b833ba",
+      "html_sha256": "955189821402f29c9b8bc978813221ad3c14ec745369792d25062e3c7f80bb2d",
       "math_count": 58
     },
     {
@@ -81,8 +81,8 @@
     {
       "source": "11_多端口与新型存储器扩展.md",
       "html": "html/11_多端口与新型存储器扩展.html",
-      "source_sha256": "453b6e516867df01e29c9d1519fbf72d545579548caae71cfd659f38c0b6c9cc",
-      "html_sha256": "785b579510e8349652d2d22926f59d36bcd2196c0c011fbe0f4ec0d9968ba376",
+      "source_sha256": "f08d033a7bdc317b987f730b0a03578181a29f0f72e1d9368be416c9e64472ff",
+      "html_sha256": "0d9e94a65b4c504a99b091018f316a9365dc33f4d9485e15a6894a3af5af2ff6",
       "math_count": 46
     },
     {
@@ -102,25 +102,25 @@
     {
       "source": "14_故障模型与测试序列索引.md",
       "html": "html/14_故障模型与测试序列索引.html",
-      "source_sha256": "e93b57f1acb0591b6cbb26fa07aba3af12f96b1d3ab8d57739e8b33e35989996",
-      "html_sha256": "ad640fe34a16c2e1dfeecaa9437c5bd18b270acf9cb2361c9efec2cab8b2f950",
+      "source_sha256": "1c22ed0cb44109b60597476c5fa1d13d56259c842fd01d1714f6d43faa6992a2",
+      "html_sha256": "df15c0b2622e44932fa54db187be525cceaa0febd9939f3452c5974172bcc6fe",
       "math_count": 0
     },
     {
       "source": "90_参考文献与研究进展索引.md",
       "html": "html/90_参考文献与研究进展索引.html",
-      "source_sha256": "b572467eacd6916b25f6652b4a18da3f963d18f05b9034b12b11895f3813314d",
-      "html_sha256": "46eec16f7d62606ee938ce831c72351ef7f93bbf583e76b80d67c23eb9f2ab75",
+      "source_sha256": "629841dd56ec73c818f06ec4d3699877612c7df6c1d45ed43104379786082836",
+      "html_sha256": "fd23d90bc700613333cf38ad13252531b3a5b968445c8409297fae09e4bed692",
       "math_count": 0
     },
     {
       "source": "README.md",
       "html": "html/README.html",
-      "source_sha256": "c06f6e0288b82525bb03bb8dc69b62b4e470f0d595057b3562849eb8224503b4",
-      "html_sha256": "69f7a29225cd218cce69a1d93d772759b95ac3720bd13e9a12506ae274598452",
+      "source_sha256": "56b9aafacc1b87c62c9d670560a18b20701c6ab5012d992f8d6ff3ada6124265",
+      "html_sha256": "2a1710af61bf1bd74eb07b4dd8ea20e56f76f3d9c7c94eeca15923d17d85f198",
       "math_count": 0
     }
   ],
-  "unique_rendered_math": 405,
-  "total_math": 527
+  "unique_rendered_math": 407,
+  "total_math": 535
 }

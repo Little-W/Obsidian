@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-labelledby="title desc"><title id="title">DFT中的测试访问与执行</title><desc id="desc">从芯片入口到内核封装和仪器网络，再到实际测试资源</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="900" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">DFT中的测试访问与执行</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">从芯片入口到内核封装和仪器网络，再到实际测试资源</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="55" y="330" width="200" height="140" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="155.0" y="391.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">外部测试设备</text>
+<text x="155.0" y="427.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">ATE / 调试器</text>
+<rect x="320" y="330" width="220" height="140" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="430.0" y="391.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">IEEE 1149.1</text>
+<text x="430.0" y="427.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">TAP + IR + DR</text>
+<polyline points="255,400 320,400" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<rect x="630" y="165" width="270" height="120" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="765.0" y="216.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">边界扫描寄存器</text>
+<text x="765.0" y="251.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">BSR</text>
+<rect x="970" y="165" width="255" height="120" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="1097.5" y="216.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">芯片引脚与互连</text>
+<text x="1097.5" y="250.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">EXTEST / SAMPLE</text>
+<polyline points="900,225 970,225" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="540,400 580,400 580,225 630,225" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<rect x="630" y="365" width="270" height="120" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="765.0" y="416.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">IEEE 1500 封装</text>
+<text x="765.0" y="451.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">WIR / WBR / WBY</text>
+<rect x="970" y="365" width="255" height="120" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="1097.5" y="416.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">嵌入式逻辑内核</text>
+<text x="1097.5" y="450.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">内部与外部测试</text>
+<polyline points="900,425 970,425" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<polyline points="540,400 580,400 580,425 630,425" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<rect x="630" y="565" width="270" height="120" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="765.0" y="616.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">IEEE 1687 网络</text>
+<text x="765.0" y="651.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">SIB / TDR / ICL / PDL</text>
+<rect x="970" y="565" width="255" height="120" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="1097.5" y="616.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">MBIST / LBIST</text>
+<text x="1097.5" y="650.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">配置、启动、结果</text>
+<polyline points="900,625 970,625" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="540,400 580,400 580,625 630,625" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<rect x="55" y="745" width="1170" height="95" rx="16" fill="#F0F4F8" stroke="#50657A" stroke-width="2"/>
+<text x="75" y="781" text-anchor="start" font-size="24" font-weight="700" fill="#50657A">分工</text>
+<text x="155" y="804" text-anchor="start" font-size="24" font-weight="400" fill="#17324D">访问结构负责选择与传输；测试资源负责产生操作、处理响应并保存结果。</text>
+<text x="44" y="872" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">示意为一种可组合架构；IEEE 1500与IEEE 1687的具体连接由芯片测试架构决定。</text></g></svg>

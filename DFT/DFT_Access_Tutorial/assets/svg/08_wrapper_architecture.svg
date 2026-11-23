@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1040" width="1280" height="1040" role="img" aria-labelledby="title desc"><title id="title">IEEE 1500：封装寄存器与内核接口</title><desc id="desc">上部展示串行选择关系；下部展示 WBR 单元在功能接口中的位置。</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="1040" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="1040" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">IEEE 1500：封装寄存器与内核接口</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">上部展示串行选择关系；下部展示 WBR 单元在功能接口中的位置。</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="330" y="150" width="910" height="565" rx="16" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="350" y="186" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">封装寄存器的串行访问</text>
+<rect x="42" y="180" width="245" height="160" rx="12" fill="#F0F4F8" stroke="#50657A" stroke-width="2"/>
+<text x="164.5" y="220.0" text-anchor="middle" font-size="19" font-weight="700" fill="#17324D">WSC 控制</text>
+<text x="164.5" y="251.0" text-anchor="middle" font-size="19" font-weight="400" fill="#17324D">WRCK / WRSTN</text>
+<text x="164.5" y="282.0" text-anchor="middle" font-size="19" font-weight="400" fill="#17324D">CaptureWR / ShiftWR</text>
+<text x="164.5" y="313.0" text-anchor="middle" font-size="19" font-weight="400" fill="#17324D">UpdateWR / SelectWIR</text>
+<polyline points="287,260 330,260" fill="none" stroke="#50657A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c50657A)"/>
+<text x="65" y="423" text-anchor="start" font-size="26" font-weight="700" fill="#145DA0">WSI</text>
+<polyline points="125,415 400,415" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="400,250 400,595" fill="none" stroke="#145DA0" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="530" y="205" width="300" height="90" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="680.0" y="241.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">WIR</text>
+<text x="680.0" y="277.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">当前封装指令</text>
+<polyline points="400,250 530,250" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<circle cx="400" cy="250" r="4" fill="#145DA0"/>
+<rect x="530" y="320" width="300" height="90" rx="12" fill="#F0F4F8" stroke="#50657A" stroke-width="2"/>
+<text x="680.0" y="356.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">WBY</text>
+<text x="680.0" y="392.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">短串行旁路</text>
+<polyline points="400,365 530,365" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<circle cx="400" cy="365" r="4" fill="#145DA0"/>
+<rect x="530" y="435" width="300" height="90" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="680.0" y="471.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">WBR</text>
+<text x="680.0" y="507.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">接口控制与采样</text>
+<polyline points="400,480 530,480" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<circle cx="400" cy="480" r="4" fill="#145DA0"/>
+<rect x="530" y="550" width="300" height="90" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="680.0" y="586.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">内核数据寄存器</text>
+<text x="680.0" y="622.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">MBIST / LBIST / Scan</text>
+<polyline points="400,595 530,595" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<circle cx="400" cy="595" r="4" fill="#145DA0"/>
+<rect x="1035" y="350" width="160" height="160" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="1115.0" y="404.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">输出选择</text>
+<text x="1115.0" y="438.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">SelectWIR</text>
+<text x="1115.0" y="472.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">+ WIR</text>
+<polyline points="830,250 980,250 980,375 1035,375" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="830,365 930,365 930,415 1035,415" fill="none" stroke="#50657A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c50657A)"/>
+<polyline points="830,480 930,480 930,455 1035,455" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="830,595 980,595 980,495 1035,495" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<polyline points="1195,430 1220,430 1220,670 1115,670" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<text x="1085" y="678" text-anchor="end" font-size="24" font-weight="700" fill="#145DA0">WSO</text>
+<text x="355" y="678" text-anchor="start" font-size="20" font-weight="400" fill="#50657A">SelectWIR 选择指令或数据；WIR 决定数据寄存器及测试方式。</text>
+<rect x="42" y="745" width="1198" height="235" rx="16" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="62" y="781" text-anchor="start" font-size="24" font-weight="700" fill="#007F7A">WBR 的物理位置</text>
+<text x="100" y="880" text-anchor="middle" font-size="21" font-weight="400" fill="#50657A">功能输入</text>
+<rect x="180" y="828" width="210" height="100" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="285.0" y="869.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">输入封装单元</text>
+<text x="285.0" y="904.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">WBR 的一部分</text>
+<rect x="505" y="818" width="300" height="120" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="655.0" y="869.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">内核逻辑 / SRAM</text>
+<text x="655.0" y="905.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">内部含 MBIST / LBIST</text>
+<rect x="920" y="828" width="210" height="100" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="1025.0" y="869.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">输出封装单元</text>
+<text x="1025.0" y="904.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">WBR 的一部分</text>
+<text x="1192" y="880" text-anchor="middle" font-size="21" font-weight="400" fill="#50657A">功能输出</text>
+<polyline points="147,878 180,878" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="390,878 505,878" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="805,878 920,878" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="1130,878 1152,878" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<text x="44" y="1012" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">WBR 单元可复用功能触发器或使用专用测试存储；具体寄存器与功能连接由内核设计确定。</text></g></svg>

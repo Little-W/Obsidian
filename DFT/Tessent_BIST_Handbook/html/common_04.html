@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIST 总论 04 近期研究与方法扩展 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="current" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../docs/common/04_%E8%BF%91%E6%9C%9F%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%96%B9%E6%B3%95%E6%89%A9%E5%B1%95.md" download>下载本页 Markdown 源文件</a></p><h1 id="bist-总论-04-近期研究与方法扩展">BIST 总论 04 近期研究与方法扩展</h1>
+<p><a href="index.html">总目录</a> · <a href="common_03.html">上一章：MBIST与LBIST协同集成</a> · <a href="common_90.html">资料来源与工具版本</a></p>
+<p><a href="lab_bist_reference.html">算法与 RTL 实验</a> · <a href="lab_mbist_tessent.html">MBIST 分组实验</a> · <a href="lab_lbist_tessent.html">Tessent LogicBIST 工程</a></p>
+<h2 id="1-阅读范围与问题分类">1. 阅读范围与问题分类</h2>
+<p>本章检索截止日期为 <strong>2026 年 11 月 20 日</strong>，选择 2024—2026 年与本手册实操内容关系直接的原始研究。资料来自出版商、正式会议和作者机构。全文可读的研究用于解释具体方法；主要取得摘要和出版记录的研究，只介绍其公开说明的问题与方法范围。具体实验参数、原始电路和工业结果应回到对应论文查看。</p>
+<p>研究内容分为四类：故障模型与激励条件、测试结构与响应观察、测试资源与执行时间、运行期间检测与诊断。把论文放回这些问题中，能够判断它应当改变本书哪一个输入、算法或检查步骤。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>编号</th>
+  <th style="text-align:right">年份</th>
+  <th>研究对象</th>
+  <th>要解决的问题</th>
+  <th>本书关联</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R01</td>
+  <td style="text-align:right">2025</td>
+  <td>多次运行的 March 与邻域背景</td>
+  <td>邻近单元状态组合增加，背景发生逻辑需要可实现</td>
+  <td>MBIST 04、05</td>
+</tr>
+<tr>
+  <td>R02</td>
+  <td style="text-align:right">2026</td>
+  <td>SRAM 地址译码器缺陷驱动测试</td>
+  <td>从实际译码器缺陷提取激活和观察条件</td>
+  <td>MBIST 02、04、10</td>
+</tr>
+<tr>
+  <td>R03</td>
+  <td style="text-align:right">2026</td>
+  <td>存储器分组与功率约束执行</td>
+  <td>同时考虑宏位置、控制器数量和总时间</td>
+  <td>MBIST 06、07</td>
+</tr>
+<tr>
+  <td>R04</td>
+  <td style="text-align:right">2025</td>
+  <td>周期性非破坏性 MemoryBIST</td>
+  <td>在运行期间测试时保留存储内容</td>
+  <td>MBIST 08、总论 03</td>
+</tr>
+<tr>
+  <td>R05</td>
+  <td style="text-align:right">2024</td>
+  <td>多周期 LBIST 测试点选择</td>
+  <td>节点可测试性随捕获周期变化</td>
+  <td>LBIST 03、06</td>
+</tr>
+<tr>
+  <td>R06</td>
+  <td style="text-align:right">2025</td>
+  <td>权重调整分组与测试点</td>
+  <td>降低达到目标覆盖率所需的图形与面积</td>
+  <td>LBIST 02、03、06</td>
+</tr>
+<tr>
+  <td>R07</td>
+  <td style="text-align:right">2025</td>
+  <td>可编程低功耗 LBIST</td>
+  <td>将扫描链活动分配给更有检测贡献的部分</td>
+  <td>LBIST 03、06</td>
+</tr>
+<tr>
+  <td>R08</td>
+  <td style="text-align:right">2026</td>
+  <td>面向测试点的技术单元选择</td>
+  <td>在综合阶段保留有用的测试点位置</td>
+  <td>LBIST 05、08</td>
+</tr>
+<tr>
+  <td>R09</td>
+  <td style="text-align:right">2025</td>
+  <td>片上 MISR 比较与诊断</td>
+  <td>缩短诊断时间并检查新增诊断电路</td>
+  <td>LBIST 03、07</td>
+</tr>
+</tbody>
+</table></div>
+<p>下文每一节先给出研究背景，再说明方法及教材中可以执行的对应分析。论文方法和现有 Tessent 功能分别说明；科研方法是否可以直接通过某个工具选项启用，需要原厂接口资料支持。</p>
+<h2 id="2-mbist故障条件决定算法需要什么">2. MBIST：故障条件决定算法需要什么</h2>
+<h3 id="21-r01面向邻域图案敏感故障的多背景-march">2.1 R01：面向邻域图案敏感故障的多背景 March</h3>
+<p><strong>背景与目标故障。</strong> 当一个单元的错误取决于周围多个单元的状态时，全零和全一背景可能无法产生所需组合。Cașcaval 与 Cașcaval 的 2025 年研究针对五单元邻域中的静态、非关联图案敏感故障，分别考虑由转换写激活的经典模型，以及还包括非转换写和读操作激活的扩展模型。<sup class="footnote-ref" id="fnref-1"><a href="#fn-1">1</a></sup></p>
+<p><strong>方法。</strong> 论文以状态图组织需要覆盖的转换，利用欧拉遍历减少重复操作，并通过多次 March 运行施加不同背景。其实现讨论采用 4×4 初始化图案，使背景数据与物理行列位置的关系更适合硬件产生。该研究关注的成本同时包含测试操作和背景发生逻辑。<sup class="footnote-ref" id="fnref-1-1"><a href="#fn-1">1</a></sup></p>
+<p><strong>对本书流程的影响。</strong> 在配置 UDA 前，应确定目标宏是否能提供所需的地址到物理位置关系，背景生成能力是否足够，以及切换背景需要哪些额外写操作。只把操作数量写成 <span class="math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="3.188ex" height="1.595ex" role="img" focusable="false" viewBox="0 -694 1409 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path></g><g data-mml-node="mi" transform="translate(521,0)"><path data-c="1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z"></path></g></g></g></svg></mjx-container></span>，还不足以确定可编程控制器是否具备执行资源。</p>
+<p><strong>教材扩展练习。</strong> 为一个 4×4 二值阵列定义背景函数 <span class="math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="17.255ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 7626.8 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"></path></g><g data-mml-node="mo" transform="translate(429,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mi" transform="translate(818,0)"><path data-c="1D45F" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(1269,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mi" transform="translate(1713.7,0)"><path data-c="1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path></g><g data-mml-node="mo" transform="translate(2146.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g><g data-mml-node="mo" transform="translate(2813.4,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mo" transform="translate(3869.2,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="msub" transform="translate(4258.2,0)"><g data-mml-node="mi"><path data-c="1D45F" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mn" transform="translate(484,-150) scale(0.707)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></g></g><g data-mml-node="mo" transform="translate(5368,0)"><path data-c="2295" d="M56 250Q56 394 156 488T384 583Q530 583 626 485T722 250Q722 110 625 14T390 -83Q249 -83 153 14T56 250ZM364 542Q308 539 251 509T148 418T96 278V270H369V542H364ZM681 278Q675 338 650 386T592 462T522 509T458 535T412 542H409V270H681V278ZM96 222Q104 150 139 95T219 12T302 -29T366 -42H369V230H96V222ZM681 222V230H409V-42H412Q429 -42 456 -36T521 -10T590 37T649 113T681 222Z"></path></g><g data-mml-node="msub" transform="translate(6368.2,0)"><g data-mml-node="mi"><path data-c="1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path></g><g data-mml-node="mn" transform="translate(466,-150) scale(0.707)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></g></g><g data-mml-node="mo" transform="translate(7237.8,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g></g></g></svg></mjx-container></span>，写出全部 16 个背景值，再定义互补背景。对于中心单元和上下左右邻居，枚举这两个背景实际产生的邻域状态，检查与目标故障要求之间的差异。该练习用于分析背景覆盖，不复现论文的完整算法。</p>
+<h3 id="22-r02从译码器缺陷提取两周期条件">2.2 R02：从译码器缺陷提取两周期条件</h3>
+<p><strong>背景与目标故障。</strong> 地址译码器内部缺陷可能与连续两个周期的地址和读写操作有关。2026 年 VTS 的研究对 SRAM 译码器内部缺陷进行 SPICE 仿真，收集有效两周期图形中的激活与检测条件，再精简条件并构造相应 March。作者在一个工业 SRAM 宏上比较了所构造测试与经典 ADOF 测试。<sup class="footnote-ref" id="fnref-2"><a href="#fn-2">2</a></sup></p>
+<p><strong>对本书流程的影响。</strong> 宏端口时序和 OperationSet 会直接影响两周期操作是否真实发生。因此，在数学模型中增加一个地址转换条件后，应同时检查宏描述、命令发出周期和读比较周期。算法覆盖声明需要对应仿真的缺陷集合。</p>
+<p><strong>教材扩展练习。</strong> 在参考模型中增加一个故障：当连续命令地址由 <code>0111</code> 变为 <code>1000</code> 且第二个命令是读时，返回指定错误值。然后分别采用升序、降序和每地址重复读，记录谁能产生这个两周期条件。这个模型是用于理解地址历史的教学构造，故障参数应与真实宏缺陷研究分开记录。</p>
+<h3 id="23-r03分组和执行顺序共同决定时间">2.3 R03：分组和执行顺序共同决定时间</h3>
+<p><strong>背景。</strong> 大量异构 SRAM 需要共享有限控制器，同时受到物理连接距离和功率限制。Asahina 与 Nakashima 的 2026 年研究把分组与执行安排放在同一流程中，分组使用 DBSCAN 与矩形划分，执行安排采用基于长任务优先的启发式方法，并限制同时工作的控制器数量和功率。<sup class="footnote-ref" id="fnref-3"><a href="#fn-3">3</a></sup></p>
+<p><strong>对本书流程的影响。</strong> MBIST 06、07 已经使用宏清单、位置、功率和时间构造分组。进一步扩展时，可以将每个分组的持续时间、功率和控制器占用作为独立任务输入，再优化总完成时间。分组较少不必然意味着总时间较短，需要计算每个步骤的实际并行关系。</p>
+<p><strong>教材扩展练习。</strong> 对六宏案例分别限制最多 1、2、3 个控制器并行，重新计算功率约束下的执行时间，并保持宏算法和功率输入不变。结果报告同时列出控制器数量、步骤数量、最大连接距离和完成时间。</p>
+<h3 id="24-r04运行期间的非破坏性测试">2.4 R04：运行期间的非破坏性测试</h3>
+<p><strong>背景。</strong> 周期性检查可能发生在系统已经保存有效数据时。Zou 等人在 VTS 2025 讨论汽车应用的周期性非破坏性 MemoryBIST，研究问题包括保存内容、测试执行与运行期间可用时间。论文提出以短测试段执行检查，根据存储器空闲时间调整每段长度，并通过复用现有资源和直接访问接口支持系统集成。<sup class="footnote-ref" id="fnref-4"><a href="#fn-4">4</a></sup></p>
+<p><strong>对本书流程的影响。</strong> 使用该类方案时，需求必须同时描述测试前后数据关系、暂存容量、访问阻塞和异常恢复。普通 March C− 的覆盖写入行为仍应由 MBIST 04 的执行序列明确体现。若选择保留数据的方案，要为其建立独立的参考模型和结果检查。</p>
+<p><strong>教材扩展练习。</strong> 对一个 16×8 阵列，在测试前保存全部数据，执行本书 March C−，随后恢复并逐地址比较原始内容；另设测试中断场景，观察恢复流程需要哪些记录。这个教学方案增加了外部保存动作，用于计算额外时间和容量。</p>
+<h2 id="3-lbist刺激观察和代价一起优化">3. LBIST：刺激、观察和代价一起优化</h2>
+<h3 id="31-r05多周期测试点选择需要时间信息">3.1 R05：多周期测试点选择需要时间信息</h3>
+<p><strong>背景。</strong> 一个节点在第一次捕获时可能难以激活，在后续捕获时却变得容易观察。只看某个静态状态的可测试性，可能遗漏多周期过程中的变化。2024 年 ITC-Asia 的研究使用多变量时空图卷积模型提取结构关系和随捕获周期变化的可测试性信息，再结合深度 Q 学习选择测试点。<sup class="footnote-ref" id="fnref-5"><a href="#fn-5">5</a></sup></p>
+<p><strong>对本书流程的影响。</strong> 使用 multi-cycle capture 时，应为每个候选节点保存不同捕获周期的状态统计，测试点分析与故障仿真采用相同捕获过程。</p>
+<p><strong>教材扩展练习。</strong> 将基础电路改为捕获两次，分别统计第一次和第二次捕获检测到的故障集合。对于每个节点，记录其为 0、为 1 和故障差异可传播的次数，再比较只看第一周期与同时看两个周期的候选排序。</p>
+<h3 id="32-r06权重调整与测试点选择结合">3.2 R06：权重调整与测试点选择结合</h3>
+<p><strong>背景。</strong> 难测故障可能需要某些扫描位明显偏向 0 或 1。WAG 研究根据确定性测试中的指定值分析触发器权重，选择权重调整触发器和后续装载触发器，并与控制点结构结合，以减少图形数量及附加硬件。论文在 ITC'99、工业和 OpenCores 电路上开展实验。<sup class="footnote-ref" id="fnref-6"><a href="#fn-6">6</a></sup></p>
+<p><strong>方法中的可计算量。</strong> 对一个位置的指定测试位，可以计算为 1 的比例：</p>
+<div class="math-display"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -2.202ex;" xmlns="http://www.w3.org/2000/svg" width="16.45ex" height="4.892ex" role="img" focusable="false" viewBox="0 -1189.2 7271.1 2162.4"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D464" d="M580 385Q580 406 599 424T641 443Q659 443 674 425T690 368Q690 339 671 253Q656 197 644 161T609 80T554 12T482 -11Q438 -11 404 5T355 48Q354 47 352 44Q311 -11 252 -11Q226 -11 202 -5T155 14T118 53T104 116Q104 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Q21 293 29 315T52 366T96 418T161 441Q204 441 227 416T250 358Q250 340 217 250T184 111Q184 65 205 46T258 26Q301 26 334 87L339 96V119Q339 122 339 128T340 136T341 143T342 152T345 165T348 182T354 206T362 238T373 281Q402 395 406 404Q419 431 449 431Q468 431 475 421T483 402Q483 389 454 274T422 142Q420 131 420 107V100Q420 85 423 71T442 42T487 26Q558 26 600 148Q609 171 620 213T632 273Q632 306 619 325T593 357T580 385Z"></path></g><g data-mml-node="mi" transform="translate(749,-150) scale(0.707)"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></g></g><g data-mml-node="mo" transform="translate(1320.7,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mfrac" transform="translate(2376.5,0)"><g data-mml-node="msub" transform="translate(1569.8,747.2)"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="TeXAtom" transform="translate(633,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(345,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mn" transform="translate(623,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g></g></g><g data-mml-node="mrow" transform="translate(220,-686)"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="TeXAtom" transform="translate(633,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(345,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mn" transform="translate(623,0)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></g></g></g><g data-mml-node="mo" transform="translate(1699.3,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="msub" transform="translate(2699.5,0)"><g data-mml-node="mi"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="TeXAtom" transform="translate(633,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></g><g data-mml-node="mo" transform="translate(345,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mn" transform="translate(623,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></g></g></g></g><rect width="4376.6" height="60" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(6993.1,0)"><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path></g></g></g></svg></mjx-container></div>
+<p>若该位置在 10 个测试立方中有 6 次明确要求 1、2 次明确要求 0，另 2 次未指定，则 <span class="math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="15.81ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 6988.1 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D464" d="M580 385Q580 406 599 424T641 443Q659 443 674 425T690 368Q690 339 671 253Q656 197 644 161T609 80T554 12T482 -11Q438 -11 404 5T355 48Q354 47 352 44Q311 -11 252 -11Q226 -11 202 -5T155 14T118 53T104 116Q104 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Q21 293 29 315T52 366T96 418T161 441Q204 441 227 416T250 358Q250 340 217 250T184 111Q184 65 205 46T258 26Q301 26 334 87L339 96V119Q339 122 339 128T340 136T341 143T342 152T345 165T348 182T354 206T362 238T373 281Q402 395 406 404Q419 431 449 431Q468 431 475 421T483 402Q483 389 454 274T422 142Q420 131 420 107V100Q420 85 423 71T442 42T487 26Q558 26 600 148Q609 171 620 213T632 273Q632 306 619 325T593 357T580 385Z"></path></g><g data-mml-node="mi" transform="translate(749,-150) scale(0.707)"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></g></g><g data-mml-node="mo" transform="translate(1320.7,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(2376.5,0)"><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z"></path></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(2876.5,0)"><g data-mml-node="mo"><path data-c="2F" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"></path></g></g><g data-mml-node="mn" transform="translate(3376.5,0)"><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z"></path></g><g data-mml-node="mo" transform="translate(4154.3,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(5210.1,0)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z" transform="translate(500,0)"></path><path data-c="37" d="M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z" transform="translate(778,0)"></path><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z" transform="translate(1278,0)"></path></g></g></g></svg></mjx-container></span>。未指定位没有要求其取 0，因此不计入分母。这个计算能帮助理解加权刺激需要的信息。</p>
+<p><strong>教材扩展练习。</strong> 在八输入与门例子中，分别使用每位为 1 的概率 0.5、0.75 和 0.875，计算单次激活概率和达到 99% 所需图形。然后检查另一类需要许多 0 的故障，其检测概率如何变化。这样可以观察权重选择对不同故障的影响。</p>
+<h3 id="33-r07按检测贡献分配扫描活动">3.3 R07：按检测贡献分配扫描活动</h3>
+<p><strong>背景。</strong> 统一降低所有扫描链的活动可能减少功率，也可能拖慢故障检测。ICCD 2025 的研究根据 ATPG 测试立方中指定位的分布，为扫描链分配权重和多个活动等级，并通过可配置控制电路形成不同翻转概率。<sup class="footnote-ref" id="fnref-7"><a href="#fn-7">7</a></sup></p>
+<p><strong>对本书流程的影响。</strong> 功率优化输入可以包括每条链对目标故障的贡献。结果至少应同时记录达到目标覆盖率的图形数量、移位活动和峰值限制。Tessent 实际低功率配置以当前版本的控制器和故障仿真接口为准。</p>
+<p><strong>教材扩展练习。</strong> 对两条链分别设置更新、保持模式，重新运行同一 32 个故障，比较翻转总数和遗漏故障。再允许增加图形数量，使两种配置达到同一故障检测集合，比较完成时间。</p>
+<h3 id="34-r08综合时保留有用的测试位置">3.4 R08：综合时保留有用的测试位置</h3>
+<p><strong>背景。</strong> 测试点通常插在标准单元边界上，综合可能把低可测试性的内部节点合并到复杂单元内。Lin 等人的 2026 年研究在 AIG 上进行测试点分析，并让可测试性信息指导技术单元选择，再进行时延和面积优化。论文报告的目标包括 ATPG 图形数量和 LBIST 覆盖率。<sup class="footnote-ref" id="fnref-8"><a href="#fn-8">8</a></sup></p>
+<p><strong>对本书流程的影响。</strong> 测试点问题可以在逻辑综合前后联合考虑。实际试验需要保持功能一致性，并同时检查测试覆盖、面积和物理实现结果。研究中的综合方法不直接对应本书某一个 Tessent 命令；它影响提供给 Tessent 的门级结构。</p>
+<p><strong>教材扩展练习。</strong> 对同一逻辑函数保留两种等价门级分解，比较可插入观察点的位置和对同一故障集合的检测能力。附加记录时延和面积，避免仅以测试点数量评价设计。</p>
+<h3 id="35-r09诊断电路自身也需要测试">3.5 R09：诊断电路自身也需要测试</h3>
+<p><strong>背景。</strong> MISR 把大量响应压缩为少量位，详细定位故障通常需要更多次测试或响应读取。ITC India 2025 的研究在片上签名比较方法中加入自测试和旁路机制，关注新增诊断电路的故障以及诊断时间。<sup class="footnote-ref" id="fnref-9"><a href="#fn-9">9</a></sup></p>
+<p><strong>对本书流程的影响。</strong> 若增加分段比较、片上错误定位或额外结果寄存器，应将这些电路纳入测试范围，定义它们发生故障时如何报告、如何旁路，以及是否影响正常测试结果。</p>
+<p><strong>教材扩展练习。</strong> 将主模型的 32 图形测试分为若干独立短测试，为每段保存签名。比较结果存储量和定位范围，并向比较器输出注入固定故障，检查控制软件是否能够识别异常状态。</p>
+<h2 id="4-把研究方法转成可重复实验">4. 把研究方法转成可重复实验</h2>
+<p>论文中的性能改进来自特定设计、故障集合和参数。将方法用于新工程时，先固定比较条件，再逐项改变一个要研究的因素。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>研究问题</th>
+  <th>固定输入</th>
+  <th>改变的变量</th>
+  <th>必须同时输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>March 长度优化</td>
+  <td>同一故障原型及操作时序</td>
+  <td>元素和数据背景</td>
+  <td>检测集合、操作数、控制资源</td>
+</tr>
+<tr>
+  <td>分组优化</td>
+  <td>同一宏清单及功率/位置</td>
+  <td>控制器共享和执行步骤</td>
+  <td>面积估计、连接距离、时间、峰值功率</td>
+</tr>
+<tr>
+  <td>测试点优化</td>
+  <td>同一功能与故障集合</td>
+  <td>候选位置和结构</td>
+  <td>覆盖率、图形数量、单元数量、时序</td>
+</tr>
+<tr>
+  <td>低功率 LBIST</td>
+  <td>同一覆盖目标</td>
+  <td>链活动和图形配置</td>
+  <td>活动、功率、完成时间、遗漏故障</td>
+</tr>
+<tr>
+  <td>诊断增强</td>
+  <td>同一失败集合</td>
+  <td>分段签名和观察能力</td>
+  <td>定位范围、存储、运行次数、自测试结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>教材的 Python 模型适合快速枚举小规模条件，RTL 案例用于检查时序行为，Tessent 工程用于真实库和设计上的插入及故障分析。物理功率、工艺缺陷和宏保持特性需要对应层次的模型与工具。</p>
+<h2 id="参考文献">参考文献</h2>
+<section class="footnotes">
+<ol>
+<li id="fn-1"><p>Cașcaval P, Cașcaval D. <em>Near-Optimal Multirun March Memory Test Algorithms for Neighborhood Pattern-Sensitive Faults in Random-Access Memories</em>. Mathematics, 2025, 13(16):2594，2025-08-13。<a href="https://www.mdpi.com/2227-7390/13/16/2594">出版商全文</a>，DOI: 10.3390/math13162594。<a href="#fnref-1" class="footnote">&#8617;</a></p></li>
+<li id="fn-2"><p>Hsu H J, Lee H C, Shen C Y, et al. <em>Defect-based Testing for SRAM Address Decoders</em>. VTS 2026。<a href="https://scholar.nycu.edu.tw/zh/publications/defect-based-testing-for-sram-address-decoders/">作者机构摘要与出版记录</a>，<a href="https://tttc-vts.org/public_html/new/2026/program/">正式会议程序</a>，DOI: 10.1109/VTS69484.2026.11563364。本节方法介绍依据机构摘要。<a href="#fnref-2" class="footnote">&#8617;</a></p></li>
+<li id="fn-3"><p>Asahina K, Nakashima Y. <em>Integrated Memory Grouping and Power-Aware MBIST Scheduling for MPSoCs</em>. NG-RES 2026, OASIcs 140:3:1–3:13，2026-03-10。<a href="https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.NG-RES.2026.3">出版商全文入口</a>，DOI: 10.4230/OASIcs.NG-RES.2026.3。<a href="#fnref-3" class="footnote">&#8617;</a></p></li>
+<li id="fn-4"><p>Zou W, Pogiel A, Au A, Keim M. <em>Periodic Non-Destructive Memory BIST for Automotive Applications</em>. VTS 2025, pp.1–7。<a href="https://ieeexplore.ieee.org/document/11022822/">出版商记录</a>，<a href="https://tttc-vts.org/public_html/new/2025/program-3/index.html">会议程序</a>，DOI: 10.1109/VTS65138.2025.11022822。本节限于研究问题说明。<a href="#fnref-4" class="footnote">&#8617;</a></p></li>
+<li id="fn-5"><p>Wang S, Wei S, Okamoto H, et al. <em>Test Point Selection for Multi-Cycle Logic BIST using Multivariate Temporal-Spatial GCNs</em>. ITC-Asia 2024。<a href="https://ieeexplore.ieee.org/abstract/document/10661324">出版商摘要</a>，DOI: 10.1109/ITC-Asia62534.2024.10661324。<a href="#fnref-5" class="footnote">&#8617;</a></p></li>
+<li id="fn-6"><p>Kim J, Kim H, Park J, Lee S, Kang S. <em>A New Test Point Insertion Using Weight Adjusted Grouping</em>. IEEE Access, 2025, 13:95934–95944，2025-06-02。<a href="https://doi.org/10.1109/ACCESS.2025.3575800">DOI及开放论文入口</a>，<a href="https://yonsei.elsevierpure.com/en/publications/a-new-test-point-insertion-using-weight-adjusted-grouping/">作者机构记录</a>。<a href="#fnref-6" class="footnote">&#8617;</a></p></li>
+<li id="fn-7"><p>Hu Y, et al. <em>ATPG-Based Weighted Scan Chain Control for Programmable Low-Power LBIST</em>. ICCD 2025, pp.306–314，会议日期 2025-11-10 至 12，IEEE Xplore 收录日期 2025-12-30。<a href="https://ieeexplore.ieee.org/abstract/document/11311046">出版商摘要</a>，DOI: 10.1109/ICCD65941.2025.00050。<a href="#fnref-7" class="footnote">&#8617;</a></p></li>
+<li id="fn-8"><p>Lin X, Lai L, Xie B, Li X, Li H. <em>A testability-driven technology mapping method for optimized test point insertion</em>. Integration, 2026, 110:102804，2026年9月。<a href="https://www.sciencedirect.com/science/article/pii/S0167926026001598">出版商摘要及章节预览</a>，DOI: 10.1016/j.vlsi.2026.102804。<a href="#fnref-8" class="footnote">&#8617;</a></p></li>
+<li id="fn-9"><p><em>Tester Time Savings for LBIST Diagnostics Using Enhanced Version of On-Chip MISR Signature Comparison with Self-Test and Bypass</em>. ITC India 2025，会议日期 2025-07-20 至 22。<a href="https://ieeexplore.ieee.org/abstract/document/11141607/">出版商摘要</a>，DOI: 10.1109/ITCIndia66078.2025.11141607。<a href="#fnref-9" class="footnote">&#8617;</a></p></li>
+</ol>
+</section>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

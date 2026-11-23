@@ -1,0 +1,1084 @@
+{
+  "status": "PASS",
+  "scope": "Executed Python, Tcl driver checks, and independent teaching RTL; commercial Tessent not executed",
+  "commercial_tessent": "not_run",
+  "reference_mode": "full",
+  "runs": [
+    {
+      "name": "handbook_math",
+      "command": [
+        "tools/handbook_math.py"
+      ],
+      "working_directory": ".",
+      "returncode": 0,
+      "log": "checks/handbook_math.log"
+    },
+    {
+      "name": "mbist_labs",
+      "command": [
+        "tools/run_local_checks.py"
+      ],
+      "working_directory": "labs/mbist_tessent",
+      "returncode": 0,
+      "log": "checks/mbist_labs.log"
+    },
+    {
+      "name": "lbist_tcl",
+      "command": [
+        "tools/selftest.py"
+      ],
+      "working_directory": "labs/lbist_tessent",
+      "returncode": 0,
+      "log": "checks/lbist_tcl.log"
+    },
+    {
+      "name": "lbist_calculations",
+      "command": [
+        "tools/engineering_examples.py"
+      ],
+      "working_directory": "labs/lbist_tessent",
+      "returncode": 0,
+      "log": "checks/lbist_calculations.log"
+    },
+    {
+      "name": "reference_models",
+      "command": [
+        "run_examples.py"
+      ],
+      "working_directory": "labs/bist_reference",
+      "returncode": 0,
+      "log": "checks/reference_models.log"
+    }
+  ],
+  "handbook_calculations": 36,
+  "mbist": {
+    "python_version": "3.12.14",
+    "commands": [
+      {
+        "name": "march",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "tools/march_reference.py",
+          "--depth",
+          "16",
+          "--width",
+          "8",
+          "--out",
+          "results/march"
+        ],
+        "returncode": 0,
+        "log": "checks/march.log"
+      },
+      {
+        "name": "greedy",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "tools/grouping_demo.py",
+          "examples/memories.csv",
+          "--method",
+          "greedy",
+          "--out",
+          "results/greedy"
+        ],
+        "returncode": 0,
+        "log": "checks/greedy.log"
+      },
+      {
+        "name": "exact",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "tools/grouping_demo.py",
+          "examples/memories.csv",
+          "--method",
+          "exact",
+          "--out",
+          "results/exact"
+        ],
+        "returncode": 0,
+        "log": "checks/exact.log"
+      },
+      {
+        "name": "editor",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "tools/config_steps.py",
+          "examples/auto_synthetic.dft_spec",
+          "results/exact/steps_plan.json",
+          "results/exact/exact_steps.dft_spec"
+        ],
+        "returncode": 0,
+        "log": "checks/editor.log"
+      },
+      {
+        "name": "selftest",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "tools/selftest.py"
+        ],
+        "returncode": 0,
+        "log": "checks/selftest.log"
+      },
+      {
+        "name": "calculations",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "tools/handbook_calculations.py"
+        ],
+        "returncode": 0,
+        "log": "checks/calculations.log"
+      },
+      {
+        "name": "tcl",
+        "command": [
+          "tclsh",
+          "tools/check_tcl.tcl",
+          "scripts/site_setup.tcl",
+          "scripts/grouping_defaults.tcl",
+          "scripts/inspect_environment.tcl",
+          "scripts/run_mbist.tcl",
+          "tools/check_tcl.tcl",
+          "results/greedy/controller_boundaries.tcl",
+          "results/exact/controller_boundaries.tcl"
+        ],
+        "returncode": 0,
+        "log": "checks/tcl.log"
+      }
+    ],
+    "passed": true,
+    "selftest_methods": 30,
+    "single_bit_fault_instances": 512,
+    "independent_exact_partition_comparisons": 20,
+    "tcl_lexical_files": 7,
+    "tcl_check_scope": "info complete; generated label serialization checked with a local Tcl procedure",
+    "tessent_execution": "not_run",
+    "handbook_calculations": {
+      "passed": true,
+      "models": 25,
+      "numeric_checks": 47,
+      "scope": "Explicit teaching models for arithmetic, scheduling, repair and timing",
+      "tessent_execution": "not_run",
+      "results": {
+        "01_runtime": {
+          "cycles": 10276,
+          "run_us": 102.76,
+          "access_us": 17.6,
+          "total_us": 120.36000000000001
+        },
+        "01_area": {
+          "one_controller_um2": 7000,
+          "two_controllers_um2": 9400,
+          "saving_percent": 25.53191489361702
+        },
+        "01_exercise": {
+          "run_us": 32.0,
+          "load_us": 48.0
+        },
+        "02_address": {
+          "word_address_bits": 10,
+          "row": 90,
+          "column": 6,
+          "recombined": 726
+        },
+        "02_byte_mask": {
+          "old": "0xa55a33cc",
+          "data": "0x12345678",
+          "mask": "0xff00ff",
+          "result": "0xa5343378"
+        },
+        "02_capacity": {
+          "words": 2048,
+          "word_bits": 64,
+          "address_bits": 11,
+          "capacity_bits": 131072,
+          "capacity_kib": 16.0,
+          "march_accesses": 20480
+        },
+        "04_march": {
+          "accesses": 160,
+          "phase_accesses": {
+            "UP_INIT": 16,
+            "UP_FLIP": 32,
+            "UP_RESTORE": 32,
+            "DOWN_FLIP": 32,
+            "DOWN_RESTORE": 32,
+            "DOWN_VERIFY": 16
+          },
+          "address8_read_indices": [
+            32,
+            64,
+            94,
+            126,
+            151
+          ],
+          "fault_instances": 512
+        },
+        "05_soft_program": {
+          "program_bits": 544,
+          "load_us": 29.6,
+          "run_us": 1.76,
+          "once_us": 31.360000000000003,
+          "load_share_percent": 94.38775510204081,
+          "100_runs_one_load_us": 205.6,
+          "100_runs_each_load_us": 3136.0000000000005
+        },
+        "05_retention": {
+          "one_background_us": 510.24,
+          "two_backgrounds_us": 1020.48
+        },
+        "05_exercise": {
+          "load_us": 32.0,
+          "run_us": 51.2,
+          "total_us": 83.2
+        },
+        "06_power": {
+          "macro_mw": 16.0,
+          "three_macros_mw": 48.0,
+          "current_ma": 75.0,
+          "drop_mv": 18.75
+        },
+        "06_schedule": {
+          "jobs": [
+            {
+              "name": "A",
+              "controller": "C1",
+              "start_us": 0,
+              "end_us": 100,
+              "power_mw": 60
+            },
+            {
+              "name": "B",
+              "controller": "C1",
+              "start_us": 100,
+              "end_us": 180,
+              "power_mw": 30
+            },
+            {
+              "name": "C",
+              "controller": "C2",
+              "start_us": 100,
+              "end_us": 220,
+              "power_mw": 50
+            }
+          ],
+          "intervals": [
+            {
+              "start_us": 0,
+              "end_us": 100,
+              "active": [
+                "A"
+              ],
+              "power_mw": 72
+            },
+            {
+              "start_us": 100,
+              "end_us": 180,
+              "active": [
+                "B",
+                "C"
+              ],
+              "power_mw": 92
+            },
+            {
+              "start_us": 180,
+              "end_us": 220,
+              "active": [
+                "C"
+              ],
+              "power_mw": 62
+            }
+          ],
+          "makespan_us": 220,
+          "serial_us": 300,
+          "reduction_percent": 26.666666666666668,
+          "disjoint_A_C_lower_bound_us": 220
+        },
+        "06_access_bandwidth": {
+          "one_load_us": 102.4,
+          "three_loads_us": 307.2
+        },
+        "06_geometry": {
+          "design_diagonal_um": 5000.0,
+          "limit_um": 750.0,
+          "cluster_diagonal_um": 750.0,
+          "hpwl_um": 1050
+        },
+        "06_dimensions": {
+          "shared_positions": 2048,
+          "shared_us": 204.8,
+          "separate_us": 102.4
+        },
+        "07_comparison": {
+          "time_reduction_percent": 33.33333333333333,
+          "hpwl_increase_percent": 80.0,
+          "minimum_steps_from_power": 2
+        },
+        "08_ijtag": {
+          "path_bits": 50,
+          "access_us": 5.8,
+          "one_scan_us": 2.5
+        },
+        "08_repair": {
+          "defects": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "solutions": [
+            {
+              "rows": [
+                1
+              ],
+              "columns": [
+                5
+              ]
+            }
+          ],
+          "solutions_after_added_defect": [],
+          "exercise_solutions": [
+            {
+              "rows": [
+                2
+              ],
+              "columns": [
+                4
+              ]
+            }
+          ]
+        },
+        "08_repair_load": {
+          "bits_per_macro": 8,
+          "four_macros_bits": 32,
+          "fetch_us": 0.3,
+          "shift_us": 1.6,
+          "total_us": 1.9000000000000001
+        },
+        "08_system_test": {
+          "words": 16384,
+          "march_us": 819.2,
+          "one_copy_us": 40.96,
+          "both_copies_us": 81.92,
+          "service_us": 911.12
+        },
+        "09_setup": {
+          "path_ns": 3.38,
+          "budget_250mhz_ns": 3.65,
+          "slack_250mhz_ns": 0.27,
+          "slack_333mhz_ns": -0.73,
+          "pipeline_delays_ns": [
+            1.3299999999999998,
+            2.23
+          ],
+          "pipeline_slacks_ns": [
+            1.32,
+            0.41999999999999993
+          ],
+          "minimum_period_ns": 3.73,
+          "maximum_frequency_mhz": 268.0965147453083
+        },
+        "09_hold_and_pipeline": {
+          "hold_before_ns": -0.04999999999999999,
+          "hold_after_ns": 0.030000000000000027,
+          "cycles_latency2": 258,
+          "cycles_latency3": 259
+        },
+        "09_area_speed": {
+          "before_um2": 11300,
+          "after_um2": 9200,
+          "saving_percent": 18.58407079646018,
+          "before_us": 40.0,
+          "after_us": 50.0
+        },
+        "10_timeout": {
+          "timeout_us": 177.60000000000002
+        },
+        "10_repeated_runs": {
+          "old_once_us": 210,
+          "new_once_us": 240,
+          "old_ten_us": 2010,
+          "new_ten_us": 1680
+        }
+      }
+    },
+    "march": {
+      "model": "word-level, fixed single-bit faults; no timing",
+      "depth": 16,
+      "width": 8,
+      "accesses": 160,
+      "expected_accesses": 160,
+      "fault_address": 8,
+      "fault_bit": 0,
+      "faults": {
+        "none": {
+          "mismatches": 0,
+          "first_error": null
+        },
+        "sa0": {
+          "mismatches": 2,
+          "first_error": {
+            "access": 64,
+            "phase": "UP_RESTORE",
+            "address": 8,
+            "expected": 255,
+            "observed": 254
+          }
+        },
+        "sa1": {
+          "mismatches": 3,
+          "first_error": {
+            "access": 32,
+            "phase": "UP_FLIP",
+            "address": 8,
+            "expected": 0,
+            "observed": 1
+          }
+        },
+        "tf01": {
+          "mismatches": 2,
+          "first_error": {
+            "access": 64,
+            "phase": "UP_RESTORE",
+            "address": 8,
+            "expected": 255,
+            "observed": 254
+          }
+        },
+        "tf10": {
+          "mismatches": 2,
+          "first_error": {
+            "access": 94,
+            "phase": "DOWN_FLIP",
+            "address": 8,
+            "expected": 0,
+            "observed": 1
+          }
+        }
+      }
+    },
+    "greedy": {
+      "steps": 3,
+      "controller_time_us": {
+        "c1": 300.0
+      },
+      "largest_step_power_mw": 54.0,
+      "sum_hpwl_um": 50.0,
+      "chip_time_us": null,
+      "scope": "Existing-controller Step partitioning; chip-wide scheduling is a separate input."
+    },
+    "exact": {
+      "steps": 2,
+      "controller_time_us": {
+        "c1": 200.0
+      },
+      "largest_step_power_mw": 60.0,
+      "sum_hpwl_um": 90.0,
+      "chip_time_us": null,
+      "scope": "Existing-controller Step partitioning; chip-wide scheduling is a separate input."
+    }
+  },
+  "lbist_driver": {
+    "scope": "Tcl driver and command-double execution only",
+    "commercial_tessent_executed": false,
+    "hdl_simulation_executed": false,
+    "test_count": 28,
+    "passed": true,
+    "checks": [
+      {
+        "name": "stage_environment",
+        "passed": true
+      },
+      {
+        "name": "stage_ip_inspect",
+        "passed": true
+      },
+      {
+        "name": "stage_ip",
+        "passed": true
+      },
+      {
+        "name": "stage_scan_inspect",
+        "passed": true
+      },
+      {
+        "name": "stage_scan",
+        "passed": true
+      },
+      {
+        "name": "stage_fault_inspect",
+        "passed": true
+      },
+      {
+        "name": "stage_fault",
+        "passed": true
+      },
+      {
+        "name": "stage_patterns_inspect",
+        "passed": true
+      },
+      {
+        "name": "stage_patterns",
+        "passed": true
+      },
+      {
+        "name": "ip_inspect_does_not_execute_generation",
+        "passed": true
+      },
+      {
+        "name": "scan_inspect_does_not_execute_generation",
+        "passed": true
+      },
+      {
+        "name": "fault_inspect_does_not_execute_generation",
+        "passed": true
+      },
+      {
+        "name": "patterns_inspect_does_not_execute_generation",
+        "passed": true
+      },
+      {
+        "name": "lbist_fault_data_order_and_source",
+        "passed": true
+      },
+      {
+        "name": "bad_stage",
+        "passed": true
+      },
+      {
+        "name": "missing_top",
+        "passed": true
+      },
+      {
+        "name": "missing_library",
+        "passed": true
+      },
+      {
+        "name": "missing_hook",
+        "passed": true
+      },
+      {
+        "name": "bad_weights",
+        "passed": true
+      },
+      {
+        "name": "duplicate_ncp",
+        "passed": true
+      },
+      {
+        "name": "missing_object",
+        "passed": true
+      },
+      {
+        "name": "missing_command",
+        "passed": true
+      },
+      {
+        "name": "bad_pattern_count",
+        "passed": true
+      },
+      {
+        "name": "real_tclsh_environment_without_tessent",
+        "passed": true
+      },
+      {
+        "name": "ost_stage_branch",
+        "passed": true
+      },
+      {
+        "name": "positional_test_point_export_form",
+        "passed": true
+      },
+      {
+        "name": "simulation_library_sources_submitted_together",
+        "passed": true
+      },
+      {
+        "name": "generated_declarations_lines_and_catalog_cli",
+        "passed": true
+      }
+    ]
+  },
+  "reference": {
+    "status": "PASS",
+    "scope": "Independent executable teaching models",
+    "result_mode": "full",
+    "python_version": "3.12.14",
+    "iverilog_version": "Icarus Verilog version 11.0 (stable) ()",
+    "lbist": {
+      "seed": 1,
+      "seed_hex": "0x01",
+      "prpg_width": 8,
+      "feedback_mask": "0x1D",
+      "scan_chains": 2,
+      "chain_length": 4,
+      "patterns": 32,
+      "execution_cycles": 164,
+      "capture_cycles": 32,
+      "prpg_advance_cycles": 128,
+      "compaction_cycles": 128,
+      "final_drain_cycles": 4,
+      "signature": 230,
+      "signature_hex": "0xE6",
+      "signature_before_drain": 36,
+      "alternate_seed_hex": "0x5A",
+      "alternate_signature_hex": "0xEA",
+      "mask2_signature_hex": "0x6C",
+      "fault_sites": 16,
+      "fault_instances": 32,
+      "raw_detected": 32,
+      "signature_detected": 32,
+      "observed_aliases": 0,
+      "mask2_raw_detected": 32,
+      "mask2_signature_detected": 24,
+      "mask2_lost_faults": [
+        "n4/SA0",
+        "n4/SA1",
+        "n5/SA0",
+        "n5/SA1",
+        "n6/SA0",
+        "n6/SA1",
+        "n7/SA0",
+        "n7/SA1"
+      ]
+    },
+    "small_examples": {
+      "lfsr4_period": 15,
+      "lfsr8_period": 255,
+      "hand_cycles": [
+        {
+          "cycle": 1,
+          "lfsr_before": 1,
+          "feedback": 0,
+          "phase_bits": 1,
+          "lfsr_after": 2
+        },
+        {
+          "cycle": 2,
+          "lfsr_before": 2,
+          "feedback": 0,
+          "phase_bits": 2,
+          "lfsr_after": 4
+        },
+        {
+          "cycle": 3,
+          "lfsr_before": 4,
+          "feedback": 0,
+          "phase_bits": 1,
+          "lfsr_after": 8
+        },
+        {
+          "cycle": 4,
+          "lfsr_before": 8,
+          "feedback": 1,
+          "phase_bits": 2,
+          "lfsr_after": 3
+        },
+        {
+          "cycle": 5,
+          "lfsr_before": 3,
+          "feedback": 0,
+          "phase_bits": 3,
+          "lfsr_after": 6
+        },
+        {
+          "cycle": 6,
+          "lfsr_before": 6,
+          "feedback": 0,
+          "phase_bits": 3,
+          "lfsr_after": 12
+        },
+        {
+          "cycle": 7,
+          "lfsr_before": 12,
+          "feedback": 1,
+          "phase_bits": 3,
+          "lfsr_after": 11
+        },
+        {
+          "cycle": 8,
+          "lfsr_before": 11,
+          "feedback": 1,
+          "phase_bits": 1,
+          "lfsr_after": 5
+        },
+        {
+          "cycle": 9,
+          "lfsr_before": 5,
+          "feedback": 0,
+          "phase_bits": 0,
+          "lfsr_after": 10
+        },
+        {
+          "cycle": 10,
+          "lfsr_before": 10,
+          "feedback": 1,
+          "phase_bits": 0,
+          "lfsr_after": 7
+        },
+        {
+          "cycle": 11,
+          "lfsr_before": 7,
+          "feedback": 0,
+          "phase_bits": 2,
+          "lfsr_after": 14
+        },
+        {
+          "cycle": 12,
+          "lfsr_before": 14,
+          "feedback": 1,
+          "phase_bits": 1,
+          "lfsr_after": 15
+        },
+        {
+          "cycle": 13,
+          "lfsr_before": 15,
+          "feedback": 1,
+          "phase_bits": 0,
+          "lfsr_after": 13
+        },
+        {
+          "cycle": 14,
+          "lfsr_before": 13,
+          "feedback": 1,
+          "phase_bits": 2,
+          "lfsr_after": 9
+        },
+        {
+          "cycle": 15,
+          "lfsr_before": 9,
+          "feedback": 1,
+          "phase_bits": 3,
+          "lfsr_after": 1
+        }
+      ],
+      "misr4_cycles": [
+        {
+          "cycle": 1,
+          "misr_before": 0,
+          "r0": 1,
+          "r1": 0,
+          "after_linear": 0,
+          "injection": 1,
+          "misr_after": 1
+        },
+        {
+          "cycle": 2,
+          "misr_before": 1,
+          "r0": 0,
+          "r1": 1,
+          "after_linear": 2,
+          "injection": 4,
+          "misr_after": 6
+        },
+        {
+          "cycle": 3,
+          "misr_before": 6,
+          "r0": 1,
+          "r1": 1,
+          "after_linear": 12,
+          "injection": 5,
+          "misr_after": 9
+        },
+        {
+          "cycle": 4,
+          "misr_before": 9,
+          "r0": 0,
+          "r1": 0,
+          "after_linear": 1,
+          "injection": 0,
+          "misr_after": 1
+        }
+      ],
+      "misr4_signature": 1,
+      "x_mask_cycles": [
+        {
+          "cycle": 1,
+          "r0": 0,
+          "r1": 1,
+          "mask": 0,
+          "unmasked_before": "0000",
+          "unmasked_after": "0100",
+          "masked_after": "0100"
+        },
+        {
+          "cycle": 2,
+          "r0": "X",
+          "r1": 0,
+          "mask": 1,
+          "unmasked_before": "0100",
+          "unmasked_after": "100X",
+          "masked_after": "1000"
+        },
+        {
+          "cycle": 3,
+          "r0": 1,
+          "r1": "X",
+          "mask": 2,
+          "unmasked_before": "100X",
+          "unmasked_after": "0XX0",
+          "masked_after": "0010"
+        },
+        {
+          "cycle": 4,
+          "r0": 0,
+          "r1": 1,
+          "mask": 0,
+          "unmasked_before": "0XX0",
+          "unmasked_after": "XX00",
+          "masked_after": "0000"
+        }
+      ],
+      "x_mask": {
+        "responses": [
+          [
+            0,
+            1
+          ],
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "masks": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "masked_fill_signatures": [
+          0,
+          0
+        ],
+        "unmasked_fill_signatures": [
+          0,
+          12
+        ],
+        "ternary_unmasked_final": "XX00",
+        "ternary_masked_final": "0000",
+        "all_unknown_assignments": [
+          {
+            "unknown_values": [
+              0,
+              0
+            ],
+            "unmasked": 0,
+            "masked": 0
+          },
+          {
+            "unknown_values": [
+              0,
+              1
+            ],
+            "unmasked": 8,
+            "masked": 0
+          },
+          {
+            "unknown_values": [
+              1,
+              0
+            ],
+            "unmasked": 4,
+            "masked": 0
+          },
+          {
+            "unknown_values": [
+              1,
+              1
+            ],
+            "unmasked": 12,
+            "masked": 0
+          }
+        ],
+        "unmasked_unknown_rejected": true
+      },
+      "alias_example": {
+        "cycles": 4,
+        "all_error_streams": 256,
+        "nonzero_error_streams": 255,
+        "nonzero_aliases": 15,
+        "fraction": "15/255",
+        "all_stream_signature_histogram": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "stream_a": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stream_b": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "signature": 0
+      },
+      "and8": {
+        "independent_input_probability": 0.00390625,
+        "patterns": 32,
+        "detection_probability_32": 0.1177190870502508,
+        "patterns_for_99_percent": 1177,
+        "four_inputs_forced_high_probability": 0.0625,
+        "test_point_detection_probability_32": 0.8732112136229997,
+        "test_point_patterns_for_99_percent": 72,
+        "deterministic_input": 255,
+        "good_output": 1,
+        "sa0_output": 0,
+        "actual_lbist_stimulus_detections": 0,
+        "actual_control_point_detections": 2,
+        "deterministic_supplement_detections": 1
+      }
+    },
+    "mbist": {
+      "depth": 16,
+      "width": 8,
+      "algorithm": "March C-minus",
+      "operations": 160,
+      "element_directions": [
+        "up",
+        "up",
+        "up",
+        "down",
+        "down",
+        "down"
+      ],
+      "writes": 80,
+      "reads": 80,
+      "comparison_cycles": 80,
+      "execution_cycles": 240,
+      "fault_instances": 512,
+      "detected": 512,
+      "instances_per_type": {
+        "SA0": 128,
+        "SA1": 128,
+        "TF01": 128,
+        "TF10": 128
+      },
+      "sample_address": 3,
+      "sample_bit": 2,
+      "sample_first_failures": [
+        {
+          "run_id": 27,
+          "fault_type": "SA0",
+          "address": 3,
+          "bit": 2,
+          "detected": 1,
+          "first_cycle": 75,
+          "first_element": 2,
+          "expected": 255,
+          "actual": 251,
+          "failed_comparisons": 2
+        },
+        {
+          "run_id": 155,
+          "fault_type": "SA1",
+          "address": 3,
+          "bit": 2,
+          "detected": 1,
+          "first_cycle": 27,
+          "first_element": 1,
+          "expected": 0,
+          "actual": 4,
+          "failed_comparisons": 3
+        },
+        {
+          "run_id": 283,
+          "fault_type": "TF01",
+          "address": 3,
+          "bit": 2,
+          "detected": 1,
+          "first_cycle": 75,
+          "first_element": 2,
+          "expected": 255,
+          "actual": 251,
+          "failed_comparisons": 2
+        },
+        {
+          "run_id": 411,
+          "fault_type": "TF10",
+          "address": 3,
+          "bit": 2,
+          "detected": 1,
+          "first_cycle": 150,
+          "first_element": 3,
+          "expected": 0,
+          "actual": 4,
+          "failed_comparisons": 2
+        }
+      ]
+    },
+    "verification": {
+      "python_checks_passed": true,
+      "rtl": "passed",
+      "rtl_compiled": true,
+      "rtl_simulated": true,
+      "cycle_comparison_passed": true,
+      "lbist_requests": 71,
+      "lbist_trace_rows_compared": 11480,
+      "mbist_runs": 515,
+      "mbist_trace_rows_compared": 123600,
+      "same_seed_restart": true,
+      "busy_start_ignored": true,
+      "zero_seed_rejected": true,
+      "restart_after_zero_seed": true,
+      "mbist_restart_clears_failure": true,
+      "four_cycle_error_streams_enumerated": 256,
+      "nonzero_zero_signature_errors": 15
+    },
+    "source_sha256": {
+      "reference_models.py": "6cf0d5545e2f8d9cd263fd89e359f74e7fd8ee0a77adeb494dc62c3fa7de068b",
+      "run_examples.py": "0b3be13b816618806a0ebf57f6c2c13a95ec8c028be3a30756d2c66874f940d8",
+      "rtl/lbist_demo.sv": "74e5c72468167f3118470c3ce2ae2f12b88a85e2942e229f5d523fd706e3549b",
+      "rtl/march_cminus.sv": "3f0d9246d45c173749d262992c765db768c0bc2d02d2eaa43499f36d59b0de87",
+      "rtl/sync_sram_model.sv": "2bca54e22dfc56c09f4ce5ff31dc4361e2914ecf191812117b64ab077aef67b4",
+      "tb/tb_bist.sv": "3caa57ecc982cd74a8790264ec47dcc6cb294d9d9d1d50183fde5ffddce8943d"
+    }
+  },
+  "documents": {
+    "status": "PASS",
+    "chapters": 23,
+    "html_pages": 31,
+    "local_link_checks": 1290,
+    "fragment_checks": 179,
+    "source_hash_checks": 29,
+    "unique_formulas": 242,
+    "formula_occurrences": 272,
+    "editable_svg_figures": 16,
+    "svg_text_items": 340,
+    "chapter_utf8_bytes": 359238,
+    "failures": [],
+    "warnings": [],
+    "offline_resources": true
+  }
+}

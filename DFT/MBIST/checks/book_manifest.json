@@ -54,10 +54,11 @@
     "14",
     "90"
   ],
-  "reference_count": 90,
-  "date": "2026-11-18",
+  "reference_count": 105,
+  "date": "2026-11-19",
   "drawing_edition": "editable-svg",
   "drawing_validation": "precise_geometry_validation.json",
   "figure_count": 54,
-  "research_drawing_validation": "research_figure_validation.json"
+  "research_drawing_validation": "research_figure_validation.json",
+  "march_background_review": "2026-11-19"
 }

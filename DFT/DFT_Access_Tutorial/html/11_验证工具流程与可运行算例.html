@@ -1,0 +1,357 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11_验证工具流程与可运行算例</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="验证工具流程与可运行算例">11 验证、工具流程与可运行算例</h1>
+<p><a href="10_时钟复位与SoC集成.html">上一章：时钟复位与SoC集成</a> · <a href="../阅读入口.html">文档入口</a> · <a href="12_术语速查与学习路径.html">下一章：术语速查与学习路径</a></p>
+<h2 id="学习目标">1. 学习目标</h2>
+<p>本章把协议知识转化为可以执行的检查任务。读者将学会检查TAP、1500封装和IJTAG网络，运行本教材的数字行为模型，理解各类工具输入，并根据实际读回结果分析测试是否完整执行。</p>
+<p>验证分为结构、访问过程、测试执行和结果解释四个方面。结构正确时，还要检查位序、状态转换和执行条件；读回数据正确时，还要确认它来自当前测试并具有有效状态。</p>
+<figure>
+<img src="../assets/svg/21_flow_verification.svg" alt="图21：从结构与过程描述生成并验证芯片级测试操作" />
+<figcaption aria-hidden="true">图21：从结构与过程描述生成并验证芯片级测试操作</figcaption>
+</figure>
+<p><em>图21 结构描述文件、仪器操作过程与实际网表共同用于生成测试访问。芯片级仿真核对实际控制与结果，随后输出适用于目标测试设备的程序。</em></p>
+<h2 id="先检查哪些结构">2. 先检查哪些结构</h2>
+<h3 id="ieee1149.1结构">2.1 IEEE1149.1结构</h3>
+<p>核对TAP引脚、IR长度、复位后指令、边界扫描单元及旁路寄存器。对每条已实现指令，检查所选DR的长度、输出选择和对功能电路的影响。再核对BSDL里的指令编码、引脚对应关系、单元位置及输出使能信息。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>TAP功能验证至少包括从任意状态经五个高TMS进入复位、IR捕获低位<code>01</code>、Pause恢复、最后一位移位同时退出Shift、Update前后生效值的变化，以及未使用指令编码的规定行为。</p>
+<h3 id="ieee1500结构">2.2 IEEE1500结构</h3>
+<p>核对WIR、WBR、WBY和WSP连接，检查内核输入输出在各测试模式下的控制与观察方向。对每个单元确认支持哪些Capture、Update或Transfer操作，并按内核提供的时序描述核对WRCK和WSO。第04章说明了封装单元的可选结构及2022版相关时序内容。<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>测试多个串联封装时，先把目标以外的内核置于指定旁路模式，再按所有参与寄存器的实际长度生成串行数据。对于并行TAM，还应检查通道宽度、各段装载顺序和功能时钟。</p>
+<h3 id="ieee1687结构">2.3 IEEE1687结构</h3>
+<p>根据网表核对ICL中的寄存器宽度、串行连接、ScanMux选择条件、Select控制、复位值和访问入口。枚举本次测试可能使用的网络配置，分别计算可达寄存器及扫描长度。SIB的更新值发生变化时，检查本次移位采用原路径，下一次扫描采用新路径。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>具有层次结构和电源域的网络，还需检查关闭父分支时子分支的可访问性、复位状态、重新打开后的寄存器值，以及断电分支的旁路行为。</p>
+<h2 id="软件文件怎样进入工具流程">3. 软件文件怎样进入工具流程</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文件或对象</th>
+<th>主要提供什么</th>
+<th>工具需要完成的检查或转换</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RTL或门级网表</td>
+<td>实际TAP、封装、寄存器和连接</td>
+<td>结构完整性、时序与描述一致性</td>
+</tr>
+<tr class="even">
+<td>BSDL</td>
+<td>芯片边界扫描结构与器件相关信息</td>
+<td>板级访问、指令和引脚单元解释</td>
+</tr>
+<tr class="odd">
+<td>CTL</td>
+<td>内核测试相关的信息与过程描述</td>
+<td>内核级测试向SoC测试环境的复用</td>
+</tr>
+<tr class="even">
+<td>ICL</td>
+<td>仪器接口、寄存器和访问网络</td>
+<td>寄存器可达性、当前扫描路径和访问转换</td>
+</tr>
+<tr class="odd">
+<td>PDL</td>
+<td>仪器级读写、应用和运行步骤</td>
+<td>按具体网络形成芯片级操作</td>
+</tr>
+<tr class="even">
+<td>预期结果和比较掩码</td>
+<td>哪些响应位需要匹配什么值</td>
+<td>读回比较、未知或无关位处理</td>
+</tr>
+<tr class="odd">
+<td>时钟电源与复位条件</td>
+<td>何时允许访问与执行</td>
+<td>初始化、等待、异常恢复及结束步骤</td>
+</tr>
+</tbody>
+</table>
+<p>Siemens Tessent IJTAG的官方资料描述了从RTL或网表提取ICL、连接IJTAG网络及生成仿真测试环境等能力。Synopsys TestMAX Access公开资料描述了1500/1687访问集成、ICL验证、PDL层次转换，以及WGL、STIL、SVF输出。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>工具部署时应按照安装版本完成“读取设计与描述 → 检查结构 → 定义访问入口 → 读取仪器过程 → 转换至芯片级 → 生成向量与测试环境 → 仿真比较 → 导出测试程序”的流程。具体命令、对象命名和选项以该版本官方手册为准。</p>
+<h3 id="与综合和atpg的分工">3.1 与综合和ATPG的分工</h3>
+<p>综合工具把可综合电路实现为目标库网表；DFT插入与访问工具形成扫描、测试封装和访问结构；ATPG工具根据目标故障模型生成或处理逻辑测试图案；仪器访问过程负责把测试资源配置到需要的模式并获取结果。具体产品可以把这些能力组合在统一环境中。<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>在采用Design Compiler的工程中，应保存综合约束和网表，同时使BSDL、CTL或ICL引用的寄存器与实际设计保持一致。接入TestMAX或Tessent后，继续在对应流程中验证测试结构和测试程序。是否自动生成TAP、wrapper、SIB或仪器适配电路，应根据目标产品及许可证功能确认。</p>
+<h2 id="运行配套数字行为算例">4. 运行配套数字行为算例</h2>
+<h3 id="环境与命令">4.1 环境与命令</h3>
+<p>核心算例仅使用Python标准库，要求Python 3.10或更新版本。在解压后的教材根目录执行：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/run_examples.py</span></code></pre></div>
+<p>本次交付的预期输出为：</p>
+<pre class="text"><code>Protocol checks: 121/121 passed
+Toy LBIST signatures: good=0x9, fault=0xE
+Examples written to examples/</code></pre>
+<p>结果会写入 <code>examples/</code> 和 <code>checks/protocol_checks.json</code>。脚本发现不符合预期的行为时会终止并返回失败状态；成功文件只包含通过的检查结果。</p>
+<p>PDL教学片段可以通过Tcl解释器检查语法与命令调用顺序：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tclsh</span> src/check_pdl_examples.tcl</span></code></pre></div>
+<p>该程序读取第07章的代码块，执行教学过程并比较记录下来的操作顺序。它检查Tcl解析与命令组织；完整ICL/PDL工程的语法、对象关联和芯片级转换由所选1687工具进行。</p>
+<h3 id="模型文件与对象">4.2 模型文件与对象</h3>
+<table>
+<thead>
+<tr class="header">
+<th>文件或类</th>
+<th>作用</th>
+<th>与正文对应</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/protocol_models.py</code></td>
+<td>所有数字行为模型</td>
+<td>第02、04、06、09、10章</td>
+</tr>
+<tr class="even">
+<td><code>Jtag</code></td>
+<td>16状态TAP、4位IR、DR选择与串行访问</td>
+<td>第02～03章</td>
+</tr>
+<tr class="odd">
+<td><code>SibNetwork</code></td>
+<td>两个SIB的原路径移位与Update重配置</td>
+<td>第06～08章</td>
+</tr>
+<tr class="even">
+<td><code>Wrapper</code></td>
+<td>4位WIR和所选WBR/WBY的事务</td>
+<td>第04～05章</td>
+</tr>
+<tr class="odd">
+<td><code>BistInstrument</code></td>
+<td>MBIST/LBIST请求、运行、状态与结果</td>
+<td>第09章</td>
+</tr>
+<tr class="even">
+<td><code>ToggleHandshake</code></td>
+<td>独立时钟事件下的请求确认传送</td>
+<td>第10章</td>
+</tr>
+<tr class="odd">
+<td><code>src/run_examples.py</code></td>
+<td>运行检查并导出CSV/JSON</td>
+<td>本章</td>
+</tr>
+</tbody>
+</table>
+<p><code>Jtag.tick()</code>对应一个完整TCK周期：先在上升沿根据当前状态执行Capture或Shift，再进入下一状态，并在对应Update状态的下降沿提交更新。返回的<code>tdo</code>是该周期上升沿采样的移出位。逐周期表据此记录前后状态。</p>
+<p><code>Wrapper</code>采用事务层次的Capture、Shift、Update操作，展示指令和数据寄存器的选择；WBY是仅移位存储。它没有对WRCK双边沿波形、WRSTN引脚和不同WBR方向电路进行完整仿真。</p>
+<p><code>BistInstrument</code>的测试执行通过<code>test_tick()</code>推进，主机扫描不会自动替代测试时钟。控制跨域在该类中按收到请求后的数字事件表示；第10章的<code>ToggleHandshake</code>单独检查请求与数据的跨时钟传送规则。</p>
+<h3 id="已执行的检查内容">4.3 已执行的检查内容</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>检查对象</th>
+<th>主要检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TAP</td>
+<td>16个起始状态复位、全部状态可达、IR捕获、IDCODE、旁路、Pause及Update时刻</td>
+</tr>
+<tr class="even">
+<td>串行位序</td>
+<td>单寄存器、双芯片IR/DR、不同数据组合的写入与读出</td>
+</tr>
+<tr class="odd">
+<td>SIB</td>
+<td>四种网络状态之间全部16种转换、旧长度移位、新长度生效、数据保持</td>
+</tr>
+<tr class="even">
+<td>1500事务</td>
+<td>WIR选择、WBR传送、WBY旁路与WBR保持</td>
+</tr>
+<tr class="odd">
+<td>边界扫描概念例</td>
+<td>驱动0/1与固定为0故障的捕获比较</td>
+</tr>
+<tr class="even">
+<td>MBIST</td>
+<td>正常完成、具体存储单元故障、首次失败记录及读回</td>
+</tr>
+<tr class="odd">
+<td>LBIST</td>
+<td>正常与故障签名、独立参考计算、运行参数锁存</td>
+</tr>
+<tr class="even">
+<td>执行控制</td>
+<td>测试时钟未运行时请求等待、关闭SIB后继续运行、重复读取和显式终止</td>
+</tr>
+<tr class="odd">
+<td>跨时钟握手</td>
+<td>不同事件间隔下请求只接收一次，以及连续两次数据传送</td>
+</tr>
+<tr class="even">
+<td>周期计算</td>
+<td>IR/DR路径、网络配置开销与重复访问总周期</td>
+</tr>
+</tbody>
+</table>
+<p>这里的检查结论针对交付的教学模型。芯片实现还需在真实RTL或门级网表、具体IP描述与相应标准要求下完成验证。</p>
+<h2 id="查看逐次结果">5. 查看逐次结果</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>输出文件</th>
+<th>主要内容</th>
+<th>建议阅读方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>examples/tap_ir_1010.csv</code></td>
+<td>IR装载的10个TCK记录</td>
+<td>与第02章和图05逐行比较</td>
+</tr>
+<tr class="even">
+<td><code>examples/sib_all_topologies.csv</code></td>
+<td>两个SIB的16种重配置</td>
+<td>检查本次长度和下一次长度</td>
+</tr>
+<tr class="odd">
+<td><code>examples/sib_example.csv</code></td>
+<td>打开M、写M、读M、关闭M</td>
+<td>按TDI时间顺序手工计算</td>
+</tr>
+<tr class="even">
+<td><code>examples/access_cost.csv</code></td>
+<td>1～10次访问的三种周期计算</td>
+<td>与图15及第08章比较</td>
+</tr>
+<tr class="odd">
+<td><code>examples/boundary_scan_example.csv</code></td>
+<td>引脚驱动与固定故障比较</td>
+<td>区分激励值与捕获值</td>
+</tr>
+<tr class="even">
+<td><code>examples/lbist_good_trace.csv</code></td>
+<td>正常逻辑的12步PRPG/MISR</td>
+<td>逐步计算最终0x9</td>
+</tr>
+<tr class="odd">
+<td><code>examples/lbist_fault_trace.csv</code></td>
+<td>故障逻辑的12步响应和签名</td>
+<td>查看最终0xE的产生过程</td>
+</tr>
+<tr class="even">
+<td><code>examples/bist_results.json</code></td>
+<td>两类BIST在正常及故障条件下的结果</td>
+<td>将状态位与失效信息一起解释</td>
+</tr>
+</tbody>
+</table>
+<p>例如 <code>sib_example.csv</code> 的首次操作只移入两个SIB；Update后，MBIST的8位数据寄存器才出现在后续扫描中。因此，首次开通的位数为2，而随后的写入、读回和关闭都各使用10位。这组操作不含IR选择和复位，总计52个TCK。</p>
+<h2 id="怎样开展真实硬件验证">6. 怎样开展真实硬件验证</h2>
+<h3 id="协议与结构检查">6.1 协议与结构检查</h3>
+<p>按RTL或网表生成真实TAP波形，比较每个TCK上的TMS、TDI和有效TDO位。对每条指令确认所选寄存器和总长度，并验证Update前后控制值。对1500检查WIR选择、单元方向和WRCK时序；对1687检查各ScanMux和SIB选择条件。</p>
+<h3 id="测试资源检查">6.2 测试资源检查</h3>
+<p>MBIST检查写入与读取是否到达目标宏，读响应是否与正确的期望值和地址比较，末次响应是否被处理后才置完成。LBIST检查初始化、PRPG演化、扫描装载、捕获脉冲、未知值处理和MISR更新，确保预期签名与同一组条件对应。<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<h3 id="异常行为检查">6.3 异常行为检查</h3>
+<p>增加请求未接受、目标时钟暂停、非法配置、执行超时、中途终止、TAP复位和局部复位。对每种情况预先规定软件能够读出的状态和恢复步骤。对于运行期间测试，还需核对功能数据保护、内核接口隔离以及恢复后软件状态。</p>
+<h3 id="工具输出与最终芯片操作比较">6.4 工具输出与最终芯片操作比较</h3>
+<p>将转换得到的芯片级向量施加到同一设计，在仿真中比较配置字段、仪器选择、执行状态和输出结果。局部PDL的同一个操作移入不同SoC后，可以产生不同长度和不同位序的外部向量；保持一致的是仪器端的预期行为。<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<h2 id="把教程方法用于dft-agent">7. 把教程方法用于DFT Agent</h2>
+<p>自动化流程可以先构建资源表，记录实例名、标准接口、寄存器宽度、时钟、电源、复位、允许模式和预期结果来源。读取现有设计文件后，先进行结构检查，再生成过程和访问向量，随后运行仿真并解释差异。</p>
+<table>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>输入</th>
+<th>可检查的输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>识别测试资源</td>
+<td>设计规格、网表、IP描述</td>
+<td>实例与访问方式清单</td>
+</tr>
+<tr class="even">
+<td>建立访问模型</td>
+<td>BSDL、CTL、ICL</td>
+<td>指令、寄存器长度和可达性</td>
+</tr>
+<tr class="odd">
+<td>生成操作过程</td>
+<td>PDL或IP测试步骤</td>
+<td>配置、启动、等待、读取顺序</td>
+</tr>
+<tr class="even">
+<td>转换至芯片接口</td>
+<td>访问模型和仪器过程</td>
+<td>TMS/TDI、预期TDO及比较掩码</td>
+</tr>
+<tr class="odd">
+<td>运行仿真</td>
+<td>真实设计与测试向量</td>
+<td>状态、寄存器和执行结果</td>
+</tr>
+<tr class="even">
+<td>分析不一致</td>
+<td>预期结果与实际波形</td>
+<td>具体位置、相关配置和待修改对象</td>
+</tr>
+<tr class="odd">
+<td>再次检查</td>
+<td>当前设计和当前过程</td>
+<td>测试通过状态及可重现输出</td>
+</tr>
+</tbody>
+</table>
+<p>若访问长度错误，应先检查结构和网络配置；若数据已到目标寄存器但测试未启动，应检查请求、时钟与执行许可；若测试完成但签名不同，应检查图案、初始化、时钟和响应处理。这样可以把分析集中在与现象直接相关的对象上。</p>
+<h2 id="重建插图与阅读版本">8. 重建插图与阅读版本</h2>
+<p>所有示意图均由可编辑SVG与绘图源代码提供。生成SVG需要Python、Pillow和Noto CJK字体，并另附TAP状态图的Graphviz DOT源码；转换PNG使用Inkscape。离线HTML使用Pandoc生成，所有插图直接嵌入页面，公式以MathML呈现。</p>
+<p>在具备这些工具的环境执行：</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/draw_figures.py</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/build_book.py</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/check_documents.py</span></code></pre></div>
+<p><code>draw_figures.py</code>生成21张SVG及PNG，<code>build_book.py</code>生成汇总Markdown、分章HTML和自包含阅读页；<code>check_documents.py</code>检查章节、相对链接、脚注、图片和结构。阅读现有交付文件无需安装这些生成工具。</p>
+<p>PDF使用Pandoc读取正文结构，并通过ReportLab排版，内嵌中文字体与清晰插图，适合连续阅读与批注。生成程序使用Pillow、fontTools和Matplotlib处理字体、图像与公式；在具备相应环境时执行<code>python3 src/export_pdf.py</code>可重建。Markdown保留公式源码、表格、代码和相对图片路径，适合在Obsidian或Markdown编辑器中继续编辑。</p>
+<h2 id="练习与参考答案">9. 练习与参考答案</h2>
+<p><strong>练习1</strong>：PDL中的一次寄存器写入在芯片级扫描后未生效，应怎样分步检查？</p>
+<p>答案：先检查路径是否可达及长度是否正确，再检查数据位序和目标寄存器选择，随后检查Update、Select、复位及写入条件；确认寄存器已经更新后再检查仪器内部的请求接收行为。</p>
+<p><strong>练习2</strong>：一个测试向量文件可以在不同芯片版本上直接复用吗？</p>
+<p>答案：先比较访问入口、IR编码、寄存器宽度、网络结构及预期值。若这些条件发生变化，应使用当前ICL和仪器过程重新生成芯片级向量，并仿真确认。</p>
+<p><strong>练习3</strong>：看到<code>121/121 passed</code>，能够得出什么结论？</p>
+<p>答案：本次运行的121项数字模型检查均满足各自预期。其范围包括本文列出的访问和教学执行行为。具体芯片需要运行真实实现对应的结构、时序和故障测试。</p>
+<p><strong>练习4</strong>：图15中选择性网络在一次访问时为何可能用更多周期？</p>
+<p>答案：先打开分支需要额外扫描。应把开通、重复访问和最终关闭的总成本一起计算，再按实际访问次数比较。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Texas Instruments. IEEE 1149.1 (JTAG) Testability Primer. <a href="https://www.ti.com/lit/an/ssya002c/ssya002c.pdf" class="uri">https://www.ti.com/lit/an/ssya002c/ssya002c.pdf</a> 。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>IEEE SA. IEEE 1500-2022. <a href="https://standards.ieee.org/ieee/1500/7704/" class="uri">https://standards.ieee.org/ieee/1500/7704/</a> 。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>IEEE SA. IEEE 1687-2014. <a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a> 。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Siemens. Tessent IJTAG. <a href="https://www.siemens.com/en-us/products/ic/tessent/test/ijtag/" class="uri">https://www.siemens.com/en-us/products/ic/tessent/test/ijtag/</a> ；Tessent IJTAG course description. <a href="https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184" class="uri">https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184</a> 。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Synopsys. TestMAX Access. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html</a> ；TestMAX DFT. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft.html</a> 。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Synopsys. TestMAX Access. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft/testmax-access.html</a> ；TestMAX DFT. <a href="https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft.html" class="uri">https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-dft.html</a> 。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Synopsys. SLM Built-in Self-Test (BIST) IP Datasheet. <a href="https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf" class="uri">https://origin-www.synopsys.com/content/dam/synopsys/solutions/slm/datasheets/slm-bist-ip-ds.pdf</a> 。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>IEEE SA. IEEE 1687-2014. <a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a> 。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Siemens. Tessent IJTAG. <a href="https://www.siemens.com/en-us/products/ic/tessent/test/ijtag/" class="uri">https://www.siemens.com/en-us/products/ic/tessent/test/ijtag/</a> ；Tessent IJTAG course description. <a href="https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184" class="uri">https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=259862-US_____EDA__2024.3_1184</a> 。<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

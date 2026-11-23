@@ -1,0 +1,257 @@
+{
+  "passed": true,
+  "models": 25,
+  "numeric_checks": 47,
+  "scope": "Explicit teaching models for arithmetic, scheduling, repair and timing",
+  "tessent_execution": "not_run",
+  "results": {
+    "01_runtime": {
+      "cycles": 10276,
+      "run_us": 102.76,
+      "access_us": 17.6,
+      "total_us": 120.36000000000001
+    },
+    "01_area": {
+      "one_controller_um2": 7000,
+      "two_controllers_um2": 9400,
+      "saving_percent": 25.53191489361702
+    },
+    "01_exercise": {
+      "run_us": 32.0,
+      "load_us": 48.0
+    },
+    "02_address": {
+      "word_address_bits": 10,
+      "row": 90,
+      "column": 6,
+      "recombined": 726
+    },
+    "02_byte_mask": {
+      "old": "0xa55a33cc",
+      "data": "0x12345678",
+      "mask": "0xff00ff",
+      "result": "0xa5343378"
+    },
+    "02_capacity": {
+      "words": 2048,
+      "word_bits": 64,
+      "address_bits": 11,
+      "capacity_bits": 131072,
+      "capacity_kib": 16.0,
+      "march_accesses": 20480
+    },
+    "04_march": {
+      "accesses": 160,
+      "phase_accesses": {
+        "UP_INIT": 16,
+        "UP_FLIP": 32,
+        "UP_RESTORE": 32,
+        "DOWN_FLIP": 32,
+        "DOWN_RESTORE": 32,
+        "DOWN_VERIFY": 16
+      },
+      "address8_read_indices": [
+        32,
+        64,
+        94,
+        126,
+        151
+      ],
+      "fault_instances": 512
+    },
+    "05_soft_program": {
+      "program_bits": 544,
+      "load_us": 29.6,
+      "run_us": 1.76,
+      "once_us": 31.360000000000003,
+      "load_share_percent": 94.38775510204081,
+      "100_runs_one_load_us": 205.6,
+      "100_runs_each_load_us": 3136.0000000000005
+    },
+    "05_retention": {
+      "one_background_us": 510.24,
+      "two_backgrounds_us": 1020.48
+    },
+    "05_exercise": {
+      "load_us": 32.0,
+      "run_us": 51.2,
+      "total_us": 83.2
+    },
+    "06_power": {
+      "macro_mw": 16.0,
+      "three_macros_mw": 48.0,
+      "current_ma": 75.0,
+      "drop_mv": 18.75
+    },
+    "06_schedule": {
+      "jobs": [
+        {
+          "name": "A",
+          "controller": "C1",
+          "start_us": 0,
+          "end_us": 100,
+          "power_mw": 60
+        },
+        {
+          "name": "B",
+          "controller": "C1",
+          "start_us": 100,
+          "end_us": 180,
+          "power_mw": 30
+        },
+        {
+          "name": "C",
+          "controller": "C2",
+          "start_us": 100,
+          "end_us": 220,
+          "power_mw": 50
+        }
+      ],
+      "intervals": [
+        {
+          "start_us": 0,
+          "end_us": 100,
+          "active": [
+            "A"
+          ],
+          "power_mw": 72
+        },
+        {
+          "start_us": 100,
+          "end_us": 180,
+          "active": [
+            "B",
+            "C"
+          ],
+          "power_mw": 92
+        },
+        {
+          "start_us": 180,
+          "end_us": 220,
+          "active": [
+            "C"
+          ],
+          "power_mw": 62
+        }
+      ],
+      "makespan_us": 220,
+      "serial_us": 300,
+      "reduction_percent": 26.666666666666668,
+      "disjoint_A_C_lower_bound_us": 220
+    },
+    "06_access_bandwidth": {
+      "one_load_us": 102.4,
+      "three_loads_us": 307.2
+    },
+    "06_geometry": {
+      "design_diagonal_um": 5000.0,
+      "limit_um": 750.0,
+      "cluster_diagonal_um": 750.0,
+      "hpwl_um": 1050
+    },
+    "06_dimensions": {
+      "shared_positions": 2048,
+      "shared_us": 204.8,
+      "separate_us": 102.4
+    },
+    "07_comparison": {
+      "time_reduction_percent": 33.33333333333333,
+      "hpwl_increase_percent": 80.0,
+      "minimum_steps_from_power": 2
+    },
+    "08_ijtag": {
+      "path_bits": 50,
+      "access_us": 5.8,
+      "one_scan_us": 2.5
+    },
+    "08_repair": {
+      "defects": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "solutions": [
+        {
+          "rows": [
+            1
+          ],
+          "columns": [
+            5
+          ]
+        }
+      ],
+      "solutions_after_added_defect": [],
+      "exercise_solutions": [
+        {
+          "rows": [
+            2
+          ],
+          "columns": [
+            4
+          ]
+        }
+      ]
+    },
+    "08_repair_load": {
+      "bits_per_macro": 8,
+      "four_macros_bits": 32,
+      "fetch_us": 0.3,
+      "shift_us": 1.6,
+      "total_us": 1.9000000000000001
+    },
+    "08_system_test": {
+      "words": 16384,
+      "march_us": 819.2,
+      "one_copy_us": 40.96,
+      "both_copies_us": 81.92,
+      "service_us": 911.12
+    },
+    "09_setup": {
+      "path_ns": 3.38,
+      "budget_250mhz_ns": 3.65,
+      "slack_250mhz_ns": 0.27,
+      "slack_333mhz_ns": -0.73,
+      "pipeline_delays_ns": [
+        1.3299999999999998,
+        2.23
+      ],
+      "pipeline_slacks_ns": [
+        1.32,
+        0.41999999999999993
+      ],
+      "minimum_period_ns": 3.73,
+      "maximum_frequency_mhz": 268.0965147453083
+    },
+    "09_hold_and_pipeline": {
+      "hold_before_ns": -0.04999999999999999,
+      "hold_after_ns": 0.030000000000000027,
+      "cycles_latency2": 258,
+      "cycles_latency3": 259
+    },
+    "09_area_speed": {
+      "before_um2": 11300,
+      "after_um2": 9200,
+      "saving_percent": 18.58407079646018,
+      "before_us": 40.0,
+      "after_us": 50.0
+    },
+    "10_timeout": {
+      "timeout_us": 177.60000000000002
+    },
+    "10_repeated_runs": {
+      "old_once_us": 210,
+      "new_once_us": 240,
+      "old_ten_us": 2010,
+      "new_ten_us": 1680
+    }
+  }
+}

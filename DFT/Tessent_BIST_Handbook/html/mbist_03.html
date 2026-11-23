@@ -1,0 +1,537 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MBIST 03 DftSpecification与最小插入流程 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="current" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../docs/mbist/03_DftSpecification%E4%B8%8E%E6%9C%80%E5%B0%8F%E6%8F%92%E5%85%A5%E6%B5%81%E7%A8%8B.md" download>下载本页 Markdown 源文件</a></p><h1 id="mbist-03-dftspecification与最小插入流程">MBIST 03 DftSpecification与最小插入流程</h1>
+<p><a href="index.html">大手册总目录</a> · <a href="index_mbist.html">MBIST 导读</a> · <a href="mbist_02.html">上一篇：工程输入与存储器识别</a> · <a href="mbist_04.html">下一篇：March算法与硬编码UDA</a></p>
+<p>生成可检查的 DftSpecification，并用分阶段脚本完成规划、插入和测试生成。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>本章工作</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>输入</td>
+  <td>已识别的设计与 Memory TCD、时钟、测试访问与分组参数</td>
+</tr>
+<tr>
+  <td>输出</td>
+  <td>初始及最终配置、TSDB、ICL、Patterns 配置和阶段日志</td>
+</tr>
+<tr>
+  <td>配套文件</td>
+  <td><a href="lab_mbist_tessent.html">MBIST 实验目录</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>本章命令以 <code>labs/mbist_tessent/</code> 为当前目录。Tessent 配置与 Tcl 接口采用 2025.1 Revision 36。</p>
+<h2 id="1-四类配置对象">1. 四类配置对象</h2>
+<h3 id="11-配置树与命令执行顺序">1.1 配置树与命令执行顺序</h3>
+<p>Tessent 配置文件由专用配置语法解释花括号中的 wrapper、属性和值。以下四类对象应分别保存和审查。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>对象</th>
+  <th>解决的问题</th>
+  <th>主要阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>DefaultsSpecification</code></td>
+  <td>自动规划时采用什么默认限制</td>
+  <td>创建 DFT 配置之前</td>
+</tr>
+<tr>
+  <td><code>DftSpecification</code></td>
+  <td>生成哪些控制器、接口和硬件能力</td>
+  <td>硬件生成之前</td>
+</tr>
+<tr>
+  <td><code>MemoryOperationsSpecification</code></td>
+  <td>自定义 Algorithm 与 OperationSet 的内容</td>
+  <td>硬编码生成前或软算法加载时</td>
+</tr>
+<tr>
+  <td><code>PatternsSpecification</code></td>
+  <td>本次如何配置、启动和检查已存在的测试硬件</td>
+  <td>测试激励生成阶段</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>extra_algorithms</code> 定义增加的硬件算法支持，Patterns 则选择本次运行的算法。运行选择必须满足已经生成的硬件能力或软加载资源，因此两类配置应共同检查。<sup class="footnote-ref" id="fnref-1"><a href="#fn-1">1</a></sup></p>
+<h3 id="12-查询语法与实际值">1.2 查询语法与实际值</h3>
+<pre><code class="language-tcl">help set_memory_instance_options
+help set_config_value
+report_config_syntax DefaultsSpecification/DftSpecification/MemoryBist
+
+set spec [create_dft_specification]
+report_config_data $spec
+report_config_data ${spec}/MemoryBist/Controller(c1) -show_unspecified
+</code></pre>
+<p><code>report_config_syntax</code> 用来查看当前版本支持的结构与参数；<code>report_config_data</code> 查看当前对象内容。<code>-show_unspecified</code> 有助于看到未显式写入文件的默认项。对某个属性，进一步使用 <code>get_config_value</code> 查询。保存实际报告，比仅保存一份输入 Tcl 更有助于复现。<sup class="footnote-ref" id="fnref-1-1"><a href="#fn-1">1</a></sup></p>
+<h3 id="13-微程序指令控制器批次与测试阶段">1.3 微程序指令、控制器批次与测试阶段</h3>
+<p><code>MicroProgram/Instruction</code> 是 March 微程序的一条指令；<code>DftSpecification/.../Controller/Step</code> 是控制器内的一批存储器；<code>PatternsSpecification/.../TestStep</code> 则是测试图形中的一次执行阶段。它们分别描述指令、同时测试的成员和运行阶段。</p>
+<p><a href="../assets/mbist/03_levels.svg" target="_blank" rel="noopener"><img src="../assets/mbist/03_levels.svg" alt="图 3 微程序、控制器步骤与测试图形" /></a></p>
+<p>例如，Controller(c1) 的第一个 Step 可以包含两个 SRAM，每个 SRAM 都执行完整的六阶段 March C−。两个 SRAM 都完成该 Step 所选择的完整算法。一个 Patterns 的 TestStep 又可能同时启动多个 Controller。</p>
+<h3 id="14-导出修改与重新导入">1.4 导出、修改与重新导入</h3>
+<pre><code class="language-tcl">write_config_data reports/auto.dft_spec -wrappers $spec
+</code></pre>
+<p>导出的完整 DFT 配置中还包括 IJTAG、时钟和其他相关对象。外部编辑时应保留这些信息。<a href="mbist_07.html">外部优化与精确配置导入</a>提供一种保守方法：只改现有控制器内的 Step 归属，完整保留每个 MemoryInterface 的原有配置；然后在一个重新加载相同设计和库的干净会话中直接读入完整配置。</p>
+<pre><code class="language-tcl"># 已加载相同设计、TCD、时钟和约束，且 check_design_rules 已通过。
+# 此分支不再调用 create_dft_specification。
+read_config_data reports/edited.dft_spec
+set spec [get_config_elements DftSpecification]
+process_dft_specification -validate_only
+</code></pre>
+<p>避免“导入外部结果以后又调用自动规划”而覆盖自己的调整。编辑后通过校验，也不表示功率和时序都已完成验证；它首先证明工具配置结构和适用规则可以接受。</p>
+<hr />
+<h2 id="2-最小插入流程">2. 最小插入流程</h2>
+<h3 id="21-主流程代码">2.1 主流程代码</h3>
+<p>下面是便于阅读的主流程，不包含具体 PDK 和项目库路径。<code>site_load_design.tcl</code>、<code>site_access_setup.tcl</code> 是本例要求工程自行提供的脚本，不是 Tessent 内置命令。</p>
+<pre><code class="language-tcl">set_context dft -rtl
+set_tsdb_output_directory ./work/baseline/tsdb
+
+# 现场脚本：读取 Tessent 单元库、Memory TCD 与完整 RTL。
+source site_load_design.tcl
+set_current_design mbist_lab
+set_design_level physical_block
+set_dft_specification_requirements -memory_test on
+add_clocks CLK -period 10ns -label clka
+
+# 现场脚本：测试模式、复位、门控与块级测试访问安排。
+source site_access_setup.tcl
+
+# 规划参数在 create_dft_specification 之前设置。
+set_defaults_value DftSpecification/MemoryBist/max_steps_per_controller 4
+set_defaults_value DftSpecification/MemoryBist/max_memories_per_step 4
+set_defaults_value DftSpecification/MemoryBist/max_power_per_step 60
+
+report_memory_instances
+check_design_rules
+set spec [create_dft_specification]
+report_config_data ${spec}/MemoryBist
+write_config_data ./work/baseline/auto.dft_spec -wrappers $spec
+
+# 在此处调整算法、软微程序资源或精确分组。
+process_dft_specification -validate_only
+process_dft_specification
+extract_icl
+
+set pat_spec [create_patterns_specification]
+report_config_data $pat_spec
+
+# 在此处选择实际执行算法和全地址测试范围。
+process_patterns_specification
+
+# 仿真库与仿真器选项按工程环境配置。
+set_simulation_library_sources -v ./models/sram_sim.v -v ./models/stdcells.v
+run_testbench_simulations
+check_testbench_simulations
+</code></pre>
+<p>各命令构成的阶段顺序依据原厂流程；库、访问、时钟与仿真设置必须由实际工程补全。<sup class="footnote-ref" id="fnref-1-2"><a href="#fn-1">1</a></sup></p>
+<h3 id="22-每一阶段的作用与输出">2.2 每一阶段的作用与输出</h3>
+<p><strong>设计加载。</strong> 工具必须看到正确的顶层、子模块及存储器测试描述。在这一阶段完成模块解析、库模型和层次检查，再将明确的实例清单交给分组程序。</p>
+<p><strong>规则检查。</strong> <code>check_design_rules</code> 分析测试时钟、存储器可访问性等条件，并进入后续规划所需状态。对每个 DRC，先理解电路含义和工具建议，再决定修改设计、补充约束或使用适用的自动修复，不以“减少告警数量”为唯一目标。</p>
+<p><strong>创建配置。</strong> <code>create_dft_specification</code> 产生可检查的结构方案。这是分组算法与工具实现之间最重要的边界：此时能看到实际 Controller/Step/MemoryInterface 归属，但尚未等同于完成所有硬件生成。</p>
+<p><strong>配置校验。</strong> <code>process_dft_specification -validate_only</code> 检查配置，不生成测试 RTL、不修改设计。尤其在手工移动接口或替换算法后，应单独运行并保存日志。<sup class="footnote-ref" id="fnref-1-3"><a href="#fn-1">1</a></sup></p>
+<p><strong>生成与插入。</strong> <code>process_dft_specification</code> 根据最终配置生成测试逻辑并连接到设计。TSDB 中保存生成的测试部件及修改后的设计；实际文件位置以运行日志为准。<code>-no_insertion</code> 用于只生成测试逻辑；需要连接到设计时，采用本例的正式插入过程并检查修改后的设计。<sup class="footnote-ref" id="fnref-1-4"><a href="#fn-1">1</a></sup></p>
+<p><strong>访问描述与激励。</strong> <code>extract_icl</code> 提取测试访问结构。之后生成 PatternsSpecification，选择测试行为，再生成测试激励与仿真平台。读写比较逻辑正确和测试访问网络正确都需要检查。</p>
+<p><strong>验证与交付。</strong> <code>run_testbench_simulations</code> 启动仿真，<code>check_testbench_simulations</code> 检查状态。还需要检查哪些测试真正运行、是否采用完整地址、是否包含故障案例，以及是否具有正确的宏行为模型。</p>
+<h3 id="23-阶段性检查点">2.3 阶段性检查点</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>检查点</th>
+  <th>应保存的检查结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计可识别</td>
+  <td>目标宏全部在清单中，端口与时钟信息正确</td>
+</tr>
+<tr>
+  <td>方案合法</td>
+  <td>DFT 配置校验通过，实际分组与预期一致</td>
+</tr>
+<tr>
+  <td>硬件已插入</td>
+  <td>生成日志、修改后的 RTL/网表、访问结构</td>
+</tr>
+<tr>
+  <td>算法实际运行</td>
+  <td>Patterns 中的算法选择和宏端口波形一致</td>
+</tr>
+<tr>
+  <td>验证完成</td>
+  <td>明确仿真类型、地址范围、测试集合与结果</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-可移植的工程脚本">3. 可移植的工程脚本</h2>
+<h3 id="31-工程目录">3.1 工程目录</h3>
+<pre><code class="language-text">Tessent_BIST_Handbook/
+  docs/mbist/                  本部分十个章节与导读
+  assets/mbist/                十幅 SVG 与 PNG 图示
+  labs/mbist_tessent/
+    scripts/
+      site_setup.tcl          现场配置模板
+      grouping_defaults.tcl   自动规划参数
+      run_mbist.tcl           分阶段主流程
+      inspect_environment.tcl 命令与配置语法查询
+    algorithms/
+      lab_march_cminus.tcd_mem_lib
+    examples/
+      memories.csv            分组输入
+      auto_synthetic.dft_spec 配置编辑教学输入
+    tools/
+      march_reference.py      操作级模型
+      grouping_demo.py        贪心与精确划分
+      config_steps.py         Step 配置编辑
+      handbook_calculations.py 正文数值核算
+      selftest.py             程序自测
+      run_local_checks.py     本地检查入口
+      check_tcl.tcl           Tcl 文本完整性
+    results/                  算法与分组输出
+    checks/                   运行日志与汇总
+</code></pre>
+<h3 id="32-现场配置文件">3.2 现场配置文件</h3>
+<p>将 <code>scripts/site_setup.tcl</code> 复制为 <code>scripts/site_local.tcl</code>。路径采用当前机器上的真实文件，不附带或假设存在工艺厂商业 IP。</p>
+<pre><code class="language-tcl"># Copy to site_local.tcl and fill real project inputs. No foundry IP is included.
+set TOP mbist_lab
+set DESIGN_LEVEL physical_block
+set TESSENT_CELL_LIBS {}
+set RTL_FILES {}
+set MEMORY_TCD_FILES {}
+set SIM_VERILOG_FILES {}
+set CLOCKS {{CLK 10ns clka}}
+set FLOORPLAN_DEF &quot;&quot;
+set POWER_UPF &quot;&quot;
+set SITE_EXTRA_SETUP &quot;&quot;
+set SITE_SIM_SETUP &quot;&quot;
+
+# plan | insert | patterns | simulate
+set RUN_STAGE plan
+# preserve | builtin_default | builtin_extra | uda_default | uda_extra | soft
+set ALGO_MODE preserve
+set ALGORITHM LabMarchCMinus
+set OPERATION_SET SyncWR
+set CONTROLLERS {c1}
+set SOFT_INSTRUCTIONS 16
+
+# Empty = automatic planning. Full exported DftSpecification = exact-plan import.
+set MANUAL_DFT_SPEC &quot;&quot;
+set GROUPING_TAGS &quot;&quot;
+set PHYSICAL_CLUSTER_RATIO &quot;&quot;
+
+# Read names from the generated pattern specification, not from this example.
+set PATTERN_MBIST_SCOPES {
+    Patterns(MemoryBist_P1)/TestStep(run_time_prog)/MemoryBist
+}
+set PATTERN_CONTROLLER_TARGETS {}
+# Example only; replace with the real generated instance path:
+# set PATTERN_CONTROLLER_TARGETS {
+#   Patterns(MemoryBist_P1)/TestStep(run_time_prog)/MemoryBist/Controller(mbist_lab_rtl_tessent_mbist_c1_controller_inst)
+# }
+set FULL_ADDRESS_TEST 1
+</code></pre>
+<p><code>CONTROLLERS</code> 是 DFT 配置中的控制器标识；<code>PATTERN_CONTROLLER_TARGETS</code> 是生成后 Patterns 配置中的完整控制器对象路径。这两个字段分别使用配置标识和生成对象路径。第一次运行可以先用 <code>RUN_STAGE plan</code> 检查前者；需要 Patterns 对象时，生成初始配置后查看 <code>02_initial.pat_spec</code>。</p>
+<p><code>ALGO_MODE</code> 的含义如下。切换到内置算法模式时，还必须把 <code>ALGORITHM</code> 改成实际存在、经过库兼容性确认的名称；模板里的 <code>LabMarchCMinus</code> 是本教材提供的 UDA。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>模式</th>
+  <th>生成阶段</th>
+  <th>运行阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>preserve</code></td>
+  <td>保留库默认配置</td>
+  <td>使用生成的默认测试计划</td>
+</tr>
+<tr>
+  <td><code>builtin_default</code></td>
+  <td>覆盖默认内置算法</td>
+  <td>显式选择该算法以便审查</td>
+</tr>
+<tr>
+  <td><code>builtin_extra</code></td>
+  <td>增加一个内置算法</td>
+  <td>显式选择新增算法</td>
+</tr>
+<tr>
+  <td><code>uda_default</code></td>
+  <td>自定义算法作为默认硬编码算法</td>
+  <td>显式选择自定义算法</td>
+</tr>
+<tr>
+  <td><code>uda_extra</code></td>
+  <td>保留默认算法并增加 UDA</td>
+  <td>显式选择 UDA</td>
+</tr>
+<tr>
+  <td><code>soft</code></td>
+  <td>预留软微程序资源和所需 OperationSet</td>
+  <td>加载 UDA，生成下载和执行序列</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-主流程脚本">3.3 主流程脚本</h3>
+<p>主脚本检查输入文件，并为每次运行使用独立 TSDB。日志与配置保存在相应工作目录。<code>require_config</code> 和 <code>ensure_wrapper</code> 是脚本中定义的普通 Tcl 辅助过程。</p>
+<pre><code class="language-tcl"># Entry: tessent -shell -dofile scripts/run_mbist.tcl
+# Requires a project-specific scripts/site_local.tcl and licensed Tessent.
+set ROOT [file normalize [file join [file dirname [info script]] ..]]
+set LOCAL [file join $ROOT scripts site_local.tcl]
+if {![file isfile $LOCAL]} {
+    error &quot;Create scripts/site_local.tcl from site_setup.tcl; real RTL and libraries are required.&quot;
+}
+source $LOCAL
+proc require_file {path} {
+    if {![file isfile $path]} {error &quot;Missing file: $path&quot;}
+}
+proc require_config {path} {
+    set n [get_config_elements $path -count]
+    if {$n != 1} {error &quot;Expected one config object; found $n: $path&quot;}
+}
+proc ensure_wrapper {path} {
+    set n [get_config_elements $path -count]
+    if {$n == 0} {add_config_element $path}
+    require_config $path
+}
+foreach list_name {TESSENT_CELL_LIBS RTL_FILES MEMORY_TCD_FILES} {
+    if {[llength [set $list_name]] == 0} {error &quot;$list_name must not be empty&quot;}
+    foreach f [set $list_name] {require_file $f}
+}
+if {$RUN_STAGE ni {plan insert patterns simulate}} {error &quot;Invalid RUN_STAGE&quot;}
+if {$ALGO_MODE ni {preserve builtin_default builtin_extra uda_default uda_extra soft}} {
+    error &quot;Invalid ALGO_MODE&quot;
+}
+set OUT [file join $ROOT work]
+if {[info exists ::env(MBIST_WORK)]} {set OUT [file normalize $::env(MBIST_WORK)]}
+if {[file exists [file join $OUT tsdb]]} {
+    error &quot;Existing TSDB found. Select a fresh MBIST_WORK directory; do not overwrite a prior run.&quot;
+}
+file mkdir [file join $OUT reports]
+
+set_context dft -rtl
+set_tsdb_output_directory [file join $OUT tsdb]
+foreach f $TESSENT_CELL_LIBS {read_cell_library $f}
+foreach f $MEMORY_TCD_FILES {read_core_descriptions $f}
+if {$ALGO_MODE in {uda_default uda_extra}} {
+    read_core_descriptions [file join $ROOT algorithms lab_march_cminus.tcd_mem_lib]
+}
+foreach f $RTL_FILES {read_verilog $f}
+set_current_design $TOP
+set_design_level $DESIGN_LEVEL
+set_dft_specification_requirements -memory_test on
+foreach item $CLOCKS {
+    if {[llength $item] != 3} {error &quot;CLOCKS entries must be {port period label}&quot;}
+    lassign $item port period label
+    add_clocks $port -period $period -label $label
+}
+if {$POWER_UPF ne &quot;&quot;} {require_file $POWER_UPF; read_upf $POWER_UPF}
+if {$FLOORPLAN_DEF ne &quot;&quot;} {require_file $FLOORPLAN_DEF; read_def $FLOORPLAN_DEF}
+if {$PHYSICAL_CLUSTER_RATIO ne &quot;&quot;} {
+    if {$FLOORPLAN_DEF eq &quot;&quot;} {error &quot;This example requires a DEF for physical clustering&quot;}
+    set_memory_instance_options -physical_cluster_size_ratio $PHYSICAL_CLUSTER_RATIO
+}
+source [file join $ROOT scripts grouping_defaults.tcl]
+if {$GROUPING_TAGS ne &quot;&quot;} {require_file $GROUPING_TAGS; source $GROUPING_TAGS}
+if {$SITE_EXTRA_SETUP ne &quot;&quot;} {require_file $SITE_EXTRA_SETUP; source $SITE_EXTRA_SETUP}
+report_memory_instances
+check_design_rules
+
+# Exact import bypasses automatic specification creation in this fresh session.
+if {$MANUAL_DFT_SPEC eq &quot;&quot;} {
+    set spec [create_dft_specification]
+} else {
+    require_file $MANUAL_DFT_SPEC
+    read_config_data $MANUAL_DFT_SPEC
+    set spec [get_config_elements DftSpecification]
+    require_config $spec
+}
+write_config_data [file join $OUT reports 00_initial.dft_spec] -wrappers $spec
+
+if {$ALGO_MODE ne &quot;preserve&quot;} {
+    foreach cid $CONTROLLERS {
+        set ctl &quot;${spec}/MemoryBist/Controller($cid)&quot;
+        require_config $ctl
+        if {$ALGO_MODE eq &quot;soft&quot;} {
+            ensure_wrapper &quot;${ctl}/AlgorithmResourceOptions&quot;
+            set_config_value soft_instruction_count \
+                -in_wrapper &quot;${ctl}/AlgorithmResourceOptions&quot; $SOFT_INSTRUCTIONS
+            # The waveform operation set still has to exist in generated hardware.
+            ensure_wrapper &quot;${ctl}/AdvancedOptions&quot;
+            set_config_value extra_operation_sets \
+                -in_wrapper &quot;${ctl}/AdvancedOptions&quot; $OPERATION_SET
+        } else {
+            ensure_wrapper &quot;${ctl}/AdvancedOptions&quot;
+            if {$ALGO_MODE in {builtin_default uda_default}} {
+                set_config_value algorithm -in_wrapper &quot;${ctl}/AdvancedOptions&quot; $ALGORITHM
+                set_config_value operation_set -in_wrapper &quot;${ctl}/AdvancedOptions&quot; $OPERATION_SET
+            } else {
+                set_config_value extra_algorithms -in_wrapper &quot;${ctl}/AdvancedOptions&quot; $ALGORITHM
+                set_config_value extra_operation_sets -in_wrapper &quot;${ctl}/AdvancedOptions&quot; $OPERATION_SET
+            }
+        }
+    }
+}
+report_config_data &quot;${spec}/MemoryBist&quot; -show_unspecified
+write_config_data [file join $OUT reports 01_final.dft_spec] -wrappers $spec
+process_dft_specification -validate_only
+if {$RUN_STAGE eq &quot;plan&quot;} {exit}
+
+process_dft_specification
+extract_icl
+if {$RUN_STAGE eq &quot;insert&quot;} {exit}
+if {$ALGO_MODE eq &quot;soft&quot;} {
+    read_core_descriptions [file join $ROOT algorithms lab_march_cminus.tcd_mem_lib]
+}
+set pat_spec [create_patterns_specification]
+write_config_data [file join $OUT reports 02_initial.pat_spec] -wrappers $pat_spec
+if {$FULL_ADDRESS_TEST} {
+    if {[llength $PATTERN_MBIST_SCOPES] == 0} {error &quot;Explicit pattern MemoryBist scopes are required&quot;}
+    foreach relative $PATTERN_MBIST_SCOPES {
+        set mb &quot;${pat_spec}/$relative&quot;
+        require_config $mb
+        set_config_value reduced_address_count -in_wrapper $mb off
+    }
+}
+if {$ALGO_MODE ne &quot;preserve&quot;} {
+    if {[llength $PATTERN_CONTROLLER_TARGETS] == 0} {
+        error &quot;Inspect 02_initial.pat_spec, set PATTERN_CONTROLLER_TARGETS, then rerun in a fresh work directory.&quot;
+    }
+    foreach relative $PATTERN_CONTROLLER_TARGETS {
+        set pc &quot;${pat_spec}/$relative&quot;
+        require_config $pc
+        ensure_wrapper &quot;${pc}/AdvancedOptions&quot;
+        set_config_value apply_algorithm -in_wrapper &quot;${pc}/AdvancedOptions&quot; $ALGORITHM
+        set_config_value apply_operation_set -in_wrapper &quot;${pc}/AdvancedOptions&quot; $OPERATION_SET
+    }
+}
+write_config_data [file join $OUT reports 03_final.pat_spec] -wrappers $pat_spec
+report_config_data $pat_spec
+process_patterns_specification
+if {$RUN_STAGE eq &quot;patterns&quot;} {exit}
+
+if {[llength $SIM_VERILOG_FILES] == 0} {error &quot;Provide simulation models before simulation&quot;}
+set cmd [list set_simulation_library_sources]
+foreach f $SIM_VERILOG_FILES {require_file $f; lappend cmd -v $f}
+{*}$cmd
+if {$SITE_SIM_SETUP ne &quot;&quot;} {require_file $SITE_SIM_SETUP; source $SITE_SIM_SETUP}
+run_testbench_simulations
+check_testbench_simulations
+exit
+</code></pre>
+<p>运行入口：</p>
+<pre><code class="language-bash">cp scripts/site_setup.tcl scripts/site_local.tcl
+# 编辑 site_local.tcl：填写真实 RTL、TCD、Tessent 库和现场配置。
+MBIST_WORK=&quot;$PWD/work/baseline_01&quot; tessent -shell -dofile scripts/run_mbist.tcl
+</code></pre>
+<p>脚本只对 <code>PATTERN_MBIST_SCOPES</code> 明确列出的 MemoryBist 运行设置全地址范围；它不会保证其他未列出的图形也被修改。对于生产测试或完整地址回归，应检查每一个相关 TestStep 的实际值。</p>
+<p>此脚本提供明确的工程输入入口。填写真实 RTL、Memory TCD、单元库、测试访问设置与仿真模型后，在目标 Tessent 环境逐阶段执行。</p>
+<h2 id="4-按状态理解生成流程">4. 按状态理解生成流程</h2>
+<p>现场的 <code>SITE_SIM_SETUP</code> 若还要设置仿真库来源，应组织完整来源列表后一次提交。主脚本先把 <code>SIM_VERILOG_FILES</code> 中全部文件加入命令列表，再调用一次 <code>set_simulation_library_sources</code>。</p>
+<h3 id="41-每一步应满足的输入条件">4.1 每一步应满足的输入条件</h3>
+<p><code>create_dft_specification</code> 根据已识别设计、库、时钟和规划设置建立硬件配置。修改配置后，<code>process_dft_specification -validate_only</code> 检查其合法性；正式处理再生成和连接测试逻辑。<code>create_patterns_specification</code> 处理的是已经存在的测试结构，配置一次测试如何装载、启动和检查。<sup class="footnote-ref" id="fnref-1-5"><a href="#fn-1">1</a></sup></p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>状态</th>
+  <th>应满足的条件</th>
+  <th>下一步产生的主要结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计已读取</td>
+  <td>当前顶层、宏与库绑定正确</td>
+  <td>目标实例及设计检查报告</td>
+</tr>
+<tr>
+  <td>设计检查通过</td>
+  <td>时钟、测试要求和访问安排完整</td>
+  <td>初始 DftSpecification</td>
+</tr>
+<tr>
+  <td>硬件配置确定</td>
+  <td>实例分组、算法及资源设置已经保存</td>
+  <td>配置合法性结果</td>
+</tr>
+<tr>
+  <td>测试逻辑已插入</td>
+  <td>生成日志完成，修改后的设计可加载</td>
+  <td>插入 RTL、测试数据库与访问描述</td>
+</tr>
+<tr>
+  <td>测试图形配置确定</td>
+  <td>使用实际控制器路径，算法在硬件能力内</td>
+  <td>测试图形和仿真平台</td>
+</tr>
+<tr>
+  <td>测试平台已运行</td>
+  <td>宏与标准单元模型完整</td>
+  <td>仿真结果及失败信息</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个顺序使输入错误尽早出现。例如，接口时钟没有定义时，应在设计检查阶段修正；算法需要额外微程序资源时，应在硬件生成之前配置。已经插入硬件后更改规划参数，应重新从相同原始设计启动一次生成。</p>
+<h3 id="42-四份配置文件怎样共同使用">4.2 四份配置文件怎样共同使用</h3>
+<p>配套主脚本保存以下文件，路径相对于该次 <code>MBIST_WORK</code>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>文件</th>
+  <th>内容</th>
+  <th>阅读时的具体问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>reports/00_initial.dft_spec</code></td>
+  <td>自动生成或完整导入后的硬件配置</td>
+  <td>目标宏归属于哪些 Controller/Step？</td>
+</tr>
+<tr>
+  <td><code>reports/01_final.dft_spec</code></td>
+  <td>本次算法与资源选择后的硬件配置</td>
+  <td>默认、附加、软资源设置是否符合请求？</td>
+</tr>
+<tr>
+  <td><code>reports/02_initial.pat_spec</code></td>
+  <td>初始测试图形配置</td>
+  <td>真实控制器实例路径和测试阶段是什么？</td>
+</tr>
+<tr>
+  <td><code>reports/03_final.pat_spec</code></td>
+  <td>本次执行选择后的图形配置</td>
+  <td>实际算法、OperationSet 和地址范围是什么？</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，第一份配置显示 <code>Controller(c1)</code> 包含 <code>u_mem0</code> 与 <code>u_mem1</code>，最终配置中加入 <code>LabMarchCMinus</code>。接着应在 Patterns 的实际控制器对象中看到 <code>apply_algorithm</code> 选择该算法，并在仿真轨迹中看到对应六阶段。单独检查四份文件中的任意一份，都只能回答其中一个阶段的问题。</p>
+<h3 id="43-默认请求和实际结果分别保存">4.3 默认、请求和实际结果分别保存</h3>
+<p>工具默认值、用户设置和工具生成结果有不同用途。默认值用于了解没有显式设置时的行为；请求记录用于说明本次目标；生成结果用于后续仿真、综合和测试。报告时把三者并列，尤其要记录自动分组后实际形成的控制器数和步骤数。</p>
+<p>假设请求 <code>max_memories_per_step=4</code>，一个控制器最后得到三个 Step，成员数分别为 3、2、1。这个结果符合数量上限，具体划分还可能受功率和其他相容规则限制。若请求的某个算法未进入实际运行配置，应检查硬件算法资源、Patterns 选择对象和 <code>ALGO_MODE</code>，再生成图形。</p>
+<h2 id="5-工程运行的两个完整入口">5. 工程运行的两个完整入口</h2>
+<h3 id="51-自动规划入口">5.1 自动规划入口</h3>
+<p>先填写现场文件，将 <code>MANUAL_DFT_SPEC</code> 留空，使用 <code>RUN_STAGE plan</code>。检查实例、时钟、分组和硬件配置，再选择后续阶段。每次使用独立工作目录，可以同时保存不同功率限制或算法配置的结果。</p>
+<pre><code class="language-bash">cp scripts/site_setup.tcl scripts/site_local.tcl
+# 填写 site_local.tcl 中的真实工程输入和 RUN_STAGE。
+MBIST_WORK=work/default_plan tessent -shell -dofile scripts/run_mbist.tcl
+</code></pre>
+<p>在实际环境中，先通过 <code>scripts/inspect_environment.tcl</code> 查看本机支持的命令和配置语法。现场文件中的 Tcl 列表应使用正常列表写法，路径包含空格时用花括号或正确的 Tcl 列表构造方法保存。</p>
+<h3 id="52-完整配置导入入口">5.2 完整配置导入入口</h3>
+<p>外部编辑完成后，将 <code>MANUAL_DFT_SPEC</code> 指向同设计导出的完整配置。主脚本在重新读取相同 RTL、库和时钟后，读取该配置并执行合法性检查。此入口直接保留被导入的分组结构。</p>
+<p>导入前后比较目标实例集合，检查每个 MemoryInterface 的内容、控制器所属时钟、修复选项及算法资源。先使用 <code>RUN_STAGE plan</code> 产生可阅读结果；随后设置所需生成阶段，在新的工作目录执行。第 07 章给出了成员清单的精确改写实验。</p>
+<h2 id="6-本章练习与答案">6. 本章练习与答案</h2>
+<p><strong>练习 1。</strong> 配置中已经存在两个硬编码算法，为什么一次生成的图形仍可能只运行一个？</p>
+<p><strong>答案。</strong> DftSpecification 定义硬件可执行的能力，Patterns 定义本次运行选择。检查实际 <code>apply_algorithm</code>，并在需要时配置相应测试阶段。</p>
+<p><strong>练习 2。</strong> <code>process_dft_specification -validate_only</code> 通过后，下一份应检查的硬件结果是什么？</p>
+<p><strong>答案。</strong> 正式执行 <code>process_dft_specification</code> 后的生成日志、修改后的设计和测试数据库。随后检查访问描述及测试平台。配置合法性检查本身不产生完整硬件执行结果。</p>
+<h2 id="参考资料">参考资料</h2>
+<hr />
+<p><a href="index.html">大手册总目录</a> · <a href="index_mbist.html">MBIST 导读</a> · <a href="mbist_02.html">上一篇：工程输入与存储器识别</a> · <a href="mbist_04.html">下一篇：March算法与硬编码UDA</a></p>
+<section class="footnotes">
+<ol>
+<li id="fn-1"><p>SIEMENS EDA. <em>Tessent MemoryBIST User’s Manual: For Use With Tessent Shell</em>. Software Version 2025.1, Revision 36, 2025. 第2章，页31–58；第3章，页87–110；附录B配置语法。原厂文档公开副本：<a href="https://www.scribd.com/document/917659691/tshell-mbist-user-1">全文与目录</a>。安装版本的完整语法通过 <code>help</code> 与 <code>report_config_syntax</code> 核对。<a href="#fnref-1" class="footnote">&#8617;</a></p></li>
+</ol>
+</section>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

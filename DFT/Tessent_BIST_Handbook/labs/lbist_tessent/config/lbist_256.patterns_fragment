@@ -1,0 +1,22 @@
+AdvancedOptions {
+  ConstantPortSettings { scan_en : 0; }
+}
+Patterns(lbist_short) {
+  ClockPeriods {
+    core_clk : 10ns;
+    lbist_shift_clk : 20ns;
+    test_clock : 100ns;
+  }
+  SimulationOptions { logic_bist_debug : on; }
+  TestStep(run_and_compare) {
+    LogicBist {
+      CoreInstance(.) {
+        run_mode : run_time_prog;
+        mode_name : lbist_sa;
+        begin_pattern : 0;
+        end_pattern : 255;
+        misr_compares : 1;
+      }
+    }
+  }
+}

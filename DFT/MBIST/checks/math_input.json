@@ -7,79 +7,79 @@
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 110,
+    "line": 112,
     "tex": "\nT_G=\\sum_{i\\in G}T_i.\n",
     "display": true
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 118,
+    "line": 120,
     "tex": "\nT_G\\approx\\max_{i\\in G}T_i.\n",
     "display": true
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 138,
+    "line": 140,
     "tex": "N",
     "display": false
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 138,
+    "line": 140,
     "tex": "10N",
     "display": false
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 150,
+    "line": 152,
     "tex": "t",
     "display": false
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 150,
+    "line": 152,
     "tex": "t+2",
     "display": false
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 160,
+    "line": 162,
     "tex": "\nT_i=T_{\\mathrm{config},i}+T_{\\mathrm{entry},i}\n+\\frac{C_{\\mathrm{op},i}+C_{\\mathrm{wait},i}+C_{\\mathrm{drain},i}}{f_i}\n+T_{\\mathrm{result},i}+T_{\\mathrm{exit},i}.\n",
     "display": true
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 166,
+    "line": 168,
     "tex": "C_{\\mathrm{op},i}",
     "display": false
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 166,
+    "line": 168,
     "tex": "C_{\\mathrm{wait},i}",
     "display": false
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 166,
+    "line": 168,
     "tex": "C_{\\mathrm{drain},i}",
     "display": false
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 176,
+    "line": 178,
     "tex": "\n128\\times16=2048\n",
     "display": true
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 182,
+    "line": 184,
     "tex": "\n128\\times4+32\\times16=1024\n",
     "display": true
   },
   {
     "file": "01_存储器接口与测试控制器.md",
-    "line": 228,
+    "line": 230,
     "tex": "14N",
     "display": false
   },
@@ -313,85 +313,133 @@
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 145,
+    "line": 149,
     "tex": "10N",
     "display": false
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 157,
+    "line": 161,
     "tex": "13N",
     "display": false
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 157,
+    "line": 161,
     "tex": "14N",
     "display": false
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 157,
+    "line": 161,
     "tex": "18N",
     "display": false
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 201,
+    "line": 169,
+    "tex": "4N",
+    "display": false
+  },
+  {
+    "file": "03_March基础与经典算法.md",
+    "line": 181,
+    "tex": "5N",
+    "display": false
+  },
+  {
+    "file": "03_March基础与经典算法.md",
+    "line": 217,
     "tex": "8N",
     "display": false
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 213,
+    "line": 225,
+    "tex": "8N",
+    "display": false
+  },
+  {
+    "file": "03_March基础与经典算法.md",
+    "line": 241,
     "tex": "10N",
     "display": false
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 213,
+    "line": 241,
     "tex": "11N",
     "display": false
   },
   {
     "file": "03_March基础与经典算法.md",
-    "line": 213,
+    "line": 241,
     "tex": "10N",
     "display": false
   },
   {
+    "file": "03_March基础与经典算法.md",
+    "line": 245,
+    "tex": "11N",
+    "display": false
+  },
+  {
+    "file": "03_March基础与经典算法.md",
+    "line": 245,
+    "tex": "10N",
+    "display": false
+  },
+  {
+    "file": "03_March基础与经典算法.md",
+    "line": 247,
+    "tex": "N",
+    "display": false
+  },
+  {
+    "file": "03_March基础与经典算法.md",
+    "line": 253,
+    "tex": "14N",
+    "display": false
+  },
+  {
+    "file": "03_March基础与经典算法.md",
+    "line": 291,
+    "tex": "15N",
+    "display": false
+  },
+  {
     "file": "04_增强March与复杂故障测试.md",
-    "line": 280,
+    "line": 327,
     "tex": "\nL_1=[1+(n+5)+(n+5)+6+6+1]N=(24+2n)N.\n",
     "display": true
   },
   {
     "file": "04_增强March与复杂故障测试.md",
-    "line": 315,
+    "line": 364,
     "tex": "\nL_2=[1+(n+9)+(n+9)+10+10+1]N=(40+2n)N.\n",
     "display": true
   },
   {
     "file": "04_增强March与复杂故障测试.md",
-    "line": 501,
+    "line": 562,
     "tex": "\nL=16(N+2N+2N)+N=81N.\n",
     "display": true
   },
   {
     "file": "04_增强March与复杂故障测试.md",
-    "line": 523,
+    "line": 586,
     "tex": "\nL=16(N+5N+5N)+N=177N.\n",
     "display": true
   },
   {
     "file": "04_增强March与复杂故障测试.md",
-    "line": 572,
+    "line": 637,
     "tex": "\n\\operatorname{popcount}(q_k\\oplus q_{k+1})=1.\n",
     "display": true
   },
   {
     "file": "04_增强March与复杂故障测试.md",
-    "line": 578,
+    "line": 643,
     "tex": "\nB(q_k)=b\\oplus(k\\bmod2),\\qquad b\\in\\{0,1\\}.\n",
     "display": true
   },
@@ -949,139 +997,139 @@
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 646,
+    "line": 648,
     "tex": "\nT_{i,j}=\\langle LAS,CAS,HAS\\rangle,\n",
     "display": true
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 650,
+    "line": 652,
     "tex": "\\lambda_{i-1}",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 650,
+    "line": 652,
     "tex": "\\lambda_i",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 654,
+    "line": 656,
     "tex": "\\lambda_i",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 654,
+    "line": 656,
     "tex": "\\lambda_{i-1}",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 655,
+    "line": 657,
     "tex": "\\lambda_{i-1}",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 655,
+    "line": 657,
     "tex": "\\lambda_i",
-    "display": false
-  },
-  {
-    "file": "05_测试算法生成与选择.md",
-    "line": 701,
-    "tex": "F",
-    "display": false
-  },
-  {
-    "file": "05_测试算法生成与选择.md",
-    "line": 701,
-    "tex": "M_t",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
     "line": 703,
+    "tex": "F",
+    "display": false
+  },
+  {
+    "file": "05_测试算法生成与选择.md",
+    "line": 703,
+    "tex": "M_t",
+    "display": false
+  },
+  {
+    "file": "05_测试算法生成与选择.md",
+    "line": 705,
     "tex": "\nr_t=\\frac{|C(M_t,F)|-|C(M_{t-1},F)|}{|F|}.\n",
     "display": true
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 707,
+    "line": 709,
     "tex": "\\gamma=1",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 707,
+    "line": 709,
     "tex": "D",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 709,
+    "line": 711,
     "tex": "\n\\operatorname{EFC}(M)=\\mathbb E_{F\\sim D}\n\\left[\\frac{|C(M,F)|}{|F|}\\right],\\qquad L(M)\\le L_{\\max}.\n",
     "display": true
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 714,
+    "line": 716,
     "tex": "2/24=1/12",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 718,
+    "line": 720,
     "tex": "\na^*=\\arg\\max_{a\\in V(s')}Q_\\theta(s',a),\n",
     "display": true
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 722,
+    "line": 724,
     "tex": "\ny=r+\\gamma Q_{\\theta^-}(s',a^*).\n",
     "display": true
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 726,
+    "line": 728,
     "tex": "y=r",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 766,
+    "line": 772,
     "tex": "11N",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 845,
+    "line": 853,
     "tex": "11N",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 874,
+    "line": 882,
     "tex": "c_r,c_w",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 874,
+    "line": 882,
     "tex": "c_{\\mathrm{wait}}",
     "display": false
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 876,
+    "line": 884,
     "tex": "\nC_{\\mathrm{test}}=n_rc_r+n_wc_w+c_{\\mathrm{wait}}+c_{\\mathrm{control}}.\n",
     "display": true
   },
   {
     "file": "05_测试算法生成与选择.md",
-    "line": 880,
+    "line": 888,
     "tex": "c_{\\mathrm{control}}",
     "display": false
   },
@@ -2407,253 +2455,253 @@
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 106,
+    "line": 110,
     "tex": "8N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 106,
+    "line": 110,
     "tex": "14N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 110,
+    "line": 116,
     "tex": "N=2^m",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 110,
+    "line": 116,
     "tex": "D=(d_0,\\ldots,d_{2N-1})",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 110,
+    "line": 116,
     "tex": "m+1",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 110,
+    "line": 116,
     "tex": "0",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 110,
+    "line": 116,
     "tex": "2N-1",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 110,
+    "line": 116,
     "tex": "m",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 112,
+    "line": 118,
     "tex": "N=4",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 112,
+    "line": 118,
     "tex": "c_2c_1c_0",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 116,
+    "line": 122,
     "tex": "c_0",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 117,
+    "line": 123,
     "tex": "c_1",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 118,
+    "line": 124,
     "tex": "c_2",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 131,
+    "line": 139,
     "tex": "B(i)",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 140,
+    "line": 148,
     "tex": "x",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 140,
+    "line": 148,
     "tex": "B(i)",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 140,
+    "line": 148,
     "tex": "1-x",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 140,
+    "line": 148,
     "tex": "2\\Uparrow(ra,w\\overline a,ra)",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 142,
+    "line": 150,
     "tex": "i",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 142,
+    "line": 150,
     "tex": "x_i",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 144,
+    "line": 152,
     "tex": "\n\\begin{aligned}\nB(i)\\text{ 第一次}:&\\quad r(x_i),\\ w(\\overline{x_i}),\\ r(\\overline{x_i}),\\\\\nB(i)\\text{ 第二次}:&\\quad r(\\overline{x_i}),\\ w(x_i),\\ r(x_i).\n\\end{aligned}\n",
     "display": true
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 151,
+    "line": 159,
     "tex": "x_i",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 155,
+    "line": 169,
     "tex": "A",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 172,
+    "line": 186,
     "tex": "2N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 172,
+    "line": 186,
     "tex": "6N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 174,
+    "line": 188,
     "tex": "\nL_{2A\\_1}=N+6N+N=8N,\\qquad\nL_{2A\\_2}=N+6N+6N+N=14N.\n",
     "display": true
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 179,
+    "line": 193,
     "tex": "6N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 179,
+    "line": 193,
     "tex": "2N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 179,
+    "line": 193,
     "tex": "10N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 179,
+    "line": 193,
     "tex": "4N",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 217,
+    "line": 231,
     "tex": "x=0",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 218,
+    "line": 232,
     "tex": "1-x=1",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 233,
+    "line": 247,
     "tex": "S_R",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 233,
+    "line": 247,
     "tex": "S_F",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 233,
+    "line": 247,
     "tex": "S_F=15",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 233,
+    "line": 247,
     "tex": "S_R=3",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 253,
+    "line": 267,
     "tex": "S_F\\ne S_R",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 253,
+    "line": 267,
     "tex": "p(x)=x^4+x+1",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 253,
+    "line": 267,
     "tex": "b",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 255,
+    "line": 269,
     "tex": "\nf=S_3\\oplus b,\\qquad\nS\\leftarrow(S\\ll1)\\mathbin{\\&}15,\\qquad\nf=1\\text{ 时 }S\\leftarrow S\\oplus3.\n",
     "display": true
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 265,
+    "line": 279,
     "tex": "\\overline{\\overline{x_i}}=x_i",
     "display": false
   },
   {
     "file": "08_自适应与运行期间测试.md",
-    "line": 310,
+    "line": 332,
     "tex": "\nT_{\\mathrm{burst}}=T_{\\mathrm{acquire}}+T_{\\mathrm{save}}\n+T_{\\mathrm{test}}+T_{\\mathrm{restore}}+T_{\\mathrm{release}},\n",
     "display": true
   },
@@ -2887,241 +2935,241 @@
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 48,
+    "line": 52,
     "tex": "w^A_1(a)\\parallel w^B_1(v)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 58,
+    "line": 62,
     "tex": "w^A_0(a)\\parallel w^B_0(b)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 66,
+    "line": 72,
     "tex": "N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 68,
+    "line": 74,
     "tex": "\n\\mathcal A=\\{(i,j):0\\le i,j<N,\\ i\\ne j\\}.\n",
     "display": true
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 72,
+    "line": 78,
     "tex": "N=3",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 78,
+    "line": 84,
     "tex": "N(N-1)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 110,
+    "line": 120,
     "tex": "O(N^3)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 110,
+    "line": 120,
     "tex": "N(N-1)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 110,
+    "line": 120,
     "tex": "O(N^2)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 114,
+    "line": 128,
     "tex": "P_0",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 114,
+    "line": 128,
     "tex": "P",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 116,
+    "line": 130,
     "tex": "\n\\begin{aligned}\nM2_0:&\\quad \\Updownarrow_{P_0}(w0);\\quad\n\\text{对每个 }P:\\ \\Uparrow_P(r0);\\ \\Uparrow_P(r0,w1);\\ \\Uparrow_P(r1,w0),\\\\\nM2_1:&\\quad \\Updownarrow_{P_0}(w1);\\quad\n\\text{对每个 }P:\\ \\Uparrow_P(r1);\\ \\Uparrow_P(r1,w0);\\ \\Uparrow_P(r0,w1).\n\\end{aligned}\n",
     "display": true
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 139,
+    "line": 159,
     "tex": "i\\ne j",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 139,
+    "line": 159,
     "tex": "c_0\\ne c_1",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 148,
+    "line": 168,
     "tex": "O(N^2)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 148,
+    "line": 168,
     "tex": "O(N)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 287,
+    "line": 331,
     "tex": "\\mathcal R_0,\\mathcal R_1",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 287,
+    "line": 331,
     "tex": "\\mathcal R_U",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 301,
+    "line": 349,
     "tex": "\\mathcal R_b",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 309,
+    "line": 357,
     "tex": "\\mathcal R_U",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 309,
+    "line": 357,
     "tex": "\\mathcal R_1",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 333,
+    "line": 385,
     "tex": "S",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 335,
+    "line": 387,
     "tex": "\n\\operatorname{NOR}(S)=\\neg\\bigvee_{i\\in S}d_i.\n",
     "display": true
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 341,
+    "line": 393,
     "tex": "N_c",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 341,
+    "line": 393,
     "tex": "N_{col}",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 341,
+    "line": 393,
     "tex": "N=N_cN_{col}",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 347,
+    "line": 403,
     "tex": "\n\\begin{aligned}\n\\{&\\Updownarrow(w0);\\\\\n&\\Uparrow(r0,w1,\\operatorname{NAND}(i,i+1));\\\\\n&\\Uparrow(r1,w0);\\\\\n&\\Downarrow(r0,w1,\\operatorname{NAND}(i,i-1));\\\\\n&\\Downarrow(r1,w0);\\ \\Updownarrow(r0)\\}.\n\\end{aligned}\n",
     "display": true
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 357,
+    "line": 413,
     "tex": "2(N_c-1)",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 357,
+    "line": 413,
     "tex": "12N-2N_{col}",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 357,
+    "line": 413,
     "tex": "12N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 371,
+    "line": 433,
     "tex": "N+4N+N/2+3N=8.5N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 379,
+    "line": 445,
     "tex": "N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 380,
+    "line": 446,
     "tex": "N/2+N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 381,
+    "line": 447,
     "tex": "2N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 382,
+    "line": 448,
     "tex": "2N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 383,
+    "line": 449,
     "tex": "2N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 384,
+    "line": 450,
     "tex": "N_{col}=N/N_c",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 385,
+    "line": 451,
     "tex": "4N",
     "display": false
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 389,
+    "line": 455,
     "tex": "\nL=\\left(12+\\frac12+\\frac1{N_c}\\right)N\n=12.5N+N_{col}.\n",
     "display": true
   },
   {
     "file": "11_多端口与新型存储器扩展.md",
-    "line": 447,
+    "line": 519,
     "tex": "kN",
     "display": false
   },

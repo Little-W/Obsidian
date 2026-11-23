@@ -1,0 +1,168 @@
+[
+  {
+    "id": "S01",
+    "title": "VLSI Testing: Course Materials",
+    "authors": [
+      "Michael L. Bushnell",
+      "Vishwani D. Agrawal"
+    ],
+    "year": null,
+    "venue": "Auburn University",
+    "url": "https://www.eng.auburn.edu/~vagrawal/COURSE/lectures.html",
+    "doi": null,
+    "material": "作者课程讲义",
+    "status": "",
+    "summary": "扫描设计、组合电路测试、ATPG、故障模拟及逻辑内建自测试的基础原理。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S04",
+    "title": "TestMAX ATPG",
+    "authors": [
+      "Synopsys"
+    ],
+    "year": null,
+    "venue": "官方产品说明",
+    "url": "https://www.synopsys.com/implementation-and-signoff/test-automation/testmax-atpg.html",
+    "doi": null,
+    "material": "厂商官方资料",
+    "status": "",
+    "summary": "ATPG 软件的功能范围与测试生成流程。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S06",
+    "title": "Tessent Streaming Scan Network",
+    "authors": [
+      "Siemens"
+    ],
+    "year": null,
+    "venue": "官方产品说明",
+    "url": "https://www.siemens.com/en-us/products/ic/tessent/test/streamingscan/",
+    "doi": null,
+    "material": "厂商官方资料",
+    "status": "",
+    "summary": "芯片级扫描数据传输与核级测试组织。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S07",
+    "title": "Pinmux: Theory of Operation",
+    "authors": [
+      "OpenTitan"
+    ],
+    "year": null,
+    "venue": "开放硬件实现文档",
+    "url": "https://opentitan.org/book/hw/ip/pinmux/doc/theory_of_operation.html",
+    "doi": null,
+    "material": "官方实现文档",
+    "status": "",
+    "summary": "测试接口选择、TAP 隔离及引脚访问控制。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S11",
+    "title": "SmartATPG: A Learning-based Automatic Test Pattern Generation with Graph Convolutional Network and Reinforcement Learning",
+    "authors": [],
+    "year": 2024,
+    "venue": "DAC 2024",
+    "url": "https://61dac.conference-program.com/presentation/?id=RESEARCH1644&sess=sess147",
+    "doi": null,
+    "material": "会议正式摘要",
+    "status": "",
+    "summary": "使用图卷积网络和强化学习辅助 ATPG 搜索决策。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S13",
+    "title": "PastATPG: Public Source Repository",
+    "authors": [
+      "State Key Laboratory of Processors"
+    ],
+    "year": 2025,
+    "venue": "作者公开代码",
+    "url": "https://github.com/sklp-eda-lab/PastATPG",
+    "doi": null,
+    "material": "作者源代码与说明",
+    "status": "",
+    "summary": "部分赋值 SAT 与混合 ATPG 的程序和运行材料；论文见 B04。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S16",
+    "title": "Enhancing Test Efficiency through Automated ATPG-Aware Lightweight Scan Instrumentation",
+    "authors": [
+      "Sudipta Paria",
+      "Md Rezoan Ferdous",
+      "Aritra Dasgupta",
+      "Atri Chatterjee",
+      "Swarup Bhunia"
+    ],
+    "year": 2025,
+    "venue": "arXiv:2505.19418v1",
+    "url": "https://arxiv.org/html/2505.19418v1",
+    "doi": null,
+    "material": "作者预印本全文",
+    "status": "2025-05-26 的 v1",
+    "summary": "复用功能扫描触发器，提高内部节点可控制性与可观察性；实验分析使用 v1 的明确条件。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S18",
+    "title": "44th IEEE VLSI Test Symposium 2026: Technical Program",
+    "authors": [
+      "IEEE VLSI Test Symposium"
+    ],
+    "year": 2026,
+    "venue": "VTS 2026",
+    "url": "https://tttc-vts.org/public_html/new/2026/program/",
+    "doi": null,
+    "material": "会议正式议程",
+    "status": "会议日期：2026-04-27 至 2026-04-29",
+    "summary": "扫描重排、压缩条件下覆盖改进、部分扫描选择及低功率 LBIST 等研究题目。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S19",
+    "title": "ITC 2026 Technical Program: 15 October",
+    "authors": [
+      "IEEE International Test Conference"
+    ],
+    "year": 2026,
+    "venue": "ITC 2026",
+    "url": "https://easychair.org/smart-program/ITC2026/2026-10-15.html",
+    "doi": null,
+    "material": "会议正式议程与摘要",
+    "status": "",
+    "summary": "E-ATPG、DEFT 及压缩感知 ATPG 仿真评估等研究。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S21",
+    "title": "实验室关于集成电路 DFT 与功能安全验证等三篇论文被 ITC 2026 录用",
+    "authors": [
+      "中国科学院计算技术研究所处理器芯片全国重点实验室"
+    ],
+    "year": 2026,
+    "venue": "作者机构研究成果记录",
+    "url": "https://sklp.ict.ac.cn/yjcg/202609/t20260922_858055.html",
+    "doi": null,
+    "material": "作者机构说明",
+    "status": "页面标示日期：2026-07-24",
+    "summary": "E-ATPG 的等价逻辑重构及综合中间表达上的测试点插入。",
+    "accessed": "2026-11-19"
+  },
+  {
+    "id": "S24",
+    "title": "DeepTPI: Test Point Insertion with Deep Reinforcement Learning",
+    "authors": [],
+    "year": 2022,
+    "venue": "arXiv:2206.06975",
+    "url": "https://arxiv.org/abs/2206.06975",
+    "doi": null,
+    "material": "作者预印本",
+    "status": "",
+    "summary": "强化学习测试点插入的前期方法，用于解释后续研究的演进。",
+    "accessed": "2026-11-19"
+  }
+]

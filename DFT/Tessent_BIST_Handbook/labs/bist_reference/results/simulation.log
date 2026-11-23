@@ -1,0 +1,3 @@
+COMMAND: /workspace/scratch/c359a39f297c/work_bist/runtime/iverilog/usr/bin/vvp /workspace/scratch/c359a39f297c/work_bist/Tessent_BIST_Handbook/labs/bist_reference/results/bist_sim.vvp +OUT_DIR=/workspace/scratch/c359a39f297c/work_bist/Tessent_BIST_Handbook/labs/bist_reference/results
+
+PASS: 71 LBIST requests and 515 MBIST runs completed

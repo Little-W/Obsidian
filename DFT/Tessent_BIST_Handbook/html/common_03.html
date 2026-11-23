@@ -1,0 +1,287 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIST 总论 03 MBIST与LBIST协同集成 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="current" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../docs/common/03_MBIST%E4%B8%8ELBIST%E5%8D%8F%E5%90%8C%E9%9B%86%E6%88%90.md" download>下载本页 Markdown 源文件</a></p><h1 id="bist-总论-03-mbist与lbist协同集成">BIST 总论 03 MBIST与LBIST协同集成</h1>
+<p><a href="index.html">总目录</a> · <a href="common_02.html">上一章：工程环境与实验路线</a> · <a href="common_04.html">下一章：近期研究与方法扩展</a></p>
+<p><a href="lab_mbist_tessent.html">MemoryBIST 工程</a> · <a href="lab_lbist_tessent.html">LogicBIST 工程</a></p>
+<h2 id="1-为什么需要统一规划">1. 为什么需要统一规划</h2>
+<p>MBIST 和 LBIST 会接触同一套时钟、电源、复位、测试访问和顶层模式控制。如果两部分只在各自模块中独立验证，顶层仍可能出现测试模式争用、时钟未启用、未知值从存储器输出进入逻辑签名、或者两个分区同时启动造成峰值电流过大等问题。联合集成首先要定义设计状态、资源共享方式和执行顺序。</p>
+<p>Tessent Hybrid TestKompress/LogicBIST 可以共享部分解压缩、扫描和响应压缩结构；MemoryBIST 则继续围绕存储器接口和控制器工作。共享访问机制并不改变两类控制器各自的算法与响应处理。<sup class="footnote-ref" id="fnref-1"><a href="#fn-1">1</a></sup><sup class="footnote-ref" id="fnref-2"><a href="#fn-2">2</a></sup></p>
+<h2 id="2-在设计数据库中连接各阶段">2. 在设计数据库中连接各阶段</h2>
+<p><a href="../assets/common/02_integrated_flow.svg" target="_blank" rel="noopener"><img src="../assets/common/02_integrated_flow.svg" alt="MBIST、LBIST与综合扫描阶段的设计关系" /></a></p>
+<p>图中的阶段表示一种便于理解的组织方式。项目可以采用分层插入或厂商支持的其他顺序，但必须保存阶段间的设计和测试数据关系。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>阶段</th>
+  <th>主要输入</th>
+  <th>主要输出</th>
+  <th>后续使用者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原始设计</td>
+  <td>RTL、标准单元测试库、存储器 TCD</td>
+  <td>可分析的设计层次和实例集合</td>
+  <td>两类测试规划</td>
+</tr>
+<tr>
+  <td>MBIST 生成</td>
+  <td>宏识别、算法、分组、访问配置</td>
+  <td>插入 MemoryBIST 的 RTL、ICL、设计数据库</td>
+  <td>LBIST IP 生成或联合 RTL 阶段</td>
+</tr>
+<tr>
+  <td>Hybrid/LBIST IP 生成</td>
+  <td>当前 RTL、LogicBist/EDT/OCC 配置</td>
+  <td>含测试 IP 的 RTL 与访问描述</td>
+  <td>项目综合</td>
+</tr>
+<tr>
+  <td>综合</td>
+  <td>含测试结构的 RTL、时序库、功能与测试约束</td>
+  <td>标准单元网表与设计记录</td>
+  <td>扫描和测试点阶段</td>
+</tr>
+<tr>
+  <td>测试点与扫描</td>
+  <td>门级网表、测试时钟与模式设置</td>
+  <td>测试点、未知值控制、扫描链</td>
+  <td>故障仿真、物理实现</td>
+</tr>
+<tr>
+  <td>故障仿真</td>
+  <td>最终扫描结构、故障集合、LBIST 配置</td>
+  <td>覆盖率、PatDB、签名相关数据</td>
+  <td>图形生成与结果选择</td>
+</tr>
+<tr>
+  <td>图形与系统验证</td>
+  <td>访问描述、最终设计、测试配置</td>
+  <td>测试平台、ICL/PDL、运行结果</td>
+  <td>测试机或系统软件</td>
+</tr>
+</tbody>
+</table></div>
+<p>LBIST 配套驱动器使用 <code>input_design_id</code>、<code>ip_design_id</code>、<code>scan_design_id</code> 和 <code>fault_design_id</code> 区分设计状态。设计标识应说明该状态中已经存在的电路，故障模式名称则区分故障分析配置。修改某个标识的名字不等于完成对应阶段的硬件生成；下一阶段必须读取该阶段实际保存的数据。</p>
+<h3 id="21-为什么综合前后要分开处理">2.1 为什么综合前后要分开处理</h3>
+<p>RTL 插入适合生成控制器、访问逻辑以及具有明确接口的测试 IP。扫描单元和测试点的详细处理需要标准单元级结构，项目综合会决定大量逻辑节点的实现方式。因此，LBIST 05 将 RTL IP 生成和门级扫描连接分别列出，随后对经过扫描处理的实际设计进行故障分析。原厂 OST 流程也将测试点、X-bounding 和扫描连接组织在门级处理中。<sup class="footnote-ref" id="fnref-3"><a href="#fn-3">3</a></sup></p>
+<h3 id="22-重新生成哪些产物">2.2 重新生成哪些产物</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>修改内容</th>
+  <th>需要重新检查的直接结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>宏类型、端口或读延迟改变</td>
+  <td>宏识别、MemoryInterface、OperationSet、MBIST 测试平台</td>
+</tr>
+<tr>
+  <td>March 算法或数据背景改变</td>
+  <td>算法资源、执行时间、故障覆盖、MBIST 预期响应</td>
+</tr>
+<tr>
+  <td>逻辑综合结果改变</td>
+  <td>扫描结构、测试点、故障集合、时序、LBIST 签名</td>
+</tr>
+<tr>
+  <td>扫描链连接顺序改变</td>
+  <td>PRPG 装载的逻辑位置、响应顺序、覆盖率、签名</td>
+</tr>
+<tr>
+  <td>X 屏蔽或 X-bounding 改变</td>
+  <td>被观察的故障集合、金标准签名、功能模式行为</td>
+</tr>
+<tr>
+  <td>PRPG 种子、图形数量或捕获过程改变</td>
+  <td>覆盖率、功率、测试时间、金标准签名</td>
+</tr>
+<tr>
+  <td>访问网络改变</td>
+  <td>ICL/PDL、配置传输、启动与结果读取测试</td>
+</tr>
+</tbody>
+</table></div>
+<p>这一表格用于确定重新执行的步骤。与修改无关的输入可以继续使用，受修改影响的结果必须从相应设计状态重新产生。</p>
+<h2 id="3-测试模式与资源使用表">3. 测试模式与资源使用表</h2>
+<p>一个实用的顶层设计应明确模式控制信号在每种状态下的作用。下表是设计需求示例，信号名应替换为项目的实际名称。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>系统状态</th>
+  <th>存储器功能访问</th>
+  <th>MBIST 执行</th>
+  <th>LBIST 扫描移位</th>
+  <th>LBIST 捕获</th>
+  <th>对外功能输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>功能运行</td>
+  <td>允许</td>
+  <td>停止</td>
+  <td>停止</td>
+  <td>停止</td>
+  <td>功能输出</td>
+</tr>
+<tr>
+  <td>MBIST 测试</td>
+  <td>被测宏交给测试控制器</td>
+  <td>允许</td>
+  <td>停止</td>
+  <td>停止</td>
+  <td>按系统要求隔离</td>
+</tr>
+<tr>
+  <td>LBIST 装载/卸载</td>
+  <td>存储器输出处理为确定状态</td>
+  <td>停止</td>
+  <td>允许</td>
+  <td>停止</td>
+  <td>隔离</td>
+</tr>
+<tr>
+  <td>LBIST 捕获</td>
+  <td>使用已确定的边界行为</td>
+  <td>停止</td>
+  <td>停止</td>
+  <td>允许</td>
+  <td>隔离</td>
+</tr>
+<tr>
+  <td>结果读取</td>
+  <td>按保持策略处理</td>
+  <td>完成保持</td>
+  <td>停止</td>
+  <td>停止</td>
+  <td>继续隔离或准备恢复</td>
+</tr>
+<tr>
+  <td>恢复功能</td>
+  <td>恢复配置与必要数据</td>
+  <td>停止</td>
+  <td>停止</td>
+  <td>停止</td>
+  <td>完成恢复后释放</td>
+</tr>
+</tbody>
+</table></div>
+<p>编写该表时应逐项确定时钟选择、复位、存储器旁路、功率域隔离和扫描使能。RTL 仿真要覆盖从功能模式进入测试、测试结束退出、测试中复位和重复启动。</p>
+<h2 id="4-存储器输出怎样影响-lbist">4. 存储器输出怎样影响 LBIST</h2>
+<p>假设一个 SRAM 读数据通过逻辑进入扫描触发器。若 SRAM 内容未初始化，捕获后扫描链可能包含未知值，经过异或压缩后影响 MISR 的多个状态位。工程中可以使用受支持的存储器旁路或已知值控制，在测试模式下隔离这类来源。LBIST 03 解释 X-bounding 与响应屏蔽的差异，LBIST 06 解释 Tessent 分析和插入过程。</p>
+<p>处理时应回答四个具体问题：未知值在什么模式和什么周期出现；它经过哪些输出进入逻辑；控制电路改变了哪些可测试逻辑；功能模式下是否恢复原有连接。故障仿真应使用与实际测试一致的边界控制和屏蔽设置。</p>
+<h3 id="案例先执行-mbist-是否足以消除未知值">案例：先执行 MBIST 是否足以消除未知值</h3>
+<p>如果 MBIST 最终将整个 SRAM 写为已知值，它可以为后续读操作提供确定的数组初态。但在 LBIST 中，扫描移位可能改变地址、片选和写使能，实际访问过程也可能不满足宏时序。因此还需要定义 LBIST 期间的存储器接口行为。一个可执行方案是：MBIST 完成后禁用功能写入，在 LBIST 模式使用项目支持的存储器输出控制，并在测试平台中检查整个捕获过程的输出确定性。</p>
+<h2 id="5-时钟与复位的联合检查">5. 时钟与复位的联合检查</h2>
+<p>MBIST 控制器需要能够访问宏的有效时钟。LBIST 需要移位时钟和捕获时钟；转换故障测试还要求明确发起与捕获事件之间的间隔。访问接口时钟用于配置，不承担所有测试操作。各类时钟应分别建立频率、模式选择和相互关系。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>检查对象</th>
+  <th>仿真中的观察动作</th>
+  <th>实现中的分析动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>时钟选择</td>
+  <td>切换模式时确认脉冲完整且无意外额外脉冲</td>
+  <td>检查选择电路、约束和允许的切换时序</td>
+</tr>
+<tr>
+  <td>时钟门控</td>
+  <td>测试期间需要运行的分支确实获得时钟</td>
+  <td>检查测试使能连接及门控检查</td>
+</tr>
+<tr>
+  <td>复位</td>
+  <td>启动前各控制器状态可确定，执行中复位行为明确</td>
+  <td>检查异步控制、释放和跨时钟域处理</td>
+</tr>
+<tr>
+  <td>捕获过程</td>
+  <td>扫描使能退出后，捕获脉冲数量和间隔正确</td>
+  <td>在捕获模式分析相应功能路径</td>
+</tr>
+<tr>
+  <td>移位过程</td>
+  <td>每个扫描时钟只移动一位，输出采样使用规定时刻</td>
+  <td>检查扫描保持时间、时钟偏差和锁存单元需求</td>
+</tr>
+</tbody>
+</table></div>
+<p>本书教学 RTL 的单时钟结构便于验证周期计数。项目包含多个时钟域时，应采用工具支持的分组、捕获过程和时钟控制结构，并分别进行时序和故障分析。</p>
+<h2 id="6-时间与功率的联合执行案例">6. 时间与功率的联合执行案例</h2>
+<p>假设上电测试包含以下四项任务，功率均是该步骤执行期间的估计值。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>任务</th>
+  <th style="text-align:right">执行时间</th>
+  <th style="text-align:right">功率</th>
+  <th>附加条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MBIST A</td>
+  <td style="text-align:right">120 μs</td>
+  <td style="text-align:right">25 mW</td>
+  <td>与 MBIST B 使用不同控制器</td>
+</tr>
+<tr>
+  <td>MBIST B</td>
+  <td style="text-align:right">180 μs</td>
+  <td style="text-align:right">30 mW</td>
+  <td>与 MBIST A 可以并行</td>
+</tr>
+<tr>
+  <td>LBIST C</td>
+  <td style="text-align:right">700 μs</td>
+  <td style="text-align:right">45 mW</td>
+  <td>SRAM 边界控制已经生效</td>
+</tr>
+<tr>
+  <td>LBIST D</td>
+  <td style="text-align:right">500 μs</td>
+  <td style="text-align:right">40 mW</td>
+  <td>与 C 共用部分测试访问配置</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果总预算为 60 mW，A 和 B 的功率和为 55 mW，可以并行；C 和 D 的功率和为 85 mW，需要分时执行。采用 A/B 并行后再执行 C、D，测试执行时间为</p>
+<div class="math-display"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="41.854ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 18499.7 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z"></path></g><g data-mml-node="mo" transform="translate(981.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mo" transform="translate(2037.6,0)"><path data-c="6D" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path data-c="61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z" transform="translate(833,0)"></path><path data-c="78" d="M201 0Q189 3 102 3Q26 3 17 0H11V46H25Q48 47 67 52T96 61T121 78T139 96T160 122T180 150L226 210L168 288Q159 301 149 315T133 336T122 351T113 363T107 370T100 376T94 379T88 381T80 383Q74 383 44 385H16V431H23Q59 429 126 429Q219 429 229 431H237V385Q201 381 201 369Q201 367 211 353T239 315T268 274L272 270L297 304Q329 345 329 358Q329 364 327 369T322 376T317 380T310 384L307 385H302V431H309Q324 428 408 428Q487 428 493 431H499V385H492Q443 385 411 368Q394 360 377 341T312 257L296 236L358 151Q424 61 429 57T446 50Q464 46 499 46H516V0H510H502Q494 1 482 1T457 2T432 2T414 3Q403 3 377 3T327 1L304 0H295V46H298Q309 46 320 51T331 63Q331 65 291 120L250 175Q249 174 219 133T185 88Q181 83 181 74Q181 63 188 55T206 46Q208 46 208 23V0H201Z" transform="translate(1333,0)"></path></g><g data-mml-node="mo" transform="translate(3898.6,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path></g><g data-mml-node="mn" transform="translate(4287.6,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" transform="translate(500,0)"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(1000,0)"></path></g><g data-mml-node="mo" transform="translate(5787.6,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mn" transform="translate(6232.2,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z" transform="translate(500,0)"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(1000,0)"></path></g><g data-mml-node="mo" transform="translate(7732.2,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></g><g data-mml-node="mo" transform="translate(8343.4,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(9343.7,0)"><path data-c="37" d="M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(1000,0)"></path></g><g data-mml-node="mo" transform="translate(11065.9,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(12066.1,0)"><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(1000,0)"></path></g><g data-mml-node="mo" transform="translate(13843.9,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mn" transform="translate(14899.7,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z" transform="translate(500,0)"></path><path data-c="38" d="M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z" transform="translate(1000,0)"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(1500,0)"></path></g><g data-mml-node="mtext" transform="translate(16899.7,0)"><path data-c="A0" d=""></path></g><g data-mml-node="mi" transform="translate(17149.7,0)"><path data-c="1D707" d="M58 -216Q44 -216 34 -208T23 -186Q23 -176 96 116T173 414Q186 442 219 442Q231 441 239 435T249 423T251 413Q251 401 220 279T187 142Q185 131 185 107V99Q185 26 252 26Q261 26 270 27T287 31T302 38T315 45T327 55T338 65T348 77T356 88T365 100L372 110L408 253Q444 395 448 404Q461 431 491 431Q504 431 512 424T523 412T525 402L449 84Q448 79 448 68Q448 43 455 35T476 26Q485 27 496 35Q517 55 537 131Q543 151 547 152Q549 153 557 153H561Q580 153 580 144Q580 138 575 117T555 63T523 13Q510 0 491 -8Q483 -10 467 -10Q446 -10 429 -4T402 11T385 29T376 44T374 51L368 45Q362 39 350 30T324 12T288 -4T246 -11Q199 -11 153 12L129 -85Q108 -167 104 -180T92 -202Q76 -216 58 -216Z"></path></g><g data-mml-node="mi" transform="translate(17752.7,0)"><path data-c="1D460" d="M131 289Q131 321 147 354T203 415T300 442Q362 442 390 415T419 355Q419 323 402 308T364 292Q351 292 340 300T328 326Q328 342 337 354T354 372T367 378Q368 378 368 379Q368 382 361 388T336 399T297 405Q249 405 227 379T204 326Q204 301 223 291T278 274T330 259Q396 230 396 163Q396 135 385 107T352 51T289 7T195 -10Q118 -10 86 19T53 87Q53 126 74 143T118 160Q133 160 146 151T160 120Q160 94 142 76T111 58Q109 57 108 57T107 55Q108 52 115 47T146 34T201 27Q237 27 263 38T301 66T318 97T323 122Q323 150 302 164T254 181T195 196T148 231Q131 256 131 289Z"></path></g><g data-mml-node="mo" transform="translate(18221.7,0)"><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path></g></g></g></svg></mjx-container></div>
+<p>完全串行时为 1500 μs，节省 120 μs。若配置、隔离、结果读取和恢复共需 40 μs，总维护时间为 1420 μs。这里使用常数功率教学模型。实际设计应检查瞬时电流和捕获峰值，功率平均值不能替代瞬态分析。</p>
+<p>需要连续运行期间检测时，还应确定允许暂停的功能、每次测试允许占用的时间以及故障发现后的系统动作。诊断时间目标来自产品的系统设计，本书的示例数字只用于演示计算。</p>
+<h2 id="7-软件与硬件共同管理的执行过程">7. 软件与硬件共同管理的执行过程</h2>
+<p>下面的伪代码展示控制顺序。它使用项目抽象接口，具体寄存器或 PDL 由实际设计提供。</p>
+<pre><code class="language-python">def execute_bist(system, configuration):
+    system.enter_maintenance_state()
+    system.save_required_functional_state()
+    system.enable_output_isolation()
+    system.prepare_test_clocks_and_resets()
+    system.write_bist_configuration(configuration)
+    system.clear_previous_status()
+    system.start_bist()
+    status = system.wait_for_completion(configuration.timeout)
+    result = system.read_bist_result()
+    system.stop_test_clocks()
+    system.restore_functional_configuration()
+    system.restore_required_functional_state()
+    if status.completed and result.matches_expected:
+        system.disable_output_isolation()
+        system.resume_functional_operation()
+    else:
+        system.enter_defined_failure_state(result)
+    return status, result
+</code></pre>
+<p>这里的 <code>completed</code> 与 <code>matches_expected</code> 分别表达执行是否完成和结果是否正确。超时应单独记录；未完成的签名不参与正常签名比较。测试控制逻辑自身也需要可验证的启动、结束和异常处理行为。</p>
+<h2 id="8-联合工程的检查清单">8. 联合工程的检查清单</h2>
+<p>在进入物理实现前，检查两类测试结构是否都能从最终设计访问；存储器及逻辑范围是否完整；各模式的时钟和复位是否明确；功能模式连接是否保持正确；不同测试的并发是否符合功率和资源限制。</p>
+<p>生成最终测试图形后，运行一次包含配置、启动、等待、结果读取和恢复的顶层仿真。将正常执行、可检测故障、无效配置、超时和重复启动分别作为测试场景。教材中的小模型提供具体周期示例，项目级验证使用工具生成的测试平台和真实宏模型。</p>
+<h2 id="参考资料">参考资料</h2>
+<section class="footnotes">
+<ol>
+<li id="fn-1"><p>Siemens Xcelerator Academy. <a href="https://blogs.sw.siemens.com/xcelerator-academy/2024/01/30/enhance-test-time-and-quality-with-tessent-hybrid-testkompress-logicbis/">Enhance Test Time and Quality with Tessent Hybrid TestKompress/LogicBIST</a>, 2024-01-30。用于说明 Hybrid 中可共享的刺激和响应结构。<a href="#fnref-1" class="footnote">&#8617;</a></p></li>
+<li id="fn-2"><p>P. Seetharaman, Siemens EDA. <a href="https://www.aspdac.com/aspdac2025/archive/pdf/T3-1.pdf">Memory Built-In Self-Test (MBIST): Advanced Techniques for SoC Design and Verification</a>, ASP-DAC 2025 Tutorial。<a href="#fnref-2" class="footnote">&#8617;</a></p></li>
+<li id="fn-3"><p>L. Harrison, Siemens EDA. <a href="https://static.sw.cdn.siemens.com/siemens-disw-assets/public/2IJXIZKhBf093W1APtNQrn/en-US/Siemens-SW-LBIST-OST-optimizes-in-system-test-time-WP-82989-C5.pdf">Tessent LogicBIST with Observation Scan Technology</a>, 82989-C5, 2020，第5页。用于说明测试点、X-bounding 和扫描连接的门级流程。<a href="#fnref-3" class="footnote">&#8617;</a></p></li>
+</ol>
+</section>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

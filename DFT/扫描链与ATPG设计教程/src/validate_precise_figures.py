@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse,json,math,shutil
 from pathlib import Path
 from itertools import combinations
-from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 EPS=1e-6
 
@@ -137,6 +136,7 @@ EXTRACT=r'''() => {
 }'''
 
 def main():
+    from playwright.sync_api import sync_playwright
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--browser',type=Path);p.add_argument('--png',action='store_true');p.add_argument('--png-scale',type=float,default=1.5)
     a=p.parse_args()

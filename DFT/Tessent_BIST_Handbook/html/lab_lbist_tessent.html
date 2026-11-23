@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tessent LBIST 工具实验 · BIST 实操手册</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">BIST 实操手册</div><div class="sub">MemoryBIST · LogicBIST<br>原理、计算、脚本与验证</div><a href="../%E9%98%85%E8%AF%BB%E5%85%A5%E5%8F%A3.html">返回阅读入口</a><details class="mobile"><summary>展开章节目录</summary></details><nav><div class="nav-group">背景与实验准备</div><a class="" href="common_01.html">BIST 总论 01 背景与系统结构</a><a class="" href="common_02.html">BIST 总论 02 工程环境与实验路线</a><div class="nav-group">MBIST</div><a class="" href="mbist_01.html">MBIST 01 MBIST背景与硬件结构</a><a class="" href="mbist_02.html">MBIST 02 工程输入与存储器识别</a><a class="" href="mbist_03.html">MBIST 03 DftSpecification与最小插入流程</a><a class="" href="mbist_04.html">MBIST 04 March算法与硬编码UDA</a><a class="" href="mbist_05.html">MBIST 05 软可编程算法与OperationSet</a><a class="" href="mbist_06.html">MBIST 06 控制器分组与功率规划</a><a class="" href="mbist_07.html">MBIST 07 外部优化与精确配置导入</a><a class="" href="mbist_08.html">MBIST 08 IJTAG测试图形与BISR修复</a><a class="" href="mbist_09.html">MBIST 09 综合时序与物理实现</a><a class="" href="mbist_10.html">MBIST 10 实验与问题定位</a><div class="nav-group">LBIST</div><a class="" href="lbist_01.html">LBIST 01 背景与结构</a><a class="" href="lbist_02.html">LBIST 02 PRPG、扫描移位与MISR计算</a><a class="" href="lbist_03.html">LBIST 03 故障覆盖、未知值与功耗</a><a class="" href="lbist_04.html">04　Tessent 工程准备与规则检查</a><a class="" href="lbist_05.html">05　LBIST 控制器与扫描结构插入</a><a class="" href="lbist_06.html">06　故障仿真与测试点优化</a><a class="" href="lbist_07.html">07　测试生成、仿真与芯片运行</a><a class="" href="lbist_08.html">08　综合实现与完整实验</a><div class="nav-group">联合设计与研究</div><a class="" href="common_03.html">BIST 总论 03 MBIST与LBIST协同集成</a><a class="" href="common_04.html">BIST 总论 04 近期研究与方法扩展</a><a class="" href="common_90.html">资料来源与工具版本</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">TESSENT · BIST HANDBOOK</div><p><a href="../labs/lbist_tessent/README.md" download>下载本页 Markdown 源文件</a></p><h1 id="tessent-lbist-工具实验">Tessent LBIST 工具实验</h1>
+<p>本目录提供配置式 Hybrid TK/LBIST 的 Tcl 阶段驱动、工程设置入口、实际配置对象示例和可执行检查。对应正文为 <a href="lbist_04.html">04 工程准备</a> 至 <a href="lbist_08.html">08 完整实验</a>。</p>
+<h2 id="文件与用途">文件与用途</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+  <th>文件</th>
+  <th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>scripts/run_lbist.tcl</code></td>
+  <td>IP、扫描、故障仿真、IJTAG 图形生成与检查阶段</td>
+</tr>
+<tr>
+  <td><code>scripts/site_setup.tcl</code></td>
+  <td>项目路径、设计标识、参数和设置文件入口</td>
+</tr>
+<tr>
+  <td><code>examples/ip_setup.tcl</code></td>
+  <td>单时钟捕获方案的 DFT 信号与时钟设置示例</td>
+</tr>
+<tr>
+  <td><code>examples/scan_setup.tcl</code></td>
+  <td>门级插入前的项目设置示例</td>
+</tr>
+<tr>
+  <td><code>examples/fault_setup.tcl</code></td>
+  <td>故障仿真前的项目约束入口</td>
+</tr>
+<tr>
+  <td><code>examples/patterns_setup.tcl</code></td>
+  <td>IJTAG 图形阶段的时钟与输入设置示例</td>
+</tr>
+<tr>
+  <td><code>config/hybrid_single_clock.dftspec</code></td>
+  <td>OCC、EDT、LogicBist 配置片段</td>
+</tr>
+<tr>
+  <td><code>config/lbist_256.patterns_fragment</code></td>
+  <td>已完成故障仿真的 256 图形运行片段</td>
+</tr>
+<tr>
+  <td><code>tools/selftest.py</code></td>
+  <td>在真实 <code>tclsh</code> 中检查驱动、参数和调用顺序</td>
+</tr>
+<tr>
+  <td><code>tools/mock_tessent.tcl</code></td>
+  <td>检查专用的严格命令替代实现</td>
+</tr>
+<tr>
+  <td><code>tools/engineering_examples.py</code></td>
+  <td>复算正文明确给出的工程算例</td>
+</tr>
+<tr>
+  <td><code>tools/catalog_generated.py</code></td>
+  <td>列出生成 Tcl/PDL/SDC 中的过程声明与文件摘要</td>
+</tr>
+<tr>
+  <td><code>command_sources.json</code></td>
+  <td>实际工具命令与参考手册章节的对应</td>
+</tr>
+<tr>
+  <td><code>results/</code></td>
+  <td>本地检查和数值复算结果</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="先运行本地检查">先运行本地检查</h2>
+<p>从本目录执行：</p>
+<pre><code class="language-bash">python tools/selftest.py
+python tools/engineering_examples.py
+BIST_STAGE=environment tclsh scripts/run_lbist.tcl
+</code></pre>
+<p>检查会实际运行 Tcl，验证九个阶段、四个检查阶段的执行范围、BIST 图形源、TCD 导入顺序、参数和文件错误处理及 OST 分支。检查专用命令返回的是明确标记的测试数据。结果不包含商业 Tessent 插入、真实电路故障覆盖率或 HDL 仿真通过的结论。</p>
+<h2 id="在-tessent-中使用">在 Tessent 中使用</h2>
+<p>复制 <code>scripts/site_setup.tcl</code> 到工程目录。填写真实顶层、已有 TSDB、库文件、综合网表和各阶段设置文件。所有相对路径都以项目配置文件所在目录解析。默认配置保留空的必需项目，运行任务时将明确报告缺少哪一项。</p>
+<pre><code class="language-bash">BIST_SITE=/project/dft/site_setup.tcl BIST_STAGE=environment \
+    tessent -shell -dofile scripts/run_lbist.tcl
+BIST_SITE=/project/dft/site_setup.tcl BIST_STAGE=ip_inspect \
+    tessent -shell -dofile scripts/run_lbist.tcl
+BIST_SITE=/project/dft/site_setup.tcl BIST_STAGE=ip \
+    tessent -shell -dofile scripts/run_lbist.tcl
+</code></pre>
+<p>完成外部综合并填写 <code>gate_files</code> 后，依次使用 <code>scan_inspect</code>、<code>scan</code>、<code>fault_inspect</code>、<code>fault</code>、<code>patterns_inspect</code> 和 <code>patterns</code>。每一阶段都读取明确的输入设计标识，完成后保存调用记录并退出当前会话。</p>
+<p><code>run_simulation=1</code> 时，图形阶段调用真实仿真命令；设置前应提供 <code>simulation_verilog</code> 和需要的仿真器选项。<code>run_simulation=0</code> 时，阶段停在图形生成完成。</p>
+<h2 id="工程设置的范围">工程设置的范围</h2>
+<p><code>ip_setup_hook</code>、<code>scan_setup_hook</code>、<code>fault_setup_hook</code> 和 <code>patterns_setup_hook</code> 均为必需的项目设置入口。应在文件中保存经过当前安装版本帮助核对的时钟、复位、访问、非扫描对象和黑盒条件。目录内的示例针对正文定义的端口，不会自动适配任意芯片。</p>
+<p><code>additional_tcd_files</code> 在 <code>import_scan_mode</code> 前读取，供更新的扫描反相或其他 TCD 信息使用。<code>ncp_setup_dofile</code> 和 <code>ncp_testproc</code> 可指向当前设计生成的文件；不需要显式覆盖 NCP 的工程可以保持为空。NCP 比例必须是名称与整数百分比成对组成的列表，总和为 100。</p>
+<p><code>edt_module_pattern</code>、<code>lbist_module_pattern</code> 与相应预期数量共同约束真实实例查询。工具返回空集合或数量不符时，驱动停止并输出名称，便于修订工程选择。</p>
+<p><code>test_point_dofile_form</code> 选择原厂资料中给出的测试点清单导出形式。<code>output_file</code> 使用 2025.1 Hybrid 手册示例中的 <code>-output_file</code>，<code>positional</code> 使用 2021.3 Reference Manual 的位置参数形式。使用安装版的 <code>help write_test_point_dofile</code> 核对并填写该设置。</p>
+<h2 id="版本与来源">版本与来源</h2>
+<p>命令和配置对象核对了 Siemens 原厂《Hybrid TK/LBIST Flow User’s Manual》2025.1、Revision 36，以及 Tessent Shell User/Reference Manual 2021.3。公开保存的原厂手册副本用于核查接口；安装版的 <code>help</code>、<code>report_config_syntax</code> 和实际生成文件用于本机适配。完整来源和页码见正文脚注及 <code>command_sources.json</code>。</p>
+<h2 id="输入与结果保存">输入与结果保存</h2>
+<p>主驱动在 <code>output</code> 目录保存阶段调用记录。完整工具报告还应保留 Tessent 会话日志。工程结果需同时保存配置文件、输入设计、库版本、实际实例选择、生成结构、NCP、故障集合、PatDB、图形、预期签名及仿真状态。默认目录内不会提供真实芯片设计或工艺库。</p>
+<div class="footer">研究资料检索截至 2026-11-20。公式与插图可离线阅读；工程脚本及实验结果见配套目录。</div></main></div></body></html>

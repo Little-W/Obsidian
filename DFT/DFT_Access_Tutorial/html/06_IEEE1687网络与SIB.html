@@ -1,0 +1,273 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>06_IEEE1687网络与SIB</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="ieee-1687-网络与-sib">06 IEEE 1687 网络与 SIB</h1>
+<p><a href="../阅读入口.html">文档入口</a> · <a href="05_IEEE1500测试模式与SoC集成.html">上一篇：IEEE 1500 测试模式与 SoC 集成</a> · <a href="07_ICL与PDL描述方法.html">下一篇：ICL 与 PDL 描述方法</a></p>
+<h2 id="学习目标与先修知识">1. 学习目标与先修知识</h2>
+<p>本章解释芯片中的 MBIST、LBIST、监测电路和其他测试资源怎样组成可选择的访问网络。读完后，应能够画出当前有效的串行通路，计算其中的移位位数，说明一次 SIB 更新前后发生的变化，并区分访问网络的工作状态与被访问测试电路的执行状态。</p>
+<p>先修内容为 TAP 的 Capture、Shift、Update 操作，以及移位寄存器和更新寄存器的作用。IEEE 1500 封装知识有助于理解复杂内核的接入，但学习 SIB 的基本机制只需要上述寄存器知识。</p>
+<p>IEEE 1687 的通用名称是 <strong>IJTAG，Internal JTAG</strong>。标准涉及嵌入式仪器的访问结构及描述方法，仪器本身可以是 MBIST 控制器、LBIST 控制器、温度传感器或其他片上功能。标准没有规定所有仪器必须实现相同的测试算法或寄存器字段。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h2 id="为什么-dft-需要片上访问网络">2. 为什么 DFT 需要片上访问网络</h2>
+<p>假设一个 SoC 包含 24 个 MBIST 控制器、4 个 LBIST 分区和若干时钟控制寄存器。外部设备需要选择对象、写入参数、启动任务、读取完成状态以及获取失败信息。如果把全部寄存器永久串联，每次查询一个短状态寄存器，也要移过其他寄存器。若为每个对象分配专用引脚，芯片封装和板级连接又会受到限制。</p>
+<p>IJTAG 提供了组织这些访问通路的方法：利用串行寄存器和可选择的分支，使当前操作只经过必要的部分；利用结构描述和操作描述，让工具根据具体芯片网络生成外部访问序列。动态选择可以缩短某些访问，也会引入配置位和配置操作，其时间影响在第 08 章逐项计算。<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>被访问的 DFT 资源</th>
+<th>可通过访问网络传送的内容</th>
+<th>主要执行电路</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MBIST</td>
+<td>算法选择、存储器组选择、启动请求、完成状态、故障地址</td>
+<td>存储器测试控制器及其接口电路</td>
+</tr>
+<tr class="even">
+<td>LBIST</td>
+<td>测试配置、初始种子或模式选择、启动请求、签名与完成状态</td>
+<td>伪随机图案发生器、扫描路径、响应压缩器及控制器</td>
+</tr>
+<tr class="odd">
+<td>片上时钟控制器</td>
+<td>测试时钟选择、脉冲模式和状态</td>
+<td>实际产生或控制测试脉冲的时钟电路</td>
+</tr>
+<tr class="even">
+<td>诊断寄存器</td>
+<td>失败标志、计数、诊断数据及清除请求</td>
+<td>记录和保存测试结果的电路</td>
+</tr>
+<tr class="odd">
+<td>边界扫描访问资源</td>
+<td>按所采用结构描述的边界寄存器访问与控制</td>
+<td>边界扫描单元及其控制电路</td>
+</tr>
+</tbody>
+</table>
+<p>上表是系统设计中的常见分工。每项能否访问、如何解释字段、操作何时生效，都由对应仪器接口和系统集成方式决定。以 MBIST 为例，外部通常通过 IJTAG 发送配置和启动请求，随后由 MBIST 控制器产生存储器读写序列；访问网络还负责把状态和诊断数据送回外部。</p>
+<h2 id="基本构件与连接关系">3. 基本构件与连接关系</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>构件</th>
+<th>含义</th>
+<th>在图中应观察的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instrument</td>
+<td>需要访问的片上功能或测试电路</td>
+<td>功能输入、功能输出、执行时钟和复位</td>
+</tr>
+<tr class="even">
+<td>TDR</td>
+<td>Test Data Register，用于串行访问的数据寄存器</td>
+<td>移位位数、捕获源、更新目标、选择条件</td>
+</tr>
+<tr class="odd">
+<td>ScanMux</td>
+<td>根据选择条件决定扫描通路的多路选择器</td>
+<td>每个选择值对应的输入来源</td>
+</tr>
+<tr class="even">
+<td>SIB</td>
+<td>Segment Insertion Bit，控制一段通路是否插入的构件</td>
+<td>控制位、更新值、被选择的分支</td>
+</tr>
+<tr class="odd">
+<td>Scan interface</td>
+<td>一组扫描访问连接及相关控制</td>
+<td>数据入口、数据出口与操作控制</td>
+</tr>
+<tr class="even">
+<td>层次模块</td>
+<td>对子网络或仪器接口的组织</td>
+<td>实例连接、子网络入口和出口</td>
+</tr>
+</tbody>
+</table>
+<p>SIB 是常见的网络构件。IEEE 1687 可以描述更一般的寄存器、选择器和层次结构，设计时应依据实际网络计算访问长度。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<figure>
+<img src="../assets/svg/11_ijtag_sib.svg" alt="图 11：SIB 的移位存储、更新存储与分支选择" />
+<figcaption aria-hidden="true">图 11：SIB 的移位存储、更新存储与分支选择</figcaption>
+</figure>
+<p><em>图 11 采用本教材的教学结构：SIB 控制位在当前扫描通路中占一位；更新值为 0 时经过短通路，为 1 时插入对应 TDR。仪器的执行时钟单独输入。</em></p>
+<h3 id="为什么需要保存更新值">3.1 为什么需要保存更新值</h3>
+<p>设 SIB 的移位存储为 <code>s_shift</code>，更新存储为 <code>s_update</code>。<code>s_shift</code> 随串行输入变化；<code>s_update</code> 决定本次扫描经过哪些寄存器。一次完整操作中：</p>
+<ol type="1">
+<li><strong>Capture</strong>：把需要读回的状态装入移位存储。本例把 <code>s_update</code> 捕获到 <code>s_shift</code>，以便读出并保留当前选择状态。</li>
+<li><strong>Shift</strong>：在当前通路中移动数据。<code>s_update</code> 保持不变，因此每一位经过的寄存器集合保持稳定。</li>
+<li><strong>Update</strong>：把准备好的配置写入更新存储。新的通路选择从这次更新之后生效。</li>
+</ol>
+<p>这使得移位数据中的中间值不会不断切换通路。SIB 对子段的 Capture、Shift、Update 使能还应与子段选择条件配合，使未被选中的子段保持其规定状态。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<h3 id="关闭分支后的仪器状态">3.2 关闭分支后的仪器状态</h3>
+<p>关闭 SIB 后，后续扫描可以绕过该子段。仪器是否继续运行，由仪器的执行控制、时钟、电源和复位决定。一个已经接收启动请求、使用独立时钟运行的 MBIST 控制器，可以在其访问分支关闭时继续测试；重新打开分支后再读取结果。LBIST 也可以采用这种组织方式。<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>设计中应分别定义 <code>select</code> 与 <code>start</code>。<code>select</code> 允许访问寄存器，<code>start</code> 请求仪器执行任务。将二者分开，才能在读取其他仪器期间保留正在执行的测试，也能在选中仪器后先检查状态再决定是否启动。</p>
+<h2 id="两个仪器的统一教学网络">4. 两个仪器的统一教学网络</h2>
+<p>本章和第 08 章使用以下物理顺序：从 <code>TDI</code> 开始，先经过 <code>SIB_M</code>，再经过可插入的 8 位 MBIST 数据寄存器 <code>M</code>，随后经过 <code>SIB_L</code>，最后经过可插入的 5 位 LBIST 数据寄存器 <code>L</code> 到达 <code>TDO</code>。</p>
+<p><code>M[7:0]</code> 和 <code>L[4:0]</code> 是用于说明移位的数据字段，其数值在本例中不对应具体测试算法。综合控制实例中的启动、确认、完成和失败字段见第 09 章。</p>
+<p>本例两个 SIB 的复位值都是 0，并且两个 SIB 自身始终位于根部有效通路中。对于这种结构，设更新值分别为 <code>m</code> 和 <code>l</code>，则：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>2</mn><mo>+</mo><mn>8</mn><mi>m</mi><mo>+</mo><mn>5</mn><mi>l</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_{\mathrm{scan}}=2+8m+5l.
+</annotation></semantics></math></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><code>SIB_M</code> 更新值</th>
+<th style="text-align: right;"><code>SIB_L</code> 更新值</th>
+<th>当前包含的数据寄存器</th>
+<th style="text-align: right;">移位长度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>两个 SIB</td>
+<td style="text-align: right;">2 位</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>两个 SIB、<code>M[7:0]</code></td>
+<td style="text-align: right;">10 位</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>两个 SIB、<code>L[4:0]</code></td>
+<td style="text-align: right;">7 位</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>两个 SIB、<code>M[7:0]</code>、<code>L[4:0]</code></td>
+<td style="text-align: right;">15 位</td>
+</tr>
+</tbody>
+</table>
+<p>式中的常数 2 来自本例两个始终可见的 SIB。在具有上层 SIB 的网络中，某些下层 SIB 也可能被绕过，应重新列出当前实际经过的寄存器。</p>
+<h2 id="打开写入读回与关闭的完整过程">5. 打开、写入、读回与关闭的完整过程</h2>
+<figure>
+<img src="../assets/svg/12_sib_reconfiguration.svg" alt="图 12：一次更新改变下一次扫描的有效长度" />
+<figcaption aria-hidden="true">图 12：一次更新改变下一次扫描的有效长度</figcaption>
+</figure>
+<p><em>图 12 按时间区分扫描前结构、移入的数据与更新后结构。第一次扫描使用 2 位通路，更新之后才形成包含 MBIST 数据寄存器的 10 位通路。</em></p>
+<h3 id="第一次扫描打开-mbist-分支">5.1 第一次扫描：打开 MBIST 分支</h3>
+<p>复位后有效通路为 <code>SIB_M</code>、<code>SIB_L</code> 两位。希望更新后的值为 <code>SIB_M=1</code>、<code>SIB_L=0</code>。由于 <code>SIB_L</code> 更靠近 <code>TDO</code>，先送入将来停留在 <code>SIB_L</code> 的值，再送入 <code>SIB_M</code> 的值。按时间先后，<code>TDI</code> 位流为：</p>
+<pre class="text"><code>0 1</code></pre>
+<p>经过两次移位并完成 Update，MBIST 分支打开，后续扫描长度变为 10 位。本次只有两位可以移入，8 位 <code>M</code> 尚未包含在本次移位通路中。</p>
+<h3 id="第二次扫描写入-0xa5">5.2 第二次扫描：写入 0xA5</h3>
+<p>本例各数据寄存器的最低有效位朝向扫描输出端。写入 <code>M=0xA5</code> 时，按时间依次送入 <code>SIB_L</code>、<code>M[0]</code> 至 <code>M[7]</code>，最后送入 <code>SIB_M</code>。保存 <code>SIB_L=0</code>、<code>SIB_M=1</code>，完整位流为：</p>
+<pre class="text"><code>0  1 0 1 0 0 1 0 1  1</code></pre>
+<p>上面的第一位为 <code>SIB_L</code>，中间八位为 <code>0xA5</code> 的最低位优先表示，最后一位为 <code>SIB_M</code>。Update 后，<code>M</code> 的更新值成为 <code>0xA5</code>，两个 SIB 的选择保持不变。</p>
+<h3 id="第三次扫描捕获并读回">5.3 第三次扫描：捕获并读回</h3>
+<p>Capture 把仪器返回的数据装入 <code>M</code> 的移位存储。Shift 期间从 <code>TDO</code> 依次读到 <code>SIB_L</code>、<code>M[0]</code> 至 <code>M[7]</code>、<code>SIB_M</code>。驱动程序必须用当前通路位置提取其中的八位，并依据该寄存器的位编号恢复数值。</p>
+<p>读回期间也会有串行输入。若扫描同时会更新控制寄存器，应送入需要保持的控制值和 SIB 值。对于只读状态字段，写入行为应由该字段的硬件定义决定。控制状态混合设计尤其需要明确：Capture 读到的状态与 Update 写入的命令可以来自不同的存储位置。</p>
+<h3 id="第四次扫描关闭-mbist-分支">5.4 第四次扫描：关闭 MBIST 分支</h3>
+<p>希望关闭 <code>SIB_M</code> 时，本次仍然使用旧的 10 位通路。按这 10 位通路准备输入，只把最后的 <code>SIB_M</code> 配置为 0，其余需要保持的字段使用对应保留值。Update 后长度才缩短为 2 位。</p>
+<table>
+<thead>
+<tr class="header">
+<th>操作</th>
+<th style="text-align: right;">本次 Shift 长度</th>
+<th style="text-align: right;">Update 后长度</th>
+<th>主要结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>打开 MBIST 分支</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td><code>M</code> 进入后续扫描通路</td>
+</tr>
+<tr class="even">
+<td>写入 <code>M=0xA5</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>仪器配置更新</td>
+</tr>
+<tr class="odd">
+<td>捕获与读回</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>从移出数据提取 <code>M</code> 的状态</td>
+</tr>
+<tr class="even">
+<td>关闭 MBIST 分支</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td>后续访问绕过 <code>M</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="分层网络如何展开">6. 分层网络如何展开</h2>
+<p>当仪器数量较多时，可以在一组仪器外增加上层 <code>SIB_H</code>。假设根部只有这个上层 SIB，下层包含本章两个 SIB 和对应数据寄存器。上层关闭时，根部访问只经过 <code>SIB_H</code>。要访问 <code>M</code>，先打开 <code>SIB_H</code>，使 <code>SIB_M</code> 与 <code>SIB_L</code> 可见，再打开 <code>SIB_M</code>，最后访问 <code>M</code>。</p>
+<figure>
+<img src="../assets/svg/13_hierarchical_network.svg" alt="图 13：上层 SIB 与下层仪器组成的层次网络" />
+<figcaption aria-hidden="true">图 13：上层 SIB 与下层仪器组成的层次网络</figcaption>
+</figure>
+<p><em>图 13 表示逐层展开的访问过程。下层配置位进入有效通路后，才能通过后续移位修改它们。</em></p>
+<p>这类结构能减少不相关模块在根部通路中的位数，同时增加首次进入深层仪器时的配置次数。网络的选择应结合访问频率、寄存器长度和复位后的典型操作分析。关于平面网络与层次网络的访问时间研究，已有明确区分配置数据开销与 TAP 操作开销的分析方法。<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<h2 id="复位时钟与电源的工程检查">7. 复位、时钟与电源的工程检查</h2>
+<p><strong>复位状态应可以确定。</strong> 设计应列出 TAP 复位、IJTAG 网络复位和仪器功能复位分别影响哪些寄存器。外部设备需要知道复位后的选择值和有效长度。若某次复位也会清除尚未读取的失败信息，测试程序应先完成结果保存。</p>
+<p><strong>访问时钟与执行时钟应分别描述。</strong> TCK 驱动扫描访问；MBIST 的存储器访问时钟、LBIST 的移位时钟和捕获时钟按具体测试结构产生。TCK 停止后，独立执行时钟仍然可能运行；只增加 TCK 周期也未必会使未开启执行时钟的仪器完成测试。</p>
+<p><strong>断电分支需要可绕过的有效通路。</strong> 如果某段逻辑可能断电，应检查其选择控制和绕过电路所在的电源域。对外仍需访问的通路，应在目标电源状态下保持确定的数据和控制行为。</p>
+<p><strong>仪器访问权限需要在相应硬件中执行。</strong> 选择位决定可见的通路；产品规定的访问权限、调试使能和生命周期限制还需由对应控制电路实施。结构描述应与这些条件相符。</p>
+<p>这些项目属于系统集成设计。ICL 可以表达相关连接和接口条件，最终的时钟、复位、电源行为还应与实现电路一起检查。</p>
+<h2 id="标准版本与后续阅读">8. 标准版本与后续阅读</h2>
+<p>本教程的基本结构依据 IEEE 1687-2014。核查日期为 2026 年 11 月 20 日：IEEE 官方页面将该版本列为 <code>Inactive-Reserved</code>，并列出 2025 年 3 月 27 日的状态变更日期；P1687 修订项目列为 <code>Active PAR</code>。标准状态和修订项目应分别记录。<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a><a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>IEEE 1687 的访问入口可使用 IEEE 1149.1 TAP，也可使用标准所支持的其他连接方式。P1687.1 研究更广泛接口及控制器的接入，官方页面在同一核查日期列为 <code>Active PAR</code>。本教材用 JTAG TAP 讲解最常见的外部访问过程。<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<h2 id="练习与参考答案">9. 练习与参考答案</h2>
+<h3 id="练习-1计算扫描长度">练习 1：计算扫描长度</h3>
+<p>本章平面网络中只打开 <code>SIB_L</code>，有效长度是多少？若某个 LBIST 数据寄存器改为 32 位，有效长度怎样变化？</p>
+<p><strong>答案：</strong> 原结构为 <code>2+5=7</code> 位。改为 32 位后为 <code>2+32=34</code> 位，前提是两个 SIB 仍然始终处于根部通路。</p>
+<h3 id="练习-2选择本次移位长度">练习 2：选择本次移位长度</h3>
+<p>当前两个分支都打开，希望在这次操作后只保留 LBIST 分支。本次应移位 7 位还是 15 位？</p>
+<p><strong>答案：</strong> 移位 15 位，并把 <code>SIB_M</code> 的新值设为 0、<code>SIB_L</code> 的新值设为 1。Update 后，下次移位长度才成为 7 位。</p>
+<h3 id="练习-3分析测试是否继续">练习 3：分析测试是否继续</h3>
+<p>MBIST 已接受启动请求，随后其 SIB 关闭。需要检查哪些条件，才能判断 MBIST 是否继续运行？</p>
+<p><strong>答案：</strong> 检查控制器是否已保存启动状态、执行时钟是否继续提供、电源是否有效、是否发生复位，以及关闭分支是否还通过其他设计控制信号改变测试使能。对于独立执行且配置已保持的设计，关闭访问分支后可以继续运行。</p>
+<h3 id="练习-4设计两层访问顺序">练习 4：设计两层访问顺序</h3>
+<p><code>SIB_H</code> 复位关闭，其下 <code>SIB_M</code> 也复位关闭。访问 <code>M</code> 前需要哪些结构配置？</p>
+<p><strong>答案：</strong> 第一次扫描打开 <code>SIB_H</code>；第二次扫描在已展开的下层通路中打开 <code>SIB_M</code>；第三次扫描访问 <code>M</code>。每一步使用本次操作开始时的通路。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>IEEE SA. IEEE 1687-2014: IEEE Standard for Access and Control of Instrumentation Embedded within a Semiconductor Device. 标准范围、发布信息和状态。<a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Ghani Zadegan F, Ingelsson U, Carlsson G, Larsson E. Access Time Analysis for IEEE P1687. IEEE Transactions on Computers, 2012, 61(10): 1459–1472. DOI: 10.1109/TC.2011.155. 作者所在机构资料页：<a href="https://portal.research.lu.se/en/publications/access-time-analysis-for-ieee-p1687/" class="uri">https://portal.research.lu.se/en/publications/access-time-analysis-for-ieee-p1687/</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>ASSET InterTech. IEEE 1687 (IJTAG): ICL and PDL Explained. 2023-02-26. 用于核对 ScanRegister、ScanMux、ICL 与 PDL 基本构件。<a href="https://asset-intertech.com/ieee-1687-ijtag-icl-and-pdl-explained/" class="uri">https://asset-intertech.com/ieee-1687-ijtag-icl-and-pdl-explained/</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>ASSET InterTech. JTAG / IJTAG Semiconductor and Board Test Security. 用于核对 SIB 的 Shift、Update 与子段选择控制。<a href="https://www.asset-intertech.com/wp-content/uploads/2020/09/jtag-ijtag-semiconductor-and-board-test-security-ebook-1.pdf" class="uri">https://www.asset-intertech.com/wp-content/uploads/2020/09/jtag-ijtag-semiconductor-and-board-test-security-ebook-1.pdf</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>ASSET InterTech. IJTAG Tutorial. 公开作者教程，SIB 说明包含关闭访问分支后仪器仍可执行的情形。<a href="https://www.circuitnet.com/news/uploads/2/IJTAG_Tutorial_FINAL_circuitnet.pdf" class="uri">https://www.circuitnet.com/news/uploads/2/IJTAG_Tutorial_FINAL_circuitnet.pdf</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Ghani Zadegan F, Ingelsson U, Carlsson G, Larsson E. Access Time Analysis for IEEE P1687. IEEE Transactions on Computers, 2012, 61(10): 1459–1472. DOI: 10.1109/TC.2011.155. 作者所在机构资料页：<a href="https://portal.research.lu.se/en/publications/access-time-analysis-for-ieee-p1687/" class="uri">https://portal.research.lu.se/en/publications/access-time-analysis-for-ieee-p1687/</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>IEEE SA. IEEE 1687-2014: IEEE Standard for Access and Control of Instrumentation Embedded within a Semiconductor Device. 标准范围、发布信息和状态。<a href="https://standards.ieee.org/ieee/1687/3931/" class="uri">https://standards.ieee.org/ieee/1687/3931/</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>IEEE SA. P1687: Standard for Access and Control of Instrumentation Embedded within a Semiconductor Device. 修订项目页面。<a href="https://standards.ieee.org/ieee/1687/10896/" class="uri">https://standards.ieee.org/ieee/1687/10896/</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>IEEE SA. P1687.1: Standard for the Application of Interfaces and Controllers to Access 1687 IJTAG Networks Embedded within Semiconductor Devices. <a href="https://standards.ieee.org/ieee/1687.1/11961/" class="uri">https://standards.ieee.org/ieee/1687.1/11961/</a><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

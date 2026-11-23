@@ -1,0 +1,41 @@
+OCC {
+  ijtag_host_interface : Sib(occ);
+  capture_trigger : capture_en;
+  static_clock_control : both;
+  Controller(core_clk) {
+    clock_intercept_node : core_clk;
+  }
+}
+LogicBist {
+  ijtag_host_interface : Sib(lbist);
+  Controller(main) {
+    pre_post_shift_dead_cycles : 8;
+    ShiftCycles { max : 256; hardware_default : 128; }
+    CaptureCycles { max : 8; }
+    PatternCount { max : 65535; hardware_default : 256; }
+    WarmupPatternCount { max : 128; }
+    SingleChainForDiagnosis { present : on; }
+    Connections {
+      shift_clock_src : lbist_shift_clk;
+    }
+  }
+  NcpIndexDecoder {
+    Ncp(core_pair) {
+      cycle(0) : OCC(core_clk);
+      cycle(1) : OCC(core_clk);
+    }
+  }
+}
+EDT {
+  ijtag_host_interface : Sib(edt);
+  Controller(main) {
+    longest_chain_range : 64, 128;
+    scan_chain_count : 16;
+    input_channel_count : 2;
+    output_channel_count : 2;
+    LogicBistOptions {
+      misr_input_ratio : 1;
+      chain_mask_register_ratio : 1;
+    }
+  }
+}

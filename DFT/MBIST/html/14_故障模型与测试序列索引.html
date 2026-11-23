@@ -3,7 +3,7 @@
 <title>故障模型与测试序列索引 · MBIST 设计架构与方法</title><link rel="stylesheet" href="book.css"></head>
 <body><aside class="sidebar"><div class="brand">MBIST 设计架构</div><div class="subtitle">从算法操作到系统实现<br>原理 · 约束 · 结果 · 验证</div><a class="home" href="../阅读入口.html">← 文档首页</a><details class="mobile-index"><summary>展开文档目录</summary></details><nav><a class="" href="00_MBIST%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · MBIST总体架构与阅读导航</a><a class="" href="01_%E5%AD%98%E5%82%A8%E5%99%A8%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%B5%8B%E8%AF%95%E6%8E%A7%E5%88%B6%E5%99%A8.html">01 · 存储器接口与测试控制器</a><a class="" href="02_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%A3%80%E6%B5%8B%E5%8E%9F%E7%90%86.html">02 · 故障模型与检测原理</a><a class="" href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 · March 基础与经典算法</a><a class="" href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 · 增强 March 与复杂故障测试</a><a class="" href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 · 测试算法生成与选择</a><a class="" href="06_%E5%AD%98%E5%82%A8%E5%99%A8%E5%88%86%E7%BB%84%E4%B8%8E%E5%8A%9F%E8%80%97%E5%88%86%E6%9E%90.html">06 · 存储器分组与功耗分析</a><a class="" href="07_%E5%B9%B6%E5%8F%91%E8%B0%83%E5%BA%A6%E4%B8%8E%E8%81%94%E5%90%88%E4%BC%98%E5%8C%96.html">07 · 并发调度与联合优化</a><a class="" href="08_%E8%87%AA%E9%80%82%E5%BA%94%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">08 · 自适应与运行期间测试</a><a class="" href="09_%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E7%BB%93%E6%9E%9C%E8%AE%B0%E5%BD%95.html">09 · 故障诊断与结果记录</a><a class="" href="10_%E5%86%97%E4%BD%99%E5%88%86%E6%9E%90%E8%87%AA%E4%BF%AE%E5%A4%8D%E4%B8%8E%E7%BA%A0%E9%94%99%E7%A0%81.html">10 · 冗余分析自修复与纠错码</a><a class="" href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 · 多端口与新型存储器扩展</a><a class="" href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5.html">12 · 设计验证与工具接入</a><a class="" href="13_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">13 · 算例与源码说明</a><a class="current" href="14_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%B5%8B%E8%AF%95%E5%BA%8F%E5%88%97%E7%B4%A2%E5%BC%95.html">14 · 故障模型与测试序列索引</a><a class="" href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%BF%9B%E5%B1%95%E7%B4%A2%E5%BC%95.html">90 · 参考文献与研究进展索引</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">MBIST · 设计架构与方法</div><h1 id="14 故障模型与测试序列索引">14 故障模型与测试序列索引</h1>
 <p><a href="00_MBIST%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="13_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">上一篇：算例与源码说明</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%BF%9B%E5%B1%95%E7%B4%A2%E5%BC%95.html">下一篇：参考文献与研究进展索引</a></p>
-<p>本章按故障查找激活、观察和掩盖条件，并索引完整算法。故障表采用指定极性；互补极性、地址角色、覆盖范围及原始来源见所链接章节。</p>
+<p>本章按故障查找激活、观察和掩盖条件，并按算法查找其提出背景、目标故障和完整定义。故障表采用指定极性；互补极性、地址角色、覆盖范围及原始来源见所链接章节。</p>
 <h2 id="1. 符号与查阅方法">1. 符号与查阅方法</h2>
 <p><code>x</code> 为待测单元，<code>a</code> 为激励单元，<code>v</code> 为受害单元；<code>r0/r1</code> 包含比较，<code>w0/w1</code> 表示写入。<code>a&lt;v</code> 为遍历中的相对位置。普通 March 使用无故障期望；透明测试由实际读数计算局部写值，另比较初末签名。</p>
 <p>掩盖栏指首次有效观察前的行为；已检出的失败应累计保留。前置状态、初始化和激活操作分别记录。<a href="02_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%A3%80%E6%B5%8B%E5%8E%9F%E7%90%86.html">02 §1、§8</a></p>
@@ -364,115 +364,185 @@
 <p><code>N</code> 为受测地址数，长度包括初始化；每个地址完成元素操作后再推进。多背景测试按单元计数，使用第 04 章的完整周期背景及边界条件。多端口事件与 IMC 计算按各自定义计数。</p>
 <p>验证类型：执行指无故障初始化、读期望和长度检查；注入指指定数字故障；状态图指局部操作边；搜索指有限模型复算。具体集合与结果见 <a href="13_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">13 §1、§3–5</a>。</p>
 <h3 id="3.2 经典与增强 March">3.2 经典与增强 March</h3>
-<p>下列算法采用二进制背景，首次写入初始化；每个元素内连续访问同一地址。全部操作和方向见对应原表。</p>
+<p>下列算法采用二进制背景，首次写入初始化；每个元素内连续访问同一地址。先读设计目标，再进入所链接章节查看具体故障条件、序列与计算。表中的目标描述用于说明设计动机，完整检测集合采用各节给出的故障原型和执行条件。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
   <th>算法</th>
+  <th>提出背景与主要目标</th>
+  <th>实现该目标的操作条件</th>
   <th style="text-align:right">操作数</th>
-  <th>地址、背景或历史条件</th>
-  <th>完整定义</th>
-  <th>已有验证</th>
+  <th>详细讲解与已有验证</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>MATS / MATS+ / MATS++</td>
-  <td style="text-align:right"><code>4N / 5N / 6N</code></td>
-  <td>固定背景</td>
-  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.1–3.2.3</a></td>
-  <td>执行、注入</td>
+  <td>MATS</td>
+  <td>以很短的测试检查单元能否存储并读出 0、1，重点是固定值故障</td>
+  <td>初始化后分别写入、读取两种数据</td>
+  <td style="text-align:right"><code>4N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.1</a>；执行、注入</td>
 </tr>
 <tr>
-  <td>March X / March Y</td>
-  <td style="text-align:right"><code>6N / 8N</code></td>
-  <td>Y 增加转换后的读取</td>
-  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.4–3.2.5</a></td>
-  <td>执行、注入</td>
+  <td>MATS+</td>
+  <td>在短测试中加入反向地址访问，扩大地址相关错误的观察条件</td>
+  <td>升序写 1、降序读 1 并写 0；末次写入需结合后继观察分析</td>
+  <td style="text-align:right"><code>5N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.2</a>；执行、注入</td>
 </tr>
 <tr>
-  <td>March C / March C−</td>
-  <td style="text-align:right"><code>11N / 10N</code></td>
-  <td>升降序及末尾读取</td>
-  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.6–3.2.7</a></td>
-  <td>执行、注入</td>
+  <td>MATS++</td>
+  <td>为下降转换增加观察，补足短序列的转换故障检查</td>
+  <td>降序元素末尾立即读取 0</td>
+  <td style="text-align:right"><code>6N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.3</a>；执行、注入</td>
 </tr>
 <tr>
-  <td>March C+ / March CL</td>
-  <td style="text-align:right"><code>14N / 12N</code></td>
-  <td>固定读取位置</td>
-  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.8–3.2.9</a></td>
-  <td>执行、注入</td>
+  <td>March X</td>
+  <td>用较少遍历检查固定值、转换及规定的简单耦合条件</td>
+  <td>完成下降写入后，单独遍历读取 0</td>
+  <td style="text-align:right"><code>6N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.4</a>；执行、注入</td>
 </tr>
 <tr>
-  <td>March A / March B</td>
-  <td style="text-align:right"><code>15N / 17N</code></td>
-  <td>转换写和读的次序固定</td>
-  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.3</a></td>
-  <td>执行、注入</td>
+  <td>March Y</td>
+  <td>增加转换写后的立即观察，检查随后操作可能覆盖的错误</td>
+  <td>两种转换后均立即读取，并保留最终读遍历</td>
+  <td style="text-align:right"><code>8N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.5</a>；执行、注入</td>
 </tr>
 <tr>
-  <td>March LR / March SR</td>
-  <td style="text-align:right"><code>14N / 14N</code></td>
-  <td>各自操作表不同</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.2–1.3</a></td>
-  <td>执行、注入</td>
+  <td>March C</td>
+  <td>系统组织两种地址关系和两种数据极性，检查经典单单元与耦合故障</td>
+  <td>升降序分别建立并读取互补状态</td>
+  <td style="text-align:right"><code>11N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.6</a>；执行、注入</td>
 </tr>
 <tr>
-  <td>March SS / March MSS</td>
-  <td style="text-align:right"><code>22N / 18N</code></td>
-  <td>双读取、同值写、升降序</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.4–1.5</a></td>
-  <td>执行、注入</td>
+  <td>March C−</td>
+  <td>在经典目标集合下缩短 March C 的操作数</td>
+  <td>保留四个方向与极性组合，以及最终读取</td>
+  <td style="text-align:right"><code>10N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §2、§3.2.7</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March C+</td>
+  <td>增加各转换结果的立即检查</td>
+  <td>四个核心元素均采用读、写、读结构</td>
+  <td style="text-align:right"><code>14N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.8</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March CL</td>
+  <td>通过附加读取获得更多故障观察；历史研究还用于定位故障</td>
+  <td>本书六元素形式含一状态双读取和上升写后读取；版本来源见正文</td>
+  <td style="text-align:right"><code>12N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.2.9</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March A</td>
+  <td>在同一地址多次交替转换，形成较丰富的转换与耦合激励</td>
+  <td>升降序中保持连续转换的次序</td>
+  <td style="text-align:right"><code>15N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.3</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March B</td>
+  <td>为交替转换增加中间观察，处理相互影响时可能消失的错误</td>
+  <td>第一个升序元素在上升、下降写之后各读取一次</td>
+  <td style="text-align:right"><code>17N</code></td>
+  <td><a href="03_March%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95.html">03 §3.3</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March LR</td>
+  <td>面向现实关联故障，安排错误被其他组成故障掩盖前的观察</td>
+  <td>按原表保留交替写读与两个地址方向</td>
+  <td style="text-align:right"><code>14N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.2</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March SR</td>
+  <td>从缺陷分析得到现实静态故障，增强转换与读破坏的检查</td>
+  <td>转换写后立即读取；两种极性的双读取及相反遍历方向</td>
+  <td style="text-align:right"><code>14N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.3</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March SS</td>
+  <td>系统覆盖原论文的静态简单故障，包含 DRDF、WDF 及耦合模型</td>
+  <td>双读取观察读后破坏，同值写及其后读取观察写干扰</td>
+  <td style="text-align:right"><code>22N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.4</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March MSS</td>
+  <td>减少非关联静态故障测试的操作数</td>
+  <td>保留双读取与连续写，并由后继元素首读检查写入结果</td>
+  <td style="text-align:right"><code>18N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.5</a>；执行、注入</td>
 </tr>
 <tr>
   <td>March AB</td>
+  <td>本书采用 2006 年面向现实关联静态故障的形式；同名算法的早期动态研究见正文</td>
+  <td>元素首读、转换写读、同值写读分别安排观察</td>
   <td style="text-align:right"><code>22N</code></td>
-  <td>2006 年 linked faults 版本</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.6</a></td>
-  <td>执行、注入</td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.6</a>；执行、注入</td>
 </tr>
 <tr>
-  <td>March AZ1 / March AZ / March AZ2</td>
-  <td style="text-align:right"><code>13N / 13N / 14N</code></td>
-  <td>写入所属元素影响背景</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.7</a></td>
-  <td>执行、注入</td>
+  <td>March AZ1</td>
+  <td>在较低操作数下组合静态读写故障的检测条件</td>
+  <td>双读、同值写与选择性的地址方向</td>
+  <td style="text-align:right"><code>13N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.7</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March AZ</td>
+  <td>处理 AZ1 中转换耦合故障可能被后续写入恢复的问题</td>
+  <td>提前一次写入，使下一元素先读取保留结果</td>
+  <td style="text-align:right"><code>13N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.7.2</a>；执行、注入</td>
+</tr>
+<tr>
+  <td>March AZ2</td>
+  <td>在静态故障检测范围与测试时间间选择 <code>14N</code> 结构</td>
+  <td>零状态同值写检查，以及两方向的连续写 1 与读取</td>
+  <td style="text-align:right"><code>14N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §1.7.3</a>；执行、注入</td>
 </tr>
 <tr>
   <td>March RAW</td>
+  <td>面向需要连续两操作激活的动态故障</td>
+  <td>转换／同值写后的读取激活故障，再读观察延后破坏</td>
   <td style="text-align:right"><code>26N</code></td>
-  <td>写读组合与连续读</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.2</a></td>
-  <td>执行、注入</td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.2</a>；执行、注入</td>
 </tr>
 <tr>
   <td>分离读取教学序列</td>
+  <td>说明静态错误怎样跨遍历保留到后继读取</td>
+  <td>固定升序，单独读取元素观察前次写读留下的结果</td>
   <td style="text-align:right"><code>13N</code></td>
-  <td>固定升序、跨遍历读取</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.3</a></td>
-  <td>执行、注入</td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.3</a>；执行、注入</td>
 </tr>
 <tr>
   <td>Dynamic-RAWC1</td>
+  <td>针对需要更多连续读取才能显现的动态故障</td>
+  <td><code>1≤n≤9</code>；同一地址连续读，按激活阈值增加观察读</td>
   <td style="text-align:right"><code>(24+2n)N</code></td>
-  <td><code>1≤n≤9</code>；同一地址连续读取</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.4</a></td>
-  <td>所列参数实例的执行、注入</td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.4</a>；参数实例执行、注入</td>
 </tr>
 <tr>
   <td>Dynamic-RAWC2</td>
+  <td>扩展到重复写入、重复读取与读写组合历史</td>
+  <td><code>1≤n≤8</code>；保持指定操作前缀及后继观察</td>
   <td style="text-align:right"><code>(40+2n)N</code></td>
-  <td><code>1≤n≤8</code>；重复写与读的组合</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.5</a></td>
-  <td>所列参数实例的执行、注入</td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §2.5</a>；参数实例执行、注入</td>
 </tr>
 <tr>
   <td>March iC−</td>
+  <td>面向地址译码器开路导致的旧字线撤销延迟等 ADOF 条件</td>
+  <td>次序 <code>Q</code>、交替背景 <code>B(q_k)=b⊕(k mod 2)</code> 与所需子译码器转换</td>
   <td style="text-align:right"><code>10N</code></td>
-  <td>次序 <code>Q</code> 与 <code>B(q_k)=b⊕(k mod 2)</code>；子译码器转换齐备</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §6.2</a></td>
-  <td>执行、转换图、双选写注入</td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §6.2</a>；执行、转换图、双选写注入</td>
 </tr>
 </tbody>
 </table></div>
@@ -481,75 +551,103 @@
 <thead>
 <tr>
   <th>算法或构造</th>
+  <th>提出背景与主要目标</th>
+  <th>必需条件</th>
   <th style="text-align:right">操作数</th>
-  <th>前置、地址或背景条件</th>
-  <th>完整定义</th>
-  <th>已有验证</th>
+  <th>详细讲解与已有验证</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>MT-R3CCF / MT-3CCF</td>
-  <td style="text-align:right"><code>21N / 37N</code></td>
-  <td>角形三单元、四背景；切换先读后写</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §3、§4.1–4.3</a></td>
-  <td>执行、状态图、局部注入</td>
+  <td>MT-R3CCF</td>
+  <td>用多背景遍历检测受限三单元耦合模型</td>
+  <td>角形三单元、四背景；转换边及切换前读取</td>
+  <td style="text-align:right"><code>21N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §3、§4.1</a>；执行、状态图、局部注入</td>
+</tr>
+<tr>
+  <td>MT-3CCF</td>
+  <td>扩展三单元模型中的同值写和读取故障条件</td>
+  <td>四背景；转换后同值写及读取</td>
+  <td style="text-align:right"><code>37N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §4.2–4.3</a>；执行、状态图、局部注入</td>
 </tr>
 <tr>
   <td>MT-4CCF</td>
+  <td>面向 2×2 邻域中其余三单元共同影响受测单元的故障</td>
+  <td>八背景；同一地址内执行八操作元素</td>
   <td style="text-align:right"><code>73N</code></td>
-  <td>2×2 四单元；八背景与八操作元素</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §4.4</a></td>
-  <td>执行、状态图、局部注入</td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §4.4</a>；执行、状态图、局部注入</td>
 </tr>
 <tr>
-  <td>MT_NPSF_81N / MT_ENPSF</td>
-  <td style="text-align:right"><code>81N / 177N</code></td>
-  <td>中心加四邻居；十六个 4×4 周期背景</td>
-  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §5</a></td>
-  <td>执行、状态图、局部注入</td>
+  <td>MT_NPSF_81N</td>
+  <td>面向中心与四邻居的图案敏感故障，系统建立局部图案与转换</td>
+  <td>十六个 4×4 周期背景；背景切换先读后写</td>
+  <td style="text-align:right"><code>81N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §5.1–5.2</a>；执行、状态图、局部注入</td>
+</tr>
+<tr>
+  <td>MT_ENPSF</td>
+  <td>在五单元模型中增加同值写干扰与读破坏的检测条件</td>
+  <td>每个背景中加入同值写、连续读及互补转换</td>
+  <td style="text-align:right"><code>177N</code></td>
+  <td><a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §5.3</a>；执行、状态图、局部注入</td>
 </tr>
 <tr>
   <td>两单元欧拉教学构造</td>
+  <td>让每个局部状态中的单比特转换都得到激励和观察</td>
+  <td>初值 00；八条转换边后分别读取两单元</td>
   <td style="text-align:right"><code>26</code> 次局部访问</td>
-  <td>初值 00；每条边后读两单元</td>
-  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §3.3</a></td>
-  <td>八条边、注入</td>
+  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §3.3</a>；八条边、注入</td>
 </tr>
 <tr>
-  <td>模拟退火与 BFS 的教学结果</td>
+  <td>模拟退火与 BFS 教学结果</td>
+  <td>为指定静态故障和连续两读后破坏模型搜索短测试</td>
+  <td>12 个原型、两种初值；每地址连续执行</td>
   <td style="text-align:right"><code>11N</code></td>
-  <td>每个地址执行 11 操作；12 个原型、两种初值</td>
-  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §7.3、§8.3</a></td>
-  <td>注入、搜索、有限问题最短性</td>
+  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §7.3、§8.3</a>；注入、搜索、有限问题最短性</td>
+</tr>
+<tr>
+  <td>March AB1</td>
+  <td>2005 年面向单单元、两操作、非关联动态故障的短测试；用作后续补充测试的出发点</td>
+  <td>写读连续性、两种极性与后继读取</td>
+  <td style="text-align:right"><code>11N</code></td>
+  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §9.1</a>；原论文定义</td>
 </tr>
 <tr>
   <td>DDQN：AB1 剩余集合子集</td>
+  <td>在较小预算下补充指定 <code>CFst、CFrd、CFir</code></td>
+  <td>先写 0；两个方向建立状态并立即读取</td>
   <td style="text-align:right"><code>5N</code></td>
-  <td><code>CFst、CFrd、CFir</code> 子集；先写 0</td>
-  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §9.6 A</a></td>
-  <td>执行；原文模型分析</td>
+  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §9.6 A</a>；执行、原文分析</td>
 </tr>
 <tr>
   <td>DDQN：AB1 剩余集合</td>
+  <td>补充原文 24 个剩余原型，包括同值写干扰与欺骗性读破坏耦合</td>
+  <td>先写 0；同值写、双读、地址方向共同组织</td>
   <td style="text-align:right"><code>11N</code></td>
-  <td>原文 24 个剩余原型，先写 0</td>
-  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §9.6 B</a></td>
-  <td>执行、两个耦合注入实例</td>
+  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §9.6 B</a>；执行、两个耦合注入实例</td>
 </tr>
 <tr>
   <td>DDQN：LR 剩余集合</td>
+  <td>补充原文 28 个剩余 DRDF、WDF 和耦合原型</td>
+  <td>先写 1；两种极性的长元素与最终读取</td>
   <td style="text-align:right"><code>16N</code></td>
-  <td>原文 28 个剩余原型，先写 1</td>
-  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §9.6 C</a></td>
-  <td>执行；原文模型分析</td>
+  <td><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 §9.6 C</a>；执行、原文分析</td>
 </tr>
 <tr>
-  <td>March_2A_1 / March_2A_2</td>
-  <td style="text-align:right"><code>8N / 14N</code></td>
-  <td><code>N=2^m</code>；任意初态；双地址次序；后者增加反向阶段</td>
-  <td><a href="08_%E8%87%AA%E9%80%82%E5%BA%94%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">08 §3.1</a></td>
-  <td>执行、恢复、SAF/TF 与耦合注入</td>
+  <td>March_2A_1</td>
+  <td>运行期间检查任意原数据，利用双地址访问完成测试并恢复数据</td>
+  <td><code>N=2^m</code>；读值驱动互补写；局部比较与初末签名</td>
+  <td style="text-align:right"><code>8N</code></td>
+  <td><a href="08_%E8%87%AA%E9%80%82%E5%BA%94%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">08 §3.1</a>；执行、恢复、SAF/TF 与耦合注入</td>
+</tr>
+<tr>
+  <td>March_2A_2</td>
+  <td>扩展透明测试中地址关系与邻域图案的检测机会</td>
+  <td>相同双地址原则；增加反向阶段并检查恢复</td>
+  <td style="text-align:right"><code>14N</code></td>
+  <td><a href="08_%E8%87%AA%E9%80%82%E5%BA%94%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">08 §3.1</a>；执行、恢复、SAF/TF 与耦合注入</td>
 </tr>
 </tbody>
 </table></div>
@@ -558,61 +656,82 @@
 <thead>
 <tr>
   <th>算法或构造</th>
-  <th style="text-align:right">操作数</th>
+  <th>提出背景与主要目标</th>
   <th>执行条件</th>
-  <th>完整定义</th>
-  <th>已有验证</th>
+  <th style="text-align:right">操作数</th>
+  <th>详细讲解与已有验证</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+  <td>M1 方法</td>
+  <td>检查双激励耦合与并发转换受阻</td>
+  <td>八组操作与读取保护；保持双转换及第三单元背景</td>
+  <td style="text-align:right">固定端口数时为 <code>O(N²)</code></td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.1–2.2</a>；文献方法</td>
+</tr>
+<tr>
   <td>并发耦合完整枚举教学程序</td>
-  <td style="text-align:right"><code>O(N³)</code></td>
+  <td>检查双激励耦合及并发转换受阻</td>
   <td>有序地址对、四种双转换、两种背景；整片初始化与读取</td>
-  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.2</a></td>
-  <td>执行、双激励与并发受阻注入</td>
+  <td style="text-align:right"><code>O(N³)</code></td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.2</a>；执行、指定故障注入</td>
 </tr>
 <tr>
   <td>M2</td>
-  <td style="text-align:right"><code>(2+10p)N</code></td>
+  <td>检查各端口的地址唯一性及端口间可访问性差异</td>
   <td><code>p</code> 个读写端口；两个互补轮次；P0 初始化</td>
-  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.3</a></td>
-  <td>文献序列与操作数核算</td>
+  <td style="text-align:right"><code>(2+10p)N</code></td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.3</a>；文献序列与计数</td>
 </tr>
 <tr>
   <td>跨端口单个 1 的教学序列</td>
-  <td style="text-align:right"><code>2N²+N</code></td>
+  <td>使跨端口地址置换形成可观察的数据差异</td>
   <td>每个地址依次为唯一的 1；P0 写、P1 读</td>
-  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.3</a></td>
-  <td>执行、非恒等地址置换注入</td>
+  <td style="text-align:right"><code>2N²+N</code></td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.3</a>；执行、地址置换注入</td>
+</tr>
+<tr>
+  <td>M3 局部构造</td>
+  <td>检查多端口行列选择组合导致的交叉误选</td>
+  <td>同时写入两个对角位置，读取四个交点</td>
+  <td style="text-align:right">按正文局部步骤</td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2.4</a>；局部故障例子</td>
 </tr>
 <tr>
   <td>March C−8</td>
-  <td style="text-align:right"><code>12N−2N_col</code></td>
+  <td>为 8T SRAM 的存内计算模式补充普通读写以外的激励</td>
   <td>列内相邻 NAND；有界列两端省略越界计算</td>
-  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.2</a></td>
-  <td>文献操作展开与长度核算</td>
+  <td style="text-align:right"><code>12N−2N_col</code></td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.2</a>；文献展开与计数</td>
 </tr>
 <tr>
   <td>March 8T-RPD</td>
-  <td style="text-align:right"><code>8.5N</code></td>
+  <td>面向 8T SRAM 分离读端口的读路径缺陷</td>
   <td>偶数列深、不重叠地址对、选择性 NOR</td>
-  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.3</a></td>
-  <td>文献操作展开与长度核算</td>
+  <td style="text-align:right"><code>8.5N</code></td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.3</a>；文献展开与计数</td>
 </tr>
 <tr>
   <td>March IMC-8T</td>
+  <td>组合常规存储访问与 IMC 模式故障检查</td>
+  <td>偶数列深 <code>N_c</code>；七阶段；区分全部选择与排除指定行的计算</td>
   <td style="text-align:right"><code>12.5N+N_col</code></td>
-  <td>偶数列深 <code>N_c</code>；七阶段</td>
-  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.4</a></td>
-  <td>执行、计算选择故障注入</td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.4–6.5</a>；执行、计算选择故障注入</td>
+</tr>
+<tr>
+  <td>March CC</td>
+  <td>在读写测试中加入计算操作，面向原文六类单单元与九类双单元故障</td>
+  <td>使用所研究电路的计算模式与故障定义</td>
+  <td style="text-align:right">见原论文</td>
+  <td><a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.7</a>；出版社摘要</td>
 </tr>
 </tbody>
 </table></div>
 <p>M2 为 <code>2N+2p(N+2N+2N)</code>。IMC 中 <code>N=N_cN_col</code>，一次读、写或计算计一个抽象操作，周期数由延迟与列并行能力确定。</p>
 <h3 id="3.5 生成方法与局部模板的定位">3.5 生成方法与局部模板的定位</h3>
 <p><a href="05_%E6%B5%8B%E8%AF%95%E7%AE%97%E6%B3%95%E7%94%9F%E6%88%90%E4%B8%8E%E9%80%89%E6%8B%A9.html">05 章</a>依次解释欧拉回路与 Hierholzer（§3）、多背景（§4）、de Bruijn 历史窗口（§5）、遗传算法及其他元启发搜索（§6–7）、集合覆盖、SAT、BFS（§8）、MarchGen 与 DDQN（§9）。输出长度随模型与约束变化。</p>
-<p>字内掩码与整字写片段见 <a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §6.3</a>；M1 方法、M3 局部实例见 <a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2</a>；器件模板见 <a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §3–5、§7</a>；March CC 文献条目见 <a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 FM23</a>。透明测试暂停、恢复与释放条件见 <a href="08_%E8%87%AA%E9%80%82%E5%BA%94%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">08 §4.6</a>。</p>
+<p>字内掩码与整字写片段见 <a href="04_%E5%A2%9E%E5%BC%BAMarch%E4%B8%8E%E5%A4%8D%E6%9D%82%E6%95%85%E9%9A%9C%E6%B5%8B%E8%AF%95.html">04 §6.3</a>；M1 方法、M3 局部实例见 <a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §2</a>；器件模板见 <a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §3–5、§7</a>；March CC 的研究背景见 <a href="11_%E5%A4%9A%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%96%B0%E5%9E%8B%E5%AD%98%E5%82%A8%E5%99%A8%E6%89%A9%E5%B1%95.html">11 §6.7</a>。透明测试暂停、恢复与释放条件见 <a href="08_%E8%87%AA%E9%80%82%E5%BA%94%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">08 §4.6</a>。</p>
 <h2 id="4. 从局部故障到完整遍历的两个例子">4. 从局部故障到完整遍历的两个例子</h2>
 <h3 id="4.1 将 CFwd 放入 March SS">4.1 将 CFwd 放入 March SS</h3>
 <p>目标为 <code>a=1,v=0</code> 时，<code>w0(v)</code> 使 <code>v=1</code>。初始化写 0 后，执行 <code>↑(r0,r0,w0,r0,w1)</code>：当 <code>a&lt;v</code>，访问 <code>v</code> 前，<code>a</code> 已完成末尾 <code>w1</code>，<code>v</code> 仍为 0。第三项 <code>w0(v)</code> 激活故障，第四项 <code>r0(v)</code> 读到 1，第五项 <code>w1(v)</code> 建立下一阶段背景。</p>

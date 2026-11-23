@@ -1,82 +1,243 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>算例与源码说明 · 扫描链与 ATPG 设计</title><link rel="stylesheet" href="book.css"></head>
-<body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">从内部状态访问到制造测试<br>硬件 · 算法 · 质量 · 验证</div><a class="home" href="../阅读入口.html">← 资料库首页</a><details class="mobile-index"><summary>展开文档目录</summary></details><nav><a class="" href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a class="" href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a class="" href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a class="" href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a class="" href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a class="" href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a class="" href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a class="" href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a class="" href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a class="" href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a class="" href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a class="" href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a class="" href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a class="" href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a class="current" href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a class="" href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">90 · 参考文献与材料证据索引</a></nav></aside><div class="reading"><main class="paper"><div class="eyebrow">SCAN · ATPG · 设计原理</div><h1 id="14 算例与源码说明">14 算例与源码说明</h1>
-<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">参考文献</a> · <a href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">算例与源码</a></p>
-<h2 id="1. 程序组成">1. 程序组成</h2>
-<p><code>src/teaching_examples.py</code> 使用 Python 标准库实现一个可审查的小型组合电路模型、干线与分支固定故障注入、穷举故障模拟、完整 DPLL SAT 求解、精确测试集合覆盖、扫描寄存器移位、未知位填充、线性压缩和诊断等价类分析。程序不调用商业工具。</p>
-<pre><code class="language-bash">python src/teaching_examples.py
-</code></pre>
-<p>输出保存在 <code>checks/teaching_results.json</code>，完整检测矩阵另存为 <code>examples/detection_matrix.json</code>。随机回归采用固定种子 <code>20261017</code>，可用参数修改电路数量：</p>
-<pre><code class="language-bash">python src/teaching_examples.py --random-circuits 40
-</code></pre>
-<h2 id="2. 算例输出">2. 算例输出</h2>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>算例与源码说明</title><link rel="stylesheet" href="book.css"></head><body><aside class="sidebar"><div class="brand">扫描链与 ATPG</div><div class="subtitle">原理、计算、实例与学术研究<br>2026 年 11 月</div><a class="home" href="../阅读入口.html">阅读导航</a><details class="mobile-index"><summary>展开章节目录</summary></details><nav><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">00 · 扫描链与 ATPG 总体架构与阅读导航</a><a href="01_%E6%89%AB%E6%8F%8F%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B8%8E%E7%A7%BB%E4%BD%8D%E6%8D%95%E8%8E%B7%E5%8E%9F%E7%90%86.html">01 · 扫描触发器与移位捕获原理</a><a href="02_%E6%89%AB%E6%8F%8F%E6%9E%B6%E6%9E%84%E4%B8%8E%E7%89%A9%E7%90%86%E5%AE%9E%E7%8E%B0.html">02 · 扫描架构与物理实现</a><a href="03_%E6%B5%8B%E8%AF%95%E6%97%B6%E9%92%9F%E5%A4%8D%E4%BD%8D%E4%B8%8E%E9%AB%98%E9%80%9F%E6%8D%95%E8%8E%B7.html">03 · 测试时钟复位与高速捕获</a><a href="04_JTAG%E6%B5%8B%E8%AF%95%E8%AE%BF%E9%97%AE%E4%B8%8E%E8%8A%AF%E7%89%87%E7%BA%A7%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93.html">04 · JTAG 测试访问与芯片级数据传输</a><a href="05_%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E8%A6%86%E7%9B%96%E7%8E%87%E4%B8%8E%E6%B5%8B%E8%AF%95%E8%B4%A8%E9%87%8F.html">05 · 故障模型覆盖率与测试质量</a><a href="06_ATPG%E6%BF%80%E6%B4%BB%E4%BC%A0%E6%92%AD%E4%B8%8E%E7%BB%93%E6%9E%84%E6%90%9C%E7%B4%A2%E7%AE%97%E6%B3%95.html">06 · ATPG 激活传播与结构搜索算法</a><a href="07_SAT%E6%B1%82%E8%A7%A3%E6%95%85%E9%9A%9C%E6%A8%A1%E6%8B%9F%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86%E5%90%88%E4%BC%98%E5%8C%96.html">07 · SAT 求解故障模拟与测试集合优化</a><a href="08_%E6%B5%8B%E8%AF%95%E5%8E%8B%E7%BC%A9%E6%9C%AA%E7%9F%A5%E5%80%BC%E4%B8%8E%E5%8F%AF%E7%BC%96%E7%A0%81%E6%80%A7.html">08 · 测试压缩未知值与可编码性</a><a href="09_%E6%B5%8B%E8%AF%95%E5%8A%9F%E8%80%97%E5%B9%B6%E5%8F%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%9F%E9%97%B4%E6%B5%8B%E8%AF%95.html">09 · 测试功耗并发与运行期间测试</a><a href="10_%E6%B5%8B%E8%AF%95%E7%82%B9%E6%8F%92%E5%85%A5%E4%B8%8E%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E8%AE%BE%E8%AE%A1%E4%BC%98%E5%8C%96.html">10 · 测试点插入与可测试性设计优化</a><a href="11_%E6%89%AB%E6%8F%8F%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%A4%B1%E8%B4%A5%E5%88%86%E6%9E%90.html">11 · 扫描故障诊断与失败分析</a><a href="12_%E8%AE%BE%E8%AE%A1%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%88%B6%E9%80%A0%E6%89%A7%E8%A1%8C.html">12 · 设计验证工具接入与制造执行</a><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">13 · 2024 至 2026 年学术成果分析与研究路线</a><a class="current" href="14_%E7%AE%97%E4%BE%8B%E4%B8%8E%E6%BA%90%E7%A0%81%E8%AF%B4%E6%98%8E.html">14 · 算例与源码说明</a><a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">90 · 参考文献与资料索引</a></nav></aside><div class="reading"><main class="paper"><h1 id="算例与源码说明">14 算例与源码说明</h1>
+<p><a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">参考文献</a></p>
+<p>本章把各章的数学步骤与可执行程序联系起来。教学程序使用显式小电路、有限枚举和固定输入，使读者能够逐项检查状态、检测集合、编码结果和测试成本。程序中的结果文件保存输入、关键中间量及最终数值，便于阅读章节时查阅。</p>
+<h2 id="程序与章节的对应关系">1. 程序与章节的对应关系</h2>
 <div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
 <thead>
-<tr>
-  <th>项目</th>
-  <th>结果</th>
-  <th>说明</th>
+<tr class="header">
+<th>程序</th>
+<th>对应章节</th>
+<th>主要计算</th>
+<th>结果文件</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-  <td>算例电路目标故障</td>
-  <td>32 个，均可检测</td>
-  <td>16 个干线＋16 个门输入分支单固定故障</td>
+<tr class="odd">
+<td><code>src/teaching_examples.py</code></td>
+<td>01、05—08、11</td>
+<td>四门电路、故障注入、SAT、检测集合、扫描与诊断</td>
+<td><code>checks/teaching_results.json</code></td>
 </tr>
-<tr>
-  <td>固定输入双电路验证</td>
-  <td>512 项一致</td>
-  <td>16 个输入 × 32 个故障，SAT 与直接模拟相符</td>
+<tr class="even">
+<td><code>src/examples_hardware.py</code></td>
+<td>01—04</td>
+<td>扫描位序、链分配、几何重排、时序、TAP、SIB</td>
+<td><code>checks/hardware_results.json</code></td>
 </tr>
-<tr>
-  <td>小型随机电路回归</td>
-  <td>40 个电路，1374 个故障</td>
-  <td>每个故障的 SAT 可满足性与穷举检测存在性一致</td>
+<tr class="odd">
+<td><code>src/examples_algorithms.py</code></td>
+<td>05—07</td>
+<td>SCOAP、CNF、位并行模拟、演绎模拟、向量缩减</td>
+<td><code>checks/algorithms_results.json</code></td>
 </tr>
-<tr>
-  <td>最小向量集合</td>
-  <td>4 条</td>
-  <td>完整候选仅 16 条，使用精确枚举证明最小</td>
+<tr class="even">
+<td><code>src/examples_compression.py</code></td>
+<td>08</td>
+<td>GF(2)、LFSR、Golomb、FDR、Huffman、字典、签名</td>
+<td><code>checks/compression_results.json</code></td>
 </tr>
-<tr>
-  <td>立方体</td>
-  <td><code>110X</code> 检测 <code>n1/sa0</code></td>
-  <td>两种补全均单独故障模拟</td>
+<tr class="odd">
+<td><code>src/examples_power_diagnosis.py</code></td>
+<td>09—12</td>
+<td>低翻转填充、并发调度、测试点、信息量、ATE 时间</td>
+<td><code>checks/power_diagnosis_results.json</code></td>
 </tr>
-<tr>
-  <td>扫描装入</td>
-  <td><code>1,0,1,1</code> 得到 <code>[1,1,0,1]</code></td>
-  <td>Q0 靠近输入，输出在有效沿前取样</td>
-</tr>
-<tr>
-  <td>编码反例</td>
-  <td><code>111</code> 不可编码，<code>1X1</code> 可编码</td>
-  <td>两变量三输出，关系矩阵明确给出</td>
-</tr>
-<tr>
-  <td>诊断</td>
-  <td>32 个故障形成 18 类完整响应</td>
-  <td>改用每条向量单个失败标志后为 16 类</td>
+<tr class="even">
+<td><code>src/examples_overview_research.py</code></td>
+<td>00、13</td>
+<td>总体成本、研究结果比例、教学梯度和混合测试集合</td>
+<td><code>checks/overview_research_results.json</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>上述结果来自小型算例，不是 ISCAS、NVDLA 或商业芯片实验。随机电路规模较小，回归可发现实现错误，但不能证明工业性能。</p>
-<h2 id="3. 插图生成与检查">3. 插图生成与检查</h2>
-<p>全部图由 <code>src/generate_figures.py</code> 与 <code>src/svg_geometry.py</code> 生成，使用原生 SVG 文字和形状，不嵌入 PNG，不把文字转成轮廓。修改节点文案或连接后运行：</p>
-<pre><code class="language-bash">python src/generate_figures.py
-python src/validate_precise_figures.py --png
-python src/build_drawing_review.py
-</code></pre>
-<p>绘图只需要标准 Python；渲染和几何检查需要 Playwright 与 Chromium。图形检查采用浏览器实际文字矩形，检查文字、边框、箭头、连接点以及未标明的交叉。它只能验证几何布局，不能证明图中的电路连接具有电气正确性。</p>
-<h2 id="4. 离线页面生成">4. 离线页面生成</h2>
-<pre><code class="language-bash">python src/validate_book.py
-node src/check_mathjax.js
-python src/render_html.py
-</code></pre>
-<p>HTML 导出需要 Mistune 3、Node.js 与 <code>mathjax-full</code> 3。阅读已经导出的 HTML 不需要这些工具，也不需要联网加载公式。Markdown 为主编辑文件；改变公式后需重新导出 HTML。</p>
-<p>目录不包含字体文件。SVG 使用系统中文字体，换字体或改文字后应重新运行几何检查；PNG 为固定渲染副本。</p>
+<p>上述六个算例程序只使用 Python 标准库。建议使用 Python 3.10 或更新版本。在教程目录中分别运行：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/teaching_examples.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/examples_hardware.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/examples_algorithms.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/examples_compression.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/examples_power_diagnosis.py</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/examples_overview_research.py</span></code></pre></div>
+<p>全部检查通过后，程序正常结束并写入相应 JSON 文件。若某个已知结果不匹配，断言会报告具体位置；输入格式不合法时，编码与矩阵接口会给出异常信息。修改程序时，应同时检查新输入满足函数的长度、位序和取值要求。</p>
+<h2 id="四门电路怎样产生完整检测矩阵">2. 四门电路怎样产生完整检测矩阵</h2>
+<h3 id="数据结构">2.1 数据结构</h3>
+<p><code>teaching_examples.py</code> 以 <code>Gate</code> 表示逻辑门，以 <code>Circuit</code> 表示按拓扑顺序排列的电路，以 <code>Fault</code> 表示故障位置与固定值。教学电路为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>=</mo><mi>a</mi><mo>∧</mo><mi>b</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>∨</mo><mi>c</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mo>⊕</mo><mi>d</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>z</mi><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>∧</mo><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+n_1=a\land b,\quad n_2=n_1\lor c,\quad y=n_2\oplus d,\quad z=n_1\land d.
+</annotation></semantics></math></p>
+<p>四个主输入共有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">2^4=16</annotation></semantics></math> 种赋值。8 个信号的两种固定故障形成 16 个干线目标；4 个双输入门的8个输入引脚再形成16个分支目标，总计32个。</p>
+<p>对每个输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>i</mi></msub><annotation encoding="application/x-tex">t_i</annotation></semantics></math> 和故障 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>j</mi></msub><annotation encoding="application/x-tex">f_j</annotation></semantics></math>，程序分别模拟正常、故障输出，构造：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>Y</mi><msub><mi>f</mi><mi>j</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Y</mi><msub><mi>f</mi><mi>j</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+M_{ij}=\begin{cases}
+1,&amp;Y(t_i)\ne Y_{f_j}(t_i),\\
+0,&amp;Y(t_i)=Y_{f_j}(t_i).
+\end{cases}
+</annotation></semantics></math></p>
+<p>得到一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">16\times32</annotation></semantics></math> 的二值检测矩阵。完整内容保存在 <a href="../examples/detection_matrix.json">detection_matrix.json</a>。这张矩阵同时用于第 05 章的等价与支配、第 07 章的集合覆盖和第 11 章的诊断比较。</p>
+<h3 id="sat-与直接模拟怎样互相检查">2.2 SAT 与直接模拟怎样互相检查</h3>
+<p>程序把正常电路、故障电路及输出差异写成 CNF，再固定主输入，调用小型完整 DPLL 求解器。每个固定输入的 SAT 结果应等于直接模拟得到的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">M_{ij}</annotation></semantics></math>。因此四门电路共有：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>×</mo><mn>32</mn><mo>=</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">16\times32=512</annotation></semantics></math></p>
+<p>项比较。随后对固定随机种子生成的 40 个小电路重复比较故障可检测性，默认运行包含 1374 个随机电路故障目标。修改随机电路数量可使用：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/teaching_examples.py <span class="at">--random-circuits</span> 60</span></code></pre></div>
+<p>这里选择小电路，是为了让所有输入都可以完整枚举。枚举形成的独立结果可检查 CNF 构造、故障注入和求解器返回值。</p>
+<h3 id="怎样得到最少四条向量">2.3 怎样得到最少四条向量</h3>
+<p>程序从16个输入组成的全部候选中，按集合大小逐步枚举组合，寻找覆盖全部32个目标的集合。结果为：</p>
+<pre class="text"><code>0100
+1011
+1100
+1101</code></pre>
+<p>第 07 章还给出四个检测集合两两不交的目标。每条输入至多覆盖这四个集合中的一个，因此至少需要四条；上面的四条确实完成全部目标，最小性成立。</p>
+<p>对大电路，完整枚举候选子集的成本会迅速增加。教学程序保留精确算法，便于比较贪心选择、反向删除与最优结果之间的关系。</p>
+<h2 id="扫描与访问程序的检查方法">3. 扫描与访问程序的检查方法</h2>
+<h3 id="对所有初态检查装入位序">3.1 对所有初态检查装入位序</h3>
+<p>长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> 的扫描链有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>L</mi></msup><annotation encoding="application/x-tex">2^L</annotation></semantics></math> 个初态和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>L</mi></msup><annotation encoding="application/x-tex">2^L</annotation></semantics></math> 个目标状态。程序对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L=1</annotation></semantics></math> 至 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> 枚举全部组合，数量为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msup><mn>2</mn><mi>L</mi></msup><msup><mn>2</mn><mi>L</mi></msup><mo>=</mo><mn>4</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>64</mn><mo>+</mo><mn>256</mn><mo>+</mo><mn>1024</mn><mo>+</mo><mn>4096</mn><mo>=</mo><mn>5460</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{L=1}^{6}2^L2^L=4+16+64+256+1024+4096=5460.
+</annotation></semantics></math></p>
+<p>每个组合都检查输入序列装入目标状态，卸出序列与旧状态的位序一致。这个检查能够发现把链首、链尾或有效沿前后的采样时刻混用的问题。</p>
+<h3 id="用精确搜索检查小规模重排">3.2 用精确搜索检查小规模重排</h3>
+<p>第 02 章的六个扫描单元共有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>!</mi><mo>=</mo><mn>720</mn></mrow><annotation encoding="application/x-tex">6!=720</annotation></semantics></math> 种排列。程序计算每一种排列的曼哈顿距离，得到最短内部连接长度 50 μm。原顺序为 120 μm。教程据此说明物理重排的计算目标，并另外讨论时钟、电源和压缩关系等实际限制。</p>
+<h3 id="tap-和-sib-的周期核算">3.3 TAP 和 SIB 的周期核算</h3>
+<p>程序建立完整 16 状态 TAP 转移表，检查任意初态连续输入五个高电平 TMS 后进入 <code>Test-Logic-Reset</code>。IR、DR 的移位检查覆盖宽度1至12，分别核对状态转移、最后一位输入和 <code>Update</code> 行为。</p>
+<p>SIB 例子同时跟踪选择位与仪器寄存器，计算一次访问20周期、重复打开10次200周期以及保持打开时146周期。第04章表格中的周期按所选路径长度及DR状态转换开销计算。</p>
+<h2 id="压缩程序怎样从方程得到码流">4. 压缩程序怎样从方程得到码流</h2>
+<h3 id="gf2-消元与全部种子比较">4.1 GF(2) 消元与全部种子比较</h3>
+<p><code>gf2_solve</code> 使用按列选主元、交换行和逐位 XOR 消元求解二元线性方程。返回值包含：</p>
+<ul>
+<li>系数矩阵的秩及增广矩阵的秩；</li>
+<li>一组特解；</li>
+<li>齐次解空间的基向量；</li>
+<li>自由变量列及消元中间矩阵。</li>
+</ul>
+<p>对于可满足系统，全部解可写为：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>s</mi><mn>0</mn></msub><mo>⊕</mo><msub><mi>α</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>⊕</mo><mi>⋯</mi><mo>⊕</mo><msub><mi>α</mi><mi>k</mi></msub><msub><mi>v</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>α</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">s=s_0\oplus\alpha_1v_1\oplus\cdots\oplus\alpha_kv_k,\qquad\alpha_i\in\{0,1\}.</annotation></semantics></math></p>
+<p>脚本随机生成400个小型方程组，把上述通解生成的种子集合与穷举种子得到的集合比较。既检查是否有解，也检查是否遗漏或增加了解。</p>
+<p>第08章的 <code>1X0XX0</code> 得到两组种子 <code>1101</code>、<code>1110</code>，解压缩结果分别为 <code>110000</code>、<code>110110</code>。冲突立方体 <code>111XXX</code> 的系数秩为2，增广秩为3，因此没有满足要求的种子。</p>
+<p>可以在教程目录运行以下片段，改变右侧向量观察结果：</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="st">&quot;src&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> examples_compression <span class="im">import</span> gf2_solve</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">1</span>]]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gf2_solve(matrix, [<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>]))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gf2_solve(matrix, [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>]))</span></code></pre></div>
+<p>第一组方程有唯一解 <code>[1, 0]</code>，第二组方程发生矛盾。矩阵和右侧向量长度必须一致，每个矩阵元素必须取0或1。</p>
+<h3 id="编码与解码应互相还原">4.2 编码与解码应互相还原</h3>
+<p>Golomb 与 FDR 检查先生成码字，再解码恢复原游程，并确认实际消耗位数与码字长度一致。检查范围为：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>编码</th>
+<th>参数与输入范围</th>
+<th style="text-align: right;">往返检查数量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Golomb</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math> 至16，每个参数下游程0至255</td>
+<td style="text-align: right;">4096</td>
+</tr>
+<tr class="even">
+<td>FDR</td>
+<td>游程0至1023</td>
+<td style="text-align: right;">1024</td>
+</tr>
+<tr class="odd">
+<td>合计</td>
+<td>编码后解码恢复原整数</td>
+<td style="text-align: right;">5120</td>
+</tr>
+</tbody>
+</table></div>
+<p>下面的片段复现第08章的游程例子：</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="st">&quot;src&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> examples_compression <span class="im">import</span> golomb_encode, golomb_decode, fdr_encode</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>runs <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">12</span>]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> [golomb_encode(value, <span class="dv">4</span>) <span class="cf">for</span> value <span class="kw">in</span> runs]</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>stream <span class="op">=</span> <span class="st">&quot;&quot;</span>.join(words)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>restored, consumed <span class="op">=</span> golomb_decode(stream, <span class="dv">4</span>, <span class="bu">len</span>(runs))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> restored <span class="op">==</span> runs</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> consumed <span class="op">==</span> <span class="bu">len</span>(stream)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(words, <span class="bu">len</span>(stream))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([fdr_encode(value) <span class="cf">for</span> value <span class="kw">in</span> runs])</span></code></pre></div>
+<p>Golomb 码流长度为19 bit，FDR码流长度为20 bit。原串有28 bit。字典、格式参数和存储边界的额外费用需按第08章的模型另外计算。</p>
+<h3 id="字典位掩码和响应签名">4.3 字典、位掩码和响应签名</h3>
+<p>字典程序实现完全匹配、修改位和原始数据三种模式，按明确格式解析索引、修改数量及位置。第08章中16位目标的修改位置为0和15，码字 <code>01001000001111</code> 共14 bit。648个数据块完成编码后解码检查；另有196项不合法输入检查，涵盖字段截短、非二进制字符和矩阵维度不一致等情形。</p>
+<p>签名程序按触发器递推式计算结果，另用独立的 GF(2) 多项式除法计算余数。两种方法在全部256种8位输入上比较一致。6位非零错误中有7种产生零签名，因此该有限集合的混淆比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>63</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">7/63=1/9</annotation></semantics></math>。第08章进一步解释它与常用近似值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>m</mi></mrow></msup><annotation encoding="application/x-tex">2^{-m}</annotation></semantics></math> 的统计条件。</p>
+<h2 id="功耗调度和诊断怎样检查">5. 功耗、调度和诊断怎样检查</h2>
+<h3 id="动态规划与穷举填充比较">5.1 动态规划与穷举填充比较</h3>
+<p><code>minimum_fill</code> 按逐级递推计算最低翻转填充。程序对长度1至5的全部初始状态及三值立方体组合逐项比较，共9330个例子；每个例子同时用穷举X补全得到最小活动数。</p>
+<p>对于初态 <code>0110</code>、目标 <code>1X0X</code>，四种填充的寄存器翻转次数为5、12、6、13，最小值5对应 <code>1000</code>。这种检查同时关注最小费用和生成状态是否满足规定值。</p>
+<h3 id="用有限枚举检查并发调度">5.2 用有限枚举检查并发调度</h3>
+<p>第09章三个核的顺序执行时间为13个时间单位。程序枚举整数开始时刻，并在每个时间区间检查功率和带宽限制，得到最短总时间10。调度结果同时保存各核开始时刻，便于重新计算资源占用。</p>
+<h3 id="从响应分组计算诊断信息">5.3 从响应分组计算诊断信息</h3>
+<p>第11章以四个候选故障为例。程序按响应字把候选分组，根据各响应组的概率计算响应熵，从而得到信息增益。三条测试在均匀先验下分别提供1、2、1 bit的信息量。第二条测试把四个故障分成四组，因此单独即可区分它们；第三条能检测全部故障，但形成两个响应组。</p>
+<p>程序还使用非均匀先验重新计算信息量，展示诊断排序怎样随故障先验变化。</p>
+<h2 id="研究分析中的数字怎样使用">6. 研究分析中的数字怎样使用</h2>
+<p><code>examples_overview_research.py</code> 计算第00章的测试时间、第13章的自拟算法费用，以及文中引用表格的比例。DEFT表II中1786条与1298条的算术减少比例为27.3236%，3160.39 s与1285.19 s的比值为2.4591。<a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html#b06">B06</a></p>
+<p>这些程序核算比例和教学数学关系。论文的训练、数据集、GPU计算和商业ATPG实验属于各论文的方法与实验条件，读者可通过第90章的原始来源进一步研究。</p>
+<p>汇总多个设计时应先确定权重。例如100条减至50条、1000条减至900条，两设计减少比例的算术平均为30%；合计向量数由1100减至950，减少13.64%。第13章用这个例子说明平均比例与总数据节约量的不同含义。</p>
+<h2 id="重新生成插图与阅读文件">7. 重新生成插图与阅读文件</h2>
+<h3 id="工具分工">7.1 工具分工</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>工作</th>
+<th>所需工具</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>六组教学算例、文档链接与HTML结构检查</td>
+<td>Python 3.10或更新版本的标准库</td>
+</tr>
+<tr class="even">
+<td>生成可编辑SVG</td>
+<td>Python标准库</td>
+</tr>
+<tr class="odd">
+<td>SVG文字范围检查与PNG渲染</td>
+<td>Inkscape命令行</td>
+</tr>
+<tr class="even">
+<td>Markdown转HTML及MathML公式转换</td>
+<td>Pandoc</td>
+</tr>
+</tbody>
+</table></div>
+<p>目录已经包含可阅读的HTML和PNG文件。重新生成需要在系统中安装相应命令，并让 <code>inkscape</code>、<code>pandoc</code> 可由命令行调用。</p>
+<p>完整重建使用：</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/rebuild.py</span></code></pre></div>
+<p>该程序依次运行算例、参考文献生成、图形生成与检查、文档检查、HTML导出和文件索引生成。正文Markdown保留为编辑源文件。</p>
+<h3 id="插图的编辑与检查">7.2 插图的编辑与检查</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/generate_figures.py</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/generate_compression_figures.py</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/validate_figures.py <span class="at">--png</span></span></code></pre></div>
+<p>SVG保留文字、形状和连接线，PNG提供固定渲染副本。几何检查读取Inkscape测得的文字范围，并结合SVG中的节点和连接位置检查文字溢出、重叠及箭头位置。改变字体或文案后，应重新生成PNG并检查图面。</p>
+<h3 id="文档与公式检查">7.3 文档与公式检查</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/build_references.py</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/validate_book.py</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/render_html.py</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> src/check_html.py</span></code></pre></div>
+<p><code>validate_book.py</code> 检查本地文件链接、引用编号、图片引用、代码块和公式分隔符。<code>render_html.py</code> 使用Pandoc把公式转换成原生MathML，同时生成逐章页面和单个完整阅读文件。<code>check_html.py</code> 检查页面链接、锚点、重复ID、MathML结构与完整阅读文件中的资源内嵌情况。</p>
+<p>完整阅读文件内嵌CSS和插图，浏览时无需从外部服务器加载公式或图片。现代浏览器可显示MathML；Markdown编辑器仍可直接读取原始LaTeX公式。</p>
+<h2 id="练习与参考答案">8. 练习与参考答案</h2>
+<p><strong>练习1：</strong> 长度为7的扫描链，对全部初态与目标状态做位序检查，需要多少种组合？</p>
+<p><strong>答案：</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>7</mn></msup><mo>×</mo><msup><mn>2</mn><mn>7</mn></msup><mo>=</mo><mn>16384</mn></mrow><annotation encoding="application/x-tex">2^7\times2^7=16384</annotation></semantics></math>。如果同时检查长度1至7，则在已有5460种基础上增加16384种，共21844种。</p>
+<p><strong>练习2：</strong> 三变量输入电路有10个故障目标，逐输入SAT与模拟检查包含多少项？</p>
+<p><strong>答案：</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>×</mo><mn>10</mn><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">2^3\times10=80</annotation></semantics></math>项。若只检查每个故障是否存在至少一个检测输入，则是10个可检测性问题；两种检查的对象不同。</p>
+<p><strong>练习3：</strong> 一个4变量线性解压缩系统的系数秩为2，且方程一致，有多少个种子？</p>
+<p><strong>答案：</strong> 自由变量数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4-2=2</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2^2=4</annotation></semantics></math> 个种子。可以枚举16个输入种子，检查其中恰有4个满足规定输出。</p>
+<p><strong>练习4：</strong> 修改Golomb参数后，应该保留哪些检查？</p>
+<p><strong>答案：</strong> 检查每个游程编码后能恢复原值，检查消耗位数等于输入码长，并覆盖 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>、非2的整数次幂、余数字段的短码与长码分界，以及输入截短等情形。</p>
 <hr />
-<p><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">上一篇</a> · <a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E6%9D%90%E6%96%99%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95.html">下一篇</a></p>
-<div class="footer">资料检索截止：2026-10-17。此页为 Markdown 的离线阅读副本；编辑后需重新生成。图示、算例模型与论文证据范围分别说明。</div></main></div></body></html>
+<p><a href="13_2024%E8%87%B32026%E5%B9%B4%E5%AD%A6%E6%9C%AF%E6%88%90%E6%9E%9C%E5%88%86%E6%9E%90%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF.html">上一篇</a> · <a href="00_%E6%89%AB%E6%8F%8F%E9%93%BE%E4%B8%8EATPG%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA.html">总览</a> · <a href="90_%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E4%B8%8E%E8%B5%84%E6%96%99%E7%B4%A2%E5%BC%95.html">下一篇</a></p>
+<div class="footer">资料检索截止：2026-11-19。公式使用原生 MathML，图片与公式均可离线阅读。教学算例的运行方式见第 14 章。</div></main></div></body></html>

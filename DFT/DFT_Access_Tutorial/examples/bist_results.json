@@ -1,0 +1,38 @@
+{
+  "golden_signature": 9,
+  "faulty_signature": 14,
+  "runs": [
+    {
+      "instrument": "M",
+      "fault_injected": false,
+      "test_cycles": 80,
+      "status_hex": "0x00000022",
+      "signature": null,
+      "fail_address": null
+    },
+    {
+      "instrument": "M",
+      "fault_injected": true,
+      "test_cycles": 80,
+      "status_hex": "0x00000026",
+      "signature": null,
+      "fail_address": 3
+    },
+    {
+      "instrument": "L",
+      "fault_injected": false,
+      "test_cycles": 12,
+      "status_hex": "0x00000022",
+      "signature": 9,
+      "fail_address": null
+    },
+    {
+      "instrument": "L",
+      "fault_injected": true,
+      "test_cycles": 12,
+      "status_hex": "0x00000026",
+      "signature": 14,
+      "fail_address": null
+    }
+  ]
+}

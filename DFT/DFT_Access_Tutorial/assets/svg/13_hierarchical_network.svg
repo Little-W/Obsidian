@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1100" width="1280" height="1100" role="img" aria-labelledby="title desc"><title id="title">13  分层 SIB 逐级展开访问通路</title><desc id="desc">上层关闭时绕过整个下层；下层配置位可见后，才能通过后续扫描修改。</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="1100" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="1100" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">13  分层 SIB 逐级展开访问通路</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">上层关闭时绕过整个下层；下层配置位可见后，才能通过后续扫描修改。</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="44" y="150" width="1192" height="240" rx="16" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="64" y="186" text-anchor="start" font-size="24" font-weight="700" fill="#145DA0">上层结构：SIB_H 决定是否插入下层网络</text>
+<rect x="170" y="255" width="180" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="260.0" y="304.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">SIB_H</text>
+<rect x="520" y="255" width="340" height="80" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="690.0" y="286.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">下层网络</text>
+<text x="690.0" y="320.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">包含 MBIST 与 LBIST 分支</text>
+<rect x="1000" y="255" width="150" height="80" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="1075.0" y="303.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">ScanMux</text>
+<polyline points="85,295 170,295" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="350,295 520,295" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<circle cx="430" cy="295" r="4" fill="#145DA0"/>
+<polyline points="860,295 1000,295" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="1150,295 1205,295" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="430,295 430,220 1075,220 1075,255" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="636.3984375" y="187" width="207.203125" height="30" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="740" y="210" text-anchor="middle" font-size="21" font-weight="400" fill="#B75D11">SIB_H = 0：整体绕过</text>
+<text x="70" y="355" text-anchor="start" font-size="21" font-weight="400" fill="#145DA0">TDI</text>
+<text x="1160" y="355" text-anchor="start" font-size="21" font-weight="400" fill="#145DA0">TDO</text>
+<rect x="44" y="440" width="1192" height="250" rx="16" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="64" y="476" text-anchor="start" font-size="24" font-weight="700" fill="#007F7A">下层物理顺序：图示为两个仪器分支均打开的情形</text>
+<rect x="165" y="545" width="170" height="80" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="250.0" y="594.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">SIB_M</text>
+<rect x="425" y="545" width="180" height="80" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="515.0" y="594.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">M：8 位</text>
+<rect x="695" y="545" width="170" height="80" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="780.0" y="594.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">SIB_L</text>
+<rect x="955" y="545" width="180" height="80" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="1045.0" y="594.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">L：5 位</text>
+<polyline points="90,585 165,585" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="335,585 425,585" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="605,585 695,585" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="865,585 955,585" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<polyline points="1135,585 1205,585" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<text x="100" y="660" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">各仪器分支关闭时，绕过对应数据寄存器；下层的串行顺序保持明确。</text>
+<text x="65" y="755" text-anchor="start" font-size="25" font-weight="700" fill="#17324D">从复位状态访问 MBIST：每次 Update 展开下一层</text>
+<rect x="65" y="805" width="300" height="140" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="215.0" y="848.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">初始状态</text>
+<text x="215.0" y="884.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">只见 SIB_H</text>
+<text x="215.0" y="920.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">有效长度 1 位</text>
+<rect x="490" y="805" width="300" height="140" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="640.0" y="848.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">打开 SIB_H</text>
+<text x="640.0" y="884.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">下层两个 SIB 可见</text>
+<text x="640.0" y="920.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">有效长度 3 位</text>
+<rect x="915" y="805" width="300" height="140" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="1065.0" y="848.0" text-anchor="middle" font-size="24" font-weight="700" fill="#17324D">再打开 SIB_M</text>
+<text x="1065.0" y="884.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">M 的 8 位可见</text>
+<text x="1065.0" y="920.0" text-anchor="middle" font-size="24" font-weight="400" fill="#17324D">有效长度 11 位</text>
+<polyline points="365,875 490,875" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<polyline points="790,875 915,875" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="387.734375" y="833" width="78.53125" height="29" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="427" y="855" text-anchor="middle" font-size="20" font-weight="400" fill="#B75D11">Update</text>
+<rect x="812.734375" y="833" width="78.53125" height="29" rx="3" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="852" y="855" text-anchor="middle" font-size="20" font-weight="400" fill="#B75D11">Update</text>
+<text x="80" y="1010" text-anchor="start" font-size="24" font-weight="400" fill="#50657A">最后一步保持 SIB_L = 0，因此长度为 1 + 2 + 8 = 11 位。</text>
+<text x="44" y="1072" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">本图的层次实例另含一个上层 SIB_H；第 06 章平面网络的两个根部 SIB 长度独立计算。</text></g></svg>

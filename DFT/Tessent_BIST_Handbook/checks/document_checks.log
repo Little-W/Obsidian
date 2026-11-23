@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "chapters": 23,
+  "html_pages": 31,
+  "local_link_checks": 1290,
+  "fragment_checks": 179,
+  "source_hash_checks": 29,
+  "unique_formulas": 242,
+  "formula_occurrences": 272,
+  "editable_svg_figures": 16,
+  "svg_text_items": 340,
+  "chapter_utf8_bytes": 359238,
+  "failures": [],
+  "warnings": [],
+  "offline_resources": true
+}

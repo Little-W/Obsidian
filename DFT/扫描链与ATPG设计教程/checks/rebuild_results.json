@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-19",
+  "steps": [
+    {
+      "program": "teaching_examples.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 2.091
+    },
+    {
+      "program": "examples_hardware.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.04
+    },
+    {
+      "program": "examples_algorithms.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.157
+    },
+    {
+      "program": "examples_compression.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.151
+    },
+    {
+      "program": "examples_power_diagnosis.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.767
+    },
+    {
+      "program": "examples_overview_research.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.036
+    },
+    {
+      "program": "build_references.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.056
+    },
+    {
+      "program": "generate_figures.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.099
+    },
+    {
+      "program": "generate_compression_figures.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.056
+    },
+    {
+      "program": "validate_figures.py",
+      "arguments": [
+        "--png"
+      ],
+      "returncode": 0,
+      "seconds": 19.332
+    },
+    {
+      "program": "test_geometry_checks.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.062
+    },
+    {
+      "program": "build_drawing_review.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.087
+    },
+    {
+      "program": "render_html.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 5.151
+    },
+    {
+      "program": "validate_book.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.136
+    },
+    {
+      "program": "check_html.py",
+      "arguments": [],
+      "returncode": 0,
+      "seconds": 0.563
+    }
+  ],
+  "passed": true
+}

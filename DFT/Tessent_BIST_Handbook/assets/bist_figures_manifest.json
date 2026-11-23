@@ -1,0 +1,927 @@
+{
+  "figures": [
+    {
+      "file": "common/01_bist_system.svg",
+      "title": "BIST 的访问、执行与结果管理",
+      "width": 1440,
+      "height": 1010,
+      "texts": [
+        {
+          "x": 60,
+          "y": 52,
+          "text": "BIST 的访问、执行与结果管理",
+          "size": 30,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 88,
+          "text": "MBIST 与 LBIST 共享系统控制需求，分别执行存储器和逻辑测试。",
+          "size": 18,
+          "anchor": "start"
+        },
+        {
+          "x": 720.0,
+          "y": 154,
+          "text": "测试机或片上主控",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 184,
+          "text": "写入配置 · 启动 · 读取结果",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 289,
+          "text": "测试访问与模式选择",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 319,
+          "text": "TAP / IJTAG / 项目系统接口",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 360.0,
+          "y": 459,
+          "text": "MemoryBIST 控制器",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 360.0,
+          "y": 489,
+          "text": "地址 · March 操作 · 数据背景",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1080.0,
+          "y": 459,
+          "text": "LogicBIST 控制器",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1080.0,
+          "y": 489,
+          "text": "PRPG · 移位 · 捕获 · 图形计数",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 360.0,
+          "y": 634,
+          "text": "存储器接口与 SRAM",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 360.0,
+          "y": 664,
+          "text": "施加读写 · 处理延迟 · 比较数据",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1080.0,
+          "y": 634,
+          "text": "扫描结构与被测逻辑",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1080.0,
+          "y": 664,
+          "text": "装入刺激 · 捕获响应 · MISR 累积",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 834,
+          "text": "完成状态与测试结果",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 864,
+          "text": "比较错误 / 签名 / 诊断记录",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720,
+          "y": 963,
+          "text": "贯穿各阶段：时钟、复位、输出隔离、电源状态、超时与功能恢复",
+          "size": 19,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "file": "common/02_integrated_flow.svg",
+      "title": "联合工程的阶段依赖",
+      "width": 1440,
+      "height": 1330,
+      "texts": [
+        {
+          "x": 60,
+          "y": 52,
+          "text": "联合工程的阶段依赖",
+          "size": 30,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 88,
+          "text": "实际设计标识和数据库由项目确定；每一阶段读取上一阶段保存的设计及测试信息。",
+          "size": 18,
+          "anchor": "start"
+        },
+        {
+          "x": 720.0,
+          "y": 154,
+          "text": "原始 RTL 与项目库",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 184,
+          "text": "设计层次 · 测试库 · 存储器 TCD",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 350.0,
+          "y": 319,
+          "text": "MBIST 规划与生成",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 350.0,
+          "y": 349,
+          "text": "宏识别 · 分组 · 算法 · MemoryInterface",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1090.0,
+          "y": 319,
+          "text": "LBIST / Hybrid IP 规划与生成",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1090.0,
+          "y": 349,
+          "text": "LogicBist · EDT · OCC · 测试访问",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 499,
+          "text": "包含测试 IP 的 RTL 状态",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 529,
+          "text": "保存设计、ICL 和阶段标识",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 659,
+          "text": "项目综合",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 689,
+          "text": "时序库 · 功能模式与测试模式约束",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 819,
+          "text": "门级测试点与扫描处理",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 849,
+          "text": "测试点 · X-bounding · 扫描连接",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 350.0,
+          "y": 999,
+          "text": "LBIST 故障分析",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 350.0,
+          "y": 1029,
+          "text": "测试过程 · 故障集合 · 覆盖率 · PatDB",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1090.0,
+          "y": 999,
+          "text": "MBIST 测试图形",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1090.0,
+          "y": 1029,
+          "text": "存储器算法 · 完整地址验证",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 1209,
+          "text": "顶层测试与结果检查",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 1239,
+          "text": "IJTAG 图形 · 仿真 · 签名 · 恢复",
+          "size": 18,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "file": "lbist/01_lbist_architecture.svg",
+      "title": "LBIST 的刺激与响应结构",
+      "width": 1440,
+      "height": 950,
+      "texts": [
+        {
+          "x": 60,
+          "y": 52,
+          "text": "LBIST 的刺激与响应结构",
+          "size": 30,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 88,
+          "text": "横向箭头表示扫描移位数据；捕获阶段使用组合逻辑产生新的扫描单元状态。",
+          "size": 18,
+          "anchor": "start"
+        },
+        {
+          "x": 720.0,
+          "y": 164,
+          "text": "控制器与测试时钟",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 720.0,
+          "y": 194,
+          "text": "初始化 · scan_enable · PRPG 使能 · MISR 使能 · done",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 150.0,
+          "y": 404,
+          "text": "PRPG",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 150.0,
+          "y": 434,
+          "text": "种子与线性反馈",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 410.0,
+          "y": 404,
+          "text": "Phase Shifter",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 410.0,
+          "y": 434,
+          "text": "异或组合",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 730,
+          "y": 330,
+          "text": "并行扫描链",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 730,
+          "y": 390,
+          "text": "c0[3:0]",
+          "size": 22,
+          "anchor": "middle"
+        },
+        {
+          "x": 730,
+          "y": 480,
+          "text": "c1[3:0]",
+          "size": 22,
+          "anchor": "middle"
+        },
+        {
+          "x": 1042.5,
+          "y": 404,
+          "text": "响应压缩",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1042.5,
+          "y": 434,
+          "text": "可选空间压缩",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1292.5,
+          "y": 404,
+          "text": "MISR",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1292.5,
+          "y": 434,
+          "text": "时间压缩",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 730.0,
+          "y": 734,
+          "text": "被测组合逻辑",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 730.0,
+          "y": 764,
+          "text": "x → n",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 730.0,
+          "y": 794,
+          "text": "捕获沿写入扫描单元",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 610,
+          "y": 630,
+          "text": "Q",
+          "size": 20,
+          "anchor": "start"
+        },
+        {
+          "x": 835,
+          "y": 630,
+          "text": "D",
+          "size": 20,
+          "anchor": "start"
+        },
+        {
+          "x": 150,
+          "y": 510,
+          "text": "每个装载周期前进",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1290,
+          "y": 510,
+          "text": "仅累积有效响应",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720,
+          "y": 893,
+          "text": "本书模型：2 × 4 位链直接注入 8 位 MISR；首次装载不压缩，最后响应完整卸载。",
+          "size": 19,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "file": "lbist/02_shift_capture_timing.svg",
+      "title": "两个图形的移位与捕获时序",
+      "width": 1440,
+      "height": 790,
+      "texts": [
+        {
+          "x": 60,
+          "y": 52,
+          "text": "两个图形的移位与捕获时序",
+          "size": 30,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 88,
+          "text": "示例链长 L=4，每图形捕获一次；14 个执行周期包含第一次装载和最后卸载。",
+          "size": 18,
+          "anchor": "start"
+        },
+        {
+          "x": 269.0,
+          "y": 147,
+          "text": "1",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 347.0,
+          "y": 147,
+          "text": "2",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 425.0,
+          "y": 147,
+          "text": "3",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 503.0,
+          "y": 147,
+          "text": "4",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 581.0,
+          "y": 147,
+          "text": "5",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 659.0,
+          "y": 147,
+          "text": "6",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 737.0,
+          "y": 147,
+          "text": "7",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 815.0,
+          "y": 147,
+          "text": "8",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 893.0,
+          "y": 147,
+          "text": "9",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 971.0,
+          "y": 147,
+          "text": "10",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1049.0,
+          "y": 147,
+          "text": "11",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1127.0,
+          "y": 147,
+          "text": "12",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1205.0,
+          "y": 147,
+          "text": "13",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1283.0,
+          "y": 147,
+          "text": "14",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 60,
+          "y": 147,
+          "text": "执行周期",
+          "size": 20,
+          "anchor": "start"
+        },
+        {
+          "x": 386.0,
+          "y": 219,
+          "text": "装载图形 0",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 581.0,
+          "y": 205,
+          "text": "捕获",
+          "size": 17,
+          "anchor": "middle"
+        },
+        {
+          "x": 581.0,
+          "y": 231,
+          "text": "0",
+          "size": 17,
+          "anchor": "middle"
+        },
+        {
+          "x": 776.0,
+          "y": 219,
+          "text": "卸载响应 0 / 装载图形 1",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 971.0,
+          "y": 205,
+          "text": "捕获",
+          "size": 17,
+          "anchor": "middle"
+        },
+        {
+          "x": 971.0,
+          "y": 231,
+          "text": "1",
+          "size": 17,
+          "anchor": "middle"
+        },
+        {
+          "x": 1166.0,
+          "y": 219,
+          "text": "卸载响应 1",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 60,
+          "y": 319,
+          "text": "scan_enable",
+          "size": 19,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 419,
+          "text": "PRPG 前进",
+          "size": 19,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 519,
+          "text": "MISR 更新",
+          "size": 19,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 619,
+          "text": "功能捕获",
+          "size": 19,
+          "anchor": "start"
+        },
+        {
+          "x": 720,
+          "y": 734,
+          "text": "MISR 使用移位沿之前的扫描输出；第 14 个周期完成后保持最终签名并置 done。",
+          "size": 19,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "file": "lbist/03_register_updates.svg",
+      "title": "四位线性状态更新",
+      "width": 1440,
+      "height": 800,
+      "texts": [
+        {
+          "x": 60,
+          "y": 52,
+          "text": "四位线性状态更新",
+          "size": 30,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 88,
+          "text": "状态按 bit 3 到 bit 0 显示；右侧输入 r0 注入 bit 0，r1 注入 bit 2。",
+          "size": 18,
+          "anchor": "start"
+        },
+        {
+          "x": 375.0,
+          "y": 176.0,
+          "text": "LFSR：反馈常数 0011",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1065.0,
+          "y": 176.0,
+          "text": "MISR：线性反馈加响应注入",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 375,
+          "y": 298,
+          "text": "s3′ = s2",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 1065,
+          "y": 298,
+          "text": "m3′ = m2",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 375,
+          "y": 392,
+          "text": "s2′ = s1",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 1065,
+          "y": 392,
+          "text": "m2′ = m1 ⊕ r1",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 375,
+          "y": 486,
+          "text": "s1′ = s0 ⊕ s3",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 1065,
+          "y": 486,
+          "text": "m1′ = m0 ⊕ m3",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 375,
+          "y": 580,
+          "text": "s0′ = s3",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 1065,
+          "y": 580,
+          "text": "m0′ = m3 ⊕ r0",
+          "size": 27,
+          "anchor": "middle"
+        },
+        {
+          "x": 375,
+          "y": 695,
+          "text": "例：1000 → 0011",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1065,
+          "y": 695,
+          "text": "初值 0；四周期示例 0 → 1 → 6 → 9 → 1",
+          "size": 21,
+          "anchor": "middle"
+        },
+        {
+          "x": 720,
+          "y": 756,
+          "text": "所有右端状态位均取时钟沿之前的值；异或运算在 GF(2) 中进行。",
+          "size": 19,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "file": "lbist/04_testability_and_x.svg",
+      "title": "控制、观察与未知值处理",
+      "width": 1440,
+      "height": 1070,
+      "texts": [
+        {
+          "x": 60,
+          "y": 52,
+          "text": "控制、观察与未知值处理",
+          "size": 30,
+          "anchor": "start"
+        },
+        {
+          "x": 60,
+          "y": 88,
+          "text": "不同电路改变不同的测试条件；每项修改均需要重新检查故障检测和功能模式。",
+          "size": 18,
+          "anchor": "start"
+        },
+        {
+          "x": 90,
+          "y": 172,
+          "text": "控制测试点：改变内部节点的可控性",
+          "size": 23,
+          "anchor": "start"
+        },
+        {
+          "x": 225.0,
+          "y": 264.5,
+          "text": "功能值 / 测试值",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 600.0,
+          "y": 264.5,
+          "text": "测试模式选择",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1055.0,
+          "y": 264.5,
+          "text": "目标节点与后续逻辑",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 90,
+          "y": 447,
+          "text": "观察测试点：把内部差异带到响应输出",
+          "size": 23,
+          "anchor": "start"
+        },
+        {
+          "x": 225.0,
+          "y": 554.5,
+          "text": "内部节点 z",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 640.0,
+          "y": 529.5,
+          "text": "功能输出 y = z AND e",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 640.0,
+          "y": 622.0,
+          "text": "观察寄存器",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1120.0,
+          "y": 622.0,
+          "text": "扫描 / 响应压缩",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 90,
+          "y": 757,
+          "text": "未知值处理：限定来源或屏蔽响应",
+          "size": 23,
+          "anchor": "start"
+        },
+        {
+          "x": 215.0,
+          "y": 859,
+          "text": "未知值来源",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 215.0,
+          "y": 889,
+          "text": "存储器 / 异步接口",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 555.0,
+          "y": 859,
+          "text": "X-bounding",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 555.0,
+          "y": 889,
+          "text": "测试模式选择已知值",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 885.0,
+          "y": 859,
+          "text": "被测逻辑",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 885.0,
+          "y": 889,
+          "text": "产生响应",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 1205.0,
+          "y": 859,
+          "text": "响应屏蔽与 MISR",
+          "size": 23,
+          "anchor": "middle"
+        },
+        {
+          "x": 1205.0,
+          "y": 889,
+          "text": "按有效通道累积",
+          "size": 18,
+          "anchor": "middle"
+        },
+        {
+          "x": 720,
+          "y": 966,
+          "text": "X-bounding 作用于来源或边界；响应屏蔽决定哪些观察值进入签名。",
+          "size": 19,
+          "anchor": "middle"
+        }
+      ]
+    }
+  ]
+}

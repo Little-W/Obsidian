@@ -12,7 +12,7 @@ def main():
     manifest=json.loads((ROOT/'checks/book_manifest.json').read_text(encoding='utf-8'))
     files=list(manifest['files'].values())+['README.md']
     refs=(ROOT/manifest['files']['90']).read_text(encoding='utf-8')
-    ref_ids=set(re.findall(r'<a id="(s\d+)"',refs))
+    ref_ids=set(re.findall(r'<a id="([a-z]\d+)"',refs))
     issues=[];math=[];figrefs=set();links=0;chars=0
     for name in files:
         p=ROOT/name
@@ -36,8 +36,8 @@ def main():
                 if not (f'id="{fragment}"' in body or any(fragment in h for h in re.findall(r'^#+ (.+)$',body,re.M))):
                     issues.append({'file':name,'error':'missing_anchor','target':url})
             if u.path.endswith('.svg'):figrefs.add(unquote(u.path))
-        for rid in re.findall(r'\[S(\d+)\]',masked):
-            if f's{rid}' not in ref_ids:issues.append({'file':name,'error':'unknown_source','source':rid})
+        for rid in re.findall(r'\[([A-Z]\d+)\]',masked):
+            if rid.lower() not in ref_ids:issues.append({'file':name,'error':'unknown_source','source':rid})
     figures=json.loads((ROOT/'assets/figures_manifest.json').read_text(encoding='utf-8'))['figures']
     for f in figures:
         svg='assets/'+f['file'];png=ROOT/'assets/png'/Path(f['file']).with_suffix('.png')

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 950" width="1280" height="950" role="img" aria-labelledby="title desc"><title id="title">从测试资源到可核对的芯片级操作</title><desc id="desc">把结构说明、仪器过程、访问向量和实际读回分别检查</desc><defs><marker id="c17324D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#17324D"/></marker><marker id="c50657A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#50657A"/></marker><marker id="c145DA0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#145DA0"/></marker><marker id="c007F7A" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#007F7A"/></marker><marker id="c7251A2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#7251A2"/></marker><marker id="cB75D11" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B75D11"/></marker><marker id="cB93D48" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#B93D48"/></marker><marker id="cCCD8E3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#CCD8E3"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect x="0" y="0" width="1280" height="950" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="950" rx="0" fill="#145DA0" stroke="none" stroke-width="2"/>
+<text x="44" y="57" text-anchor="start" font-size="32" font-weight="700" fill="#17324D">从测试资源到可核对的芯片级操作</text>
+<text x="44" y="94" text-anchor="start" font-size="21" font-weight="400" fill="#50657A">把结构说明、仪器过程、访问向量和实际读回分别检查</text>
+<polyline points="44,115 1236,115" fill="none" stroke="#CCD8E3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="65" y="170" width="340" height="110" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="235.0" y="216.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">测试资源与需求</text>
+<text x="235.0" y="251.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">对象、时钟、模式、结果</text>
+<rect x="475" y="170" width="340" height="110" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="645.0" y="216.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">硬件结构与寄存器</text>
+<text x="645.0" y="250.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">TAP / wrapper / TDR</text>
+<rect x="885" y="170" width="330" height="110" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="1050.0" y="216.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">结构描述文件</text>
+<text x="1050.0" y="251.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">BSDL / CTL / ICL</text>
+<polyline points="405,225 475,225" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<polyline points="815,225 885,225" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<rect x="65" y="405" width="340" height="110" rx="12" fill="#EAF3FC" stroke="#145DA0" stroke-width="2"/>
+<text x="235.0" y="451.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">仪器操作过程</text>
+<text x="235.0" y="486.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">配置、启动、等待、读取</text>
+<rect x="475" y="405" width="340" height="110" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="645.0" y="451.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">芯片级访问生成</text>
+<text x="645.0" y="486.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">指令、位序、比较值</text>
+<rect x="885" y="405" width="330" height="110" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="1050.0" y="451.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">结构一致性检查</text>
+<text x="1050.0" y="486.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">描述与网表对应</text>
+<polyline points="1050,280 1050,405" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="885,460 815,460" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<polyline points="405,460 475,460" fill="none" stroke="#145DA0" stroke-width="3" stroke-linejoin="round" marker-end="url(#c145DA0)"/>
+<rect x="475" y="635" width="340" height="110" rx="12" fill="#FFF2DF" stroke="#B75D11" stroke-width="2"/>
+<text x="645.0" y="681.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">仿真与结果比较</text>
+<text x="645.0" y="715.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">正常、故障、终止、复位</text>
+<polyline points="645,515 645,635" fill="none" stroke="#B75D11" stroke-width="3" stroke-linejoin="round" marker-end="url(#cB75D11)"/>
+<rect x="65" y="635" width="340" height="110" rx="12" fill="#F0EBF8" stroke="#7251A2" stroke-width="2"/>
+<text x="235.0" y="681.0" text-anchor="middle" font-size="22" font-weight="700" fill="#17324D">检查执行条件</text>
+<text x="235.0" y="715.0" text-anchor="middle" font-size="22" font-weight="400" fill="#17324D">时钟、快照、等待条件</text>
+<polyline points="475,690 405,690" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<polyline points="235,635 235,515" fill="none" stroke="#7251A2" stroke-width="3" stroke-linejoin="round" marker-end="url(#c7251A2)"/>
+<rect x="885" y="635" width="330" height="110" rx="12" fill="#E4F5F1" stroke="#007F7A" stroke-width="2"/>
+<text x="1050.0" y="681.0" text-anchor="middle" font-size="23" font-weight="700" fill="#17324D">交付测试程序</text>
+<text x="1050.0" y="716.0" text-anchor="middle" font-size="23" font-weight="400" fill="#17324D">版本与配置记录</text>
+<polyline points="815,690 885,690" fill="none" stroke="#007F7A" stroke-width="3" stroke-linejoin="round" marker-end="url(#c007F7A)"/>
+<text x="80" y="832" text-anchor="start" font-size="23" font-weight="400" fill="#17324D">生成结果必须在实际描述的硬件上核对：访问对象正确、控制只发生一次、返回结果完整。</text>
+<text x="44" y="922" text-anchor="start" font-size="19" font-weight="400" fill="#50657A">工具功能与文件格式需按安装版本确认；本教材附带可独立运行的数字行为算例。</text></g></svg>

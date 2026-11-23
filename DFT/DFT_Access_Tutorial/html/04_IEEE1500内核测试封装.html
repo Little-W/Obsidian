@@ -1,0 +1,433 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04_IEEE1500内核测试封装</title><style>
+:root{--ink:#17324d;--blue:#145da0;--teal:#007f7a;--rule:#ccd8e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6fa;font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9}
+a{color:#145da0;text-underline-offset:3px}a:hover{color:#007f7a}nav{position:fixed;left:0;top:0;bottom:0;width:285px;overflow:auto;padding:26px 20px;background:#fff;border-right:1px solid var(--rule)}
+nav h2{font-size:19px;margin:0 0 18px}nav a{display:block;font-size:14px;line-height:1.55;padding:8px 9px;text-decoration:none;border-radius:7px}nav a:hover{background:#eaf3fc}
+main{max-width:1200px;margin:0 35px 0 320px;background:#fff;padding:44px 54px 80px;box-shadow:0 3px 15px #12345008}
+header{border-bottom:3px solid var(--blue);padding-bottom:24px;margin-bottom:38px}header p{color:#50657a}h1{font-size:33px;line-height:1.5;margin:0 0 20px;color:#123d66}h2{font-size:29px;line-height:1.5;margin:64px 0 25px;border-bottom:2px solid var(--blue);padding-bottom:12px;color:#123d66}h3{font-size:23px;margin:40px 0 15px;color:#145da0}h4{font-size:19px;margin:26px 0 10px;color:#007f7a}h5{font-size:17px}
+p{margin:13px 0}strong{font-weight:700}table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:1.7;table-layout:auto}th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3fc;color:#123d66}tr:nth-child(even) td{background:#f7f9fc}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:.91em;overflow-wrap:anywhere;background:#edf3f7;border-radius:3px;padding:1px 4px}pre{background:#f1f5fa;border-left:4px solid #6c8ead;padding:19px 21px;overflow:auto;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+figure{margin:30px 0;break-inside:avoid}img{display:block;max-width:100%;height:auto;margin:24px auto}figure img{margin:0 auto}figcaption{font-size:14px;color:#50657a;line-height:1.7;margin-top:10px}blockquote{margin:20px 0;border-left:4px solid #007f7a;background:#eef8f5;padding:10px 20px}
+math{font-size:1.1em}math[display=block]{overflow:auto;max-width:100%;padding:15px 0}.footnotes{font-size:13px;overflow-wrap:anywhere}sup{line-height:0}li{margin:6px 0}.chapter-anchor{scroll-margin-top:20px}.book-meta{padding:18px;background:#eaf3fc;border-radius:10px}.table-wrap{overflow:auto}
+@media(max-width:1100px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule)}nav a{display:inline-block;max-width:48%;vertical-align:top}main{margin:0;padding:30px 24px;max-width:none}h1{font-size:27px}h2{font-size:25px}}
+@page{size:A4;margin:17mm 16mm 18mm} @media print{html{scroll-behavior:auto}body{background:white;font-size:10.5pt;line-height:1.65}nav{display:none}main{box-shadow:none;margin:0;max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:24pt}h2{break-before:page;font-size:21pt;margin:0 0 17pt}h3{font-size:15pt;margin:22pt 0 10pt}h4{font-size:12pt}h2,h3,h4,h5{break-after:avoid}p,li{orphans:3;widows:3}table{font-size:8.7pt;line-height:1.55}tr{break-inside:avoid}thead{display:table-header-group}th,td{padding:6pt}pre{font-size:8pt;line-height:1.5;break-inside:avoid}figure{break-inside:avoid;margin:15pt 0}img{max-height:218mm;object-fit:contain}figcaption{font-size:9pt}a{color:#17324d;text-decoration:none}.footnotes{font-size:8.5pt}.no-print{display:none}math[display=block]{overflow:visible}}
+</style></head><body><nav aria-label="章节导航"><h2>DFT测试访问教程</h2><a href="../html/00_DFT测试访问总体架构与阅读导航.html">00 DFT测试访问总体架构与阅读导航</a><a href="../html/01_IEEE1149.1与边界扫描.html">01 IEEE 1149.1 与边界扫描</a><a href="../html/02_TAP状态机与逐周期操作.html">02 TAP 状态机与逐周期操作</a><a href="../html/03_JTAG指令与板级测试.html">03 JTAG 指令与板级测试</a><a href="../html/04_IEEE1500内核测试封装.html">04 IEEE 1500 内核测试封装</a><a href="../html/05_IEEE1500测试模式与SoC集成.html">05 IEEE 1500 测试模式与 SoC 集成</a><a href="../html/06_IEEE1687网络与SIB.html">06 IEEE 1687 网络与 SIB</a><a href="../html/07_ICL与PDL描述方法.html">07 ICL 与 PDL 描述方法</a><a href="../html/08_IJTAG访问计算与网络设计.html">08 IJTAG 访问计算与网络设计</a><a href="../html/09_MBIST_LBIST与边界扫描综合控制.html">09 MBIST、LBIST与边界扫描综合控制</a><a href="../html/10_时钟复位与SoC集成.html">10 时钟、复位与SoC集成</a><a href="../html/11_验证工具流程与可运行算例.html">11 验证、工具流程与可运行算例</a><a href="../html/12_术语速查与学习路径.html">12 术语速查与学习路径</a><a href="../html/90_参考资料与标准版本.html">90 参考资料与标准版本</a></nav><main><h1 id="ieee-1500-内核测试封装">04 IEEE 1500 内核测试封装</h1>
+<p><a href="../阅读入口.html">文档入口</a> · <a href="03_JTAG指令与板级测试.html">上一章：JTAG 指令与板级测试</a> · <a href="05_IEEE1500测试模式与SoC集成.html">下一章：IEEE 1500 测试模式与 SoC 集成</a></p>
+<h2 id="学习目标与设计问题">1. 学习目标与设计问题</h2>
+<p>学习本章后，应当能够根据端口图解释 WIR、WBR、WBY 的作用，读懂一次封装指令装载过程，并区分内核输入输出控制与内核内部测试电路的执行过程。先修知识是触发器、串行扫描和前两章的 Capture、Shift、Update 操作。</p>
+<p>考虑一个带有计算逻辑、SRAM、MBIST 和 LBIST 的处理器内核。在单独验证该内核时，测试程序可以直接控制输入和时钟、观察输出。把它接入 SoC 后，输入来自总线或相邻模块，输出进入其他模块。内核原有的测试条件需要在这一环境中重新建立，否则相同测试数据可能无法送达，输出也可能无法被观察。</p>
+<p>IEEE 1500 为这种可复用内核规定测试封装及其接口，并使用 Core Test Language（CTL）表达相关测试信息。IEEE 官方目录列出的版本是 <strong>IEEE 1500-2022</strong>，发布于 2022 年 10 月 12 日，替代 1500-2005。本章讲解基本封装结构；端口事件和传统串行示例采用公开的 IEEE 1500-2005 资料，并结合现有厂商资料说明适用条件。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>所谓封装，是围绕内核建立的测试电路。它使测试控制器能够决定内核接收哪些输入、哪些输出被采样，以及测试期间如何控制内核与外部逻辑的连接。它同时提供进入内核内部扫描寄存器或自测试寄存器的入口。</p>
+<figure>
+<img src="../assets/svg/08_wrapper_architecture.svg" alt="图 08：IEEE 1500 封装中的 WIR、WBR、WBY 与内核测试资源" />
+<figcaption aria-hidden="true">图 08：IEEE 1500 封装中的 WIR、WBR、WBY 与内核测试资源</figcaption>
+</figure>
+<p><em>图 08 中，WBR 位于内核的功能输入输出处；WIR 选择测试方式及数据寄存器；WSI、WSO 传送串行数据。MBIST、LBIST 和内部扫描寄存器属于内核测试资源。图中的 WBR 是功能示意，具体单元可以复用已有功能触发器，也可以采用专用测试触发器。</em></p>
+<h2 id="三个基本寄存器分别负责什么">2. 三个基本寄存器分别负责什么</h2>
+<h3 id="wir保持当前测试方式">2.1 WIR：保持当前测试方式</h3>
+<p>Wrapper Instruction Register，简称 <strong>WIR</strong>，保存当前生效的封装指令。它决定哪些数据寄存器进入 WSI 至 WSO 的串行路径，并产生相应模式控制。例如，选择封装旁路、测试内核间互连，或者访问内部扫描寄存器。</p>
+<p>WIR 的移位部分接收下一条指令；更新部分保存当前生效的指令。新指令的各位在移入过程中逐渐形成，当前测试方式保持稳定。只有在规定的 Update 事件发生后，完整的新指令才成为有效指令。这种组织使移位过程中的中间值不会逐次切换内核模式。</p>
+<h3 id="wbr控制和观察内核接口">2.2 WBR：控制和观察内核接口</h3>
+<p>Wrapper Boundary Register，简称 <strong>WBR</strong>，由内核接口附近的封装单元组成。测试内核内部逻辑时，输入侧单元向内核提供测试值，输出侧单元收集内核响应；测试内核外部互连时，输出侧单元向互连施加测试值，接收内核的输入侧单元收集响应。ARM 的公开单元设计资料给出了专用单元和复用功能触发器的实例。<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>这里的“边界”是内核功能接口与外部电路之间的实际分隔。WBR 的覆盖对象应依据内核端口与测试要求确定。时钟、异步复位、模拟端口和特殊高速接口需要明确的专用处理方式。</p>
+<h3 id="wby缩短经过当前内核的串行路径">2.3 WBY：缩短经过当前内核的串行路径</h3>
+<p>Wrapper Bypass Register，简称 <strong>WBY</strong>，在旁路方式下连接 WSI 与 WSO。访问其他内核时，数据可通过当前内核的短寄存器传递，避免经过当前内核的长 WBR 或内部扫描寄存器。</p>
+<p>WBY 常采用 1 bit；IEEE 1500 的旁路结构也允许更长的串行实现，因此总移位长度应读取实际描述。本教程后续算例明确设定每个 WBY 为 1 bit。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<h3 id="内核自己的数据寄存器">2.4 内核自己的数据寄存器</h3>
+<p>内核还可以提供 Core Data Register（CDR）及其他测试数据寄存器。典型内容包括内部扫描寄存器、MBIST 配置和状态、LBIST 配置和签名、诊断计数器。WIR 选择相应访问方式，数据寄存器承担信息传送。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>保存或处理的内容</th>
+<th>在 DFT 中回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WIR</td>
+<td>当前生效的封装指令</td>
+<td>当前访问哪种测试功能？</td>
+</tr>
+<tr class="even">
+<td>WBR</td>
+<td>接口测试激励与采样响应</td>
+<td>怎样控制内核输入输出？</td>
+</tr>
+<tr class="odd">
+<td>WBY</td>
+<td>串行旁路数据</td>
+<td>怎样快速经过未选择的内核？</td>
+</tr>
+<tr class="even">
+<td>内部扫描寄存器</td>
+<td>逻辑测试激励与响应</td>
+<td>怎样控制和观察内部状态？</td>
+</tr>
+<tr class="odd">
+<td>MBIST 控制与状态寄存器</td>
+<td>算法选择、启动请求、完成和失败信息</td>
+<td>怎样配置并监视存储器自测试？</td>
+</tr>
+<tr class="even">
+<td>LBIST 控制与状态寄存器</td>
+<td>初始种子、图案数、启动请求、签名</td>
+<td>怎样配置并监视逻辑自测试？</td>
+</tr>
+</tbody>
+</table>
+<p>最后两行是本教程使用的系统设计方式。寄存器名称、位宽以及 <code>start</code>、<code>done</code> 等字段均需由内核设计定义。</p>
+<h2 id="wsp-与-wsc从端口理解操作">3. WSP 与 WSC：从端口理解操作</h2>
+<p>IEEE 1500 的串行接口为 Wrapper Serial Port（WSP）。其基本组成是 WSI、WSO 以及六个串行控制信号；这六个控制信号统称 Wrapper Serial Control（WSC）。并行接口 Wrapper Parallel Port（WPP）用于增加测试数据带宽，按设计需要提供。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<table>
+<thead>
+<tr class="header">
+<th>信号</th>
+<th>方向，以内核封装为参照</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>WSI</code></td>
+<td>输入</td>
+<td>送入指令或数据的串行位</td>
+</tr>
+<tr class="even">
+<td><code>WSO</code></td>
+<td>输出</td>
+<td>送出被选寄存器的串行位</td>
+</tr>
+<tr class="odd">
+<td><code>WRCK</code></td>
+<td>输入</td>
+<td>驱动封装操作的时钟</td>
+</tr>
+<tr class="even">
+<td><code>WRSTN</code></td>
+<td>输入</td>
+<td>低电平使封装进入禁用状态，并使旁路指令生效</td>
+</tr>
+<tr class="odd">
+<td><code>SelectWIR</code></td>
+<td>输入</td>
+<td>选择 WIR 或由当前指令指定的数据寄存器</td>
+</tr>
+<tr class="even">
+<td><code>CaptureWR</code></td>
+<td>输入</td>
+<td>请求支持 Capture 的寄存器采样并行信息</td>
+</tr>
+<tr class="odd">
+<td><code>ShiftWR</code></td>
+<td>输入</td>
+<td>请求被选寄存器执行串行移位</td>
+</tr>
+<tr class="even">
+<td><code>UpdateWR</code></td>
+<td>输入</td>
+<td>请求支持 Update 的寄存器采用完整移入的数据</td>
+</tr>
+<tr class="odd">
+<td><code>TransferDR</code></td>
+<td>可选输入</td>
+<td>支持特定 WBR 单元内部存储位置之间的传送</td>
+</tr>
+</tbody>
+</table>
+<p><code>SelectWIR=1</code> 时访问 WIR；<code>SelectWIR=0</code> 时访问当前指令所选择的数据寄存器。因此，“向 WIR 写入指令”与“向选定数据寄存器写入数据”使用相同的 WSI、WSO，但控制条件不同。</p>
+<p>WSP 接收已经译码的操作控制，标准的基本结构不要求每个内核再配置一套 16 状态 TAP。SoC 可以由一个顶层控制器生成这些信号，也可以设置局部适配控制器。理解一份具体设计时，应先找出 WSC 由谁产生，再看 WSI、WSO 经过哪些寄存器。</p>
+<h3 id="并行接口怎样增加带宽">3.1 并行接口怎样增加带宽</h3>
+<p>假设一个内核具有 8 条内部扫描链，每条 1 000 bit。串行拼接后的扫描长度为 8 000 bit；若测试结构允许 8 条链通过 WPP 同时移位，每轮装载所需的移位周期为 1 000。这个结果来自本例的连接方式，尚未计入测试控制和捕获周期。</p>
+<p>WPP 的位宽、扫描压缩器、选择电路及芯片外部连接均需要由 SoC 设计确定。WIR 负责选择有效模式，实际测试带宽还受测试设备通道、芯片引脚和内部布线限制。</p>
+<h2 id="captureshiftupdate-与-transfer">4. Capture、Shift、Update 与 Transfer</h2>
+<h3 id="四种事件的不同用途">4.1 四种事件的不同用途</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>事件</th>
+<th>主要动作</th>
+<th>一个具体例子</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capture</td>
+<td>把并行信号保存到可移出的存储位置</td>
+<td>采样 LBIST 的完成状态</td>
+</tr>
+<tr class="even">
+<td>Shift</td>
+<td>沿当前串行路径移动一位</td>
+<td>移入下一条 WIR 指令</td>
+</tr>
+<tr class="odd">
+<td>Update</td>
+<td>把完整移入值交给生效的控制部分</td>
+<td>同时采用 MBIST 的算法选择与启动配置</td>
+</tr>
+<tr class="even">
+<td>Transfer</td>
+<td>在单个 WBR 单元的多个存储位置之间传送</td>
+<td>支持特定单元的连续激励与响应保存</td>
+</tr>
+</tbody>
+</table>
+<p>各寄存器支持哪些事件，要根据实际结构检查。WIR 需要移位和更新能力，Capture 可按实现提供；WBR 的更新和传送能力与单元结构相关。某些简单 WBR 单元只需一个存储元件，具有稳定输出要求的单元则可能增加更新存储元件。<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<h3 id="时钟边沿">4.2 时钟边沿</h3>
+<p>在本章使用的传统 WSP 时序中，<code>SelectWIR</code>、<code>CaptureWR</code>、<code>ShiftWR</code>、<code>TransferDR</code> 在 WRCK 上升沿采样，<code>UpdateWR</code> 在下降沿采样。控制信号应满足相应边沿的建立和保持要求，选择寄存器的过程应与实际事件协调。<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>本教程串行示例采用 WSO 在下降沿准备数据、接收端在后续上升沿采样的方式。IEEE 1500-2022 提供了更多串行输出时序选择及可选 WSOR 输出，具体连接应按照所用内核的时序描述确定。<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>“暂停 WRCK”与“清除寄存器”是不同操作。在未复位且没有有效操作边沿时，保存的指令和配置保持原值；恢复时钟后，需要从已经确定的访问位置继续。</p>
+<h2 id="完整例子装载一条四位封装指令">5. 完整例子：装载一条四位封装指令</h2>
+<p>本节定义一个教学封装：WIR 长度为 4 bit，复位后生效指令为 <code>0000</code>；待装载的用户测试指令为 <code>0101</code>。移位寄存器为 <code>S[3:0]</code>，WSO 对应 <code>S[0]</code>，每次上升沿执行下式：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>n</mi><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>≫</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.278em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mi>S</mi><mi>I</mi><mo>≪</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S_{next} = (S \gg 1) \;|\; (WSI \ll 3).
+</annotation></semantics></math></p>
+<p>要使移位结束后的 <code>S[3:0]=0101</code>，WSI 按时间先后送入 <code>1、0、1、0</code>。下面省略建立保持时间，只列有效操作。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th style="text-align: right;"><code>SelectWIR</code></th>
+<th>有效事件</th>
+<th style="text-align: right;">本步 WSI</th>
+<th>移位部分 <code>S[3:0]</code></th>
+<th>生效指令</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>初始</td>
+<td style="text-align: right;">1</td>
+<td>无</td>
+<td style="text-align: right;">无关</td>
+<td><code>0000</code></td>
+<td><code>0000</code></td>
+</tr>
+<tr class="even">
+<td>第 1 位</td>
+<td style="text-align: right;">1</td>
+<td>WRCK 上升沿 Shift</td>
+<td style="text-align: right;">1</td>
+<td><code>1000</code></td>
+<td><code>0000</code></td>
+</tr>
+<tr class="odd">
+<td>第 2 位</td>
+<td style="text-align: right;">1</td>
+<td>WRCK 上升沿 Shift</td>
+<td style="text-align: right;">0</td>
+<td><code>0100</code></td>
+<td><code>0000</code></td>
+</tr>
+<tr class="even">
+<td>第 3 位</td>
+<td style="text-align: right;">1</td>
+<td>WRCK 上升沿 Shift</td>
+<td style="text-align: right;">1</td>
+<td><code>1010</code></td>
+<td><code>0000</code></td>
+</tr>
+<tr class="odd">
+<td>第 4 位</td>
+<td style="text-align: right;">1</td>
+<td>WRCK 上升沿 Shift</td>
+<td style="text-align: right;">0</td>
+<td><code>0101</code></td>
+<td><code>0000</code></td>
+</tr>
+<tr class="even">
+<td>更新</td>
+<td style="text-align: right;">1</td>
+<td>WRCK 下降沿 Update</td>
+<td style="text-align: right;">无关</td>
+<td><code>0101</code></td>
+<td><code>0101</code></td>
+</tr>
+<tr class="odd">
+<td>访问数据</td>
+<td style="text-align: right;">0</td>
+<td>根据数据寄存器执行操作</td>
+<td style="text-align: right;">数据位</td>
+<td>保持</td>
+<td><code>0101</code></td>
+</tr>
+</tbody>
+</table>
+<p>这个例子说明，四个移位时刻都只改变移位部分。数据寄存器的选择在更新后发生。访问期间不应依据 <code>1000</code> 或 <code>1010</code> 等中间值切换测试模式。</p>
+<p>如果上层使用 JTAG 承载这一访问，TAP 的状态转换周期还需要另外计算。上表只展示 WSP 端口上的四次有效移位及一次更新。</p>
+<h2 id="wbr-的内向与外向测试">6. WBR 的内向与外向测试</h2>
+<p>WBR 单元承担的控制和观察方向随测试目标改变。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>方式</th>
+<th>输入侧封装单元</th>
+<th>输出侧封装单元</th>
+<th>主要测试对象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>功能方式</td>
+<td>允许正常信号进入内核</td>
+<td>允许正常响应离开内核</td>
+<td>正常功能运行</td>
+</tr>
+<tr class="even">
+<td>内向测试</td>
+<td>向内核提供测试激励</td>
+<td>采样内核产生的响应</td>
+<td>内核内部电路</td>
+</tr>
+<tr class="odd">
+<td>外向测试</td>
+<td>采样外部互连送来的值</td>
+<td>向外部互连提供测试激励</td>
+<td>内核外部逻辑与内核间互连</td>
+</tr>
+</tbody>
+</table>
+<p>例如，两个内核 A、B 之间有一条连接。测试该连接时，可以让 A 的输出封装单元驱动 0，再驱动 1，由 B 的输入封装单元分别采样。若 B 两次都读到 0，应进一步检查这条连接以及相关驱动、使能和采样条件。换成内部逻辑测试时，A 的输入封装单元向 A 注入测试值，A 的输出封装单元观察其运算结果。</p>
+<h3 id="三个单元的手工算例">6.1 三个单元的手工算例</h3>
+<p>定义一个教学内核 <code>y = a XOR b</code>。封装具有 a、b、y 三个单元，串行连接按 WSI 至 WSO 依次经过 a、b、y；每个单元提供稳定测试激励所需的存储结构。本例只比较输出 y 的捕获位，其他捕获位不参与比较。</p>
+<p>为了施加 <code>a=1、b=0</code>，依次向 WSI 移入 <code>0、0、1</code>，分别为最终分配给 y、b、a 的值。完成必要更新后，输入侧单元把 1 和 0 送入内核，组合逻辑产生 <code>y=1</code>。执行 Capture，随后从 WSO 移出的第一位就是 y 的采样结果，应为 1。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">输入 a</th>
+<th style="text-align: right;">输入 b</th>
+<th style="text-align: right;">期望 y</th>
+<th>若 y 恒为 0</th>
+<th>若 y 恒为 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>本次响应一致</td>
+<td>本次响应不一致</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>本次响应不一致</td>
+<td>本次响应一致</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>本次响应不一致</td>
+<td>本次响应一致</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>本次响应一致</td>
+<td>本次响应不一致</td>
+</tr>
+</tbody>
+</table>
+<p>四组输入给出了这个组合函数的完整真值表。更复杂内核的内部故障检测，需要结合内部扫描、ATPG、LBIST 或其他测试方法；封装提供必要的输入控制和结果读取条件。</p>
+<h2 id="复位旁路与功能恢复">7. 复位、旁路与功能恢复</h2>
+<p><code>WRSTN=0</code> 使封装进入禁用状态，旁路指令生效，功能通路获得正常连接。标准允许通过复位 WIR 或控制其输出实现这一效果；某些实现需要在 WRSTN 为低时提供 WRCK，使内部状态完成初始化。通用启动顺序可在低电平期间提供至少一个完整 WRCK 脉冲，再按接口时序要求释放 WRSTN。<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>因此，在检查实际内核时应确认三个问题：复位后有效指令是否确定；释放复位前需要多少时钟；MBIST、LBIST 等资源自己的状态是否由同一复位控制。封装复位与资源复位应分别列入设计说明。</p>
+<p>串行选择 WBY 后，内核可回到正常接口连接，但业务恢复仍需要检查测试资源是否停止、存储器内容是否有效、功能时钟和复位是否处于预期状态。例如，破坏性 MBIST 执行后，软件使用 SRAM 前可能需要重新初始化其内容。</p>
+<h2 id="三个内核的访问长度">8. 三个内核的访问长度</h2>
+<p>设 A、B、C 的 WIR 均为 4 bit，WBY 均为 1 bit，B 的目标数据寄存器为 8 bit，三个封装在串行路径上依次连接。</p>
+<ol type="1">
+<li>装载封装指令时，三个 WIR 总长度为 <code>4+4+4=12 bit</code>。</li>
+<li>A、C 选择旁路，B 选择目标数据寄存器。</li>
+<li>数据访问总长度为 <code>1+8+1=10 bit</code>。</li>
+<li>对 B 的 8 bit 寄存器读写，必须同时处理 A、C 的旁路位。</li>
+</ol>
+<p>如果误按 8 bit 发送，目标寄存器内各位的位置就会发生偏移。设计工具和测试程序应从实际寄存器连接关系生成总长度，并记录数据靠近 WSI、WSO 的顺序。</p>
+<h2 id="设计检查与练习">9. 设计检查与练习</h2>
+<h3 id="检查项目">9.1 检查项目</h3>
+<table>
+<thead>
+<tr class="header">
+<th>检查对象</th>
+<th>应验证的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WIR 移位与更新</td>
+<td>移位期间有效指令保持，更新后同时切换</td>
+</tr>
+<tr class="even">
+<td>WSP 控制</td>
+<td>寄存器选择正确，事件发生在指定边沿</td>
+</tr>
+<tr class="odd">
+<td>WBR 功能连接</td>
+<td>功能方式、内向方式、外向方式分别正确</td>
+</tr>
+<tr class="even">
+<td>封装复位</td>
+<td>旁路状态确定，满足复位期间时钟要求</td>
+</tr>
+<tr class="odd">
+<td>未选择内核</td>
+<td>串行数据通过规定的 WBY，功能控制符合系统要求</td>
+</tr>
+<tr class="even">
+<td>MBIST、LBIST 接口</td>
+<td>配置能够到达资源，资源状态能够稳定读回</td>
+</tr>
+</tbody>
+</table>
+<h3 id="练习与参考答案">9.2 练习与参考答案</h3>
+<p><strong>练习 1：</strong> WIR 移位部分已经变为 <code>0101</code>，但尚未发生 Update，当前生效指令是什么？</p>
+<p><strong>答案：</strong> 仍是此前保存的指令。本章例子中为 <code>0000</code>。</p>
+<p><strong>练习 2：</strong> 一个 6 bit WIR 后串接另一个 4 bit WIR，装载指令需要多少次有效移位？</p>
+<p><strong>答案：</strong> 10 次。上层 TAP 转换和更新操作另计。</p>
+<p><strong>练习 3：</strong> 为什么测试内核间连接时，一个内核的输出侧与另一个内核的输入侧要承担不同动作？</p>
+<p><strong>答案：</strong> 输出侧向被测连接施加已知值，输入侧保存连接末端的响应。两者共同形成可控制的激励和可观察的结果。</p>
+<p><strong>练习 4：</strong> 把 MBIST 的配置数据移入某个数据寄存器后，是否就可以认为 SRAM 已经完成测试？</p>
+<p><strong>答案：</strong> 还需要让配置生效、发出启动请求、提供执行时钟，并等待 MBIST 完成后读取结果。WSP 的数据传输与 MBIST 的执行是两个分别需要检查的过程。</p>
+<h2 id="参考资料">参考资料</h2>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>IEEE Standards Association. <strong>IEEE 1500-2022: IEEE Standard Testability Method for Embedded Core-based Integrated Circuits</strong>. 官方版本、发布信息与适用范围。<a href="https://standards.ieee.org/ieee/1500/7704/" class="uri">https://standards.ieee.org/ieee/1500/7704/</a> （访问日期：2026-11-20）。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>McLaurin T L. <strong>IEEE Std. 1500 Compliant Wrapper Boundary Register Cell</strong>. ARM，2005。封装组成、WBR 单元和事件能力的原作者资料。<a href="https://documentation-service.arm.com/static/5ed10c45ca06a95ce53f8c4e" class="uri">https://documentation-service.arm.com/static/5ed10c45ca06a95ce53f8c4e</a> （访问日期：2026-11-20）。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Petersén K. <strong>IEEE P1500, a Standard for System on Chip DFT</strong>. 2004，原作者论文，讨论 WBY 长度与层次连接。<a href="https://www.academia.edu/67998672/IEEE_P_1500_a_Standard_for_System_on_Chip_DFT" class="uri">https://www.academia.edu/67998672/IEEE_P_1500_a_Standard_for_System_on_Chip_DFT</a> （访问日期：2026-11-20）。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Cadence. <strong>What is IEEE 1500 Wrapper Insertion Flow in Genus Synthesis Solution</strong>. 2022-03-25。说明串行接口与可选并行接口、封装插入结构。<a href="https://community.cadence.com/cadence_blogs_8/b/cadence-support/posts/what-is-ieee-1500-wrapper-insertion-flow-in-genus-synthesis-solution" class="uri">https://community.cadence.com/cadence_blogs_8/b/cadence-support/posts/what-is-ieee-1500-wrapper-insertion-flow-in-genus-synthesis-solution</a> （访问日期：2026-11-20）。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>McLaurin T L. <strong>IEEE Std. 1500 Compliant Wrapper Boundary Register Cell</strong>. ARM，2005。封装组成、WBR 单元和事件能力的原作者资料。<a href="https://documentation-service.arm.com/static/5ed10c45ca06a95ce53f8c4e" class="uri">https://documentation-service.arm.com/static/5ed10c45ca06a95ce53f8c4e</a> （访问日期：2026-11-20）。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>IEEE. <strong>IEEE 1500-2005；IEC 62528:2007</strong>，第 13、14.1 节公开预览。用于核对 WRSTN 行为与 WSP 采样边沿。<a href="https://www.elecenghub.com/NewSamples/IEC/188345218/IEC-62528-2007-2.pdf" class="uri">https://www.elecenghub.com/NewSamples/IEC/188345218/IEC-62528-2007-2.pdf</a> （访问日期：2026-11-20）。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Cadence. <strong>Simulation VIP for JTAG and iJTAG</strong>，IEEE 1500-2022 支持项目及串行输出时序说明。<a href="https://www.cadence.com/en_US/home/tools/system-design-and-verification/verification-ip/simulation-vip/others/jtag.html" class="uri">https://www.cadence.com/en_US/home/tools/system-design-and-verification/verification-ip/simulation-vip/others/jtag.html</a> （访问日期：2026-11-20）。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>IEEE. <strong>IEEE 1500-2005；IEC 62528:2007</strong>，第 13、14.1 节公开预览。用于核对 WRSTN 行为与 WSP 采样边沿。<a href="https://www.elecenghub.com/NewSamples/IEC/188345218/IEC-62528-2007-2.pdf" class="uri">https://www.elecenghub.com/NewSamples/IEC/188345218/IEC-62528-2007-2.pdf</a> （访问日期：2026-11-20）。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>
