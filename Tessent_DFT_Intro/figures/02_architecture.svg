@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="493" viewBox="0 0 1100 493" role="img" aria-labelledby="title">
+<title id="title">芯片级 DFT 架构</title>
+<rect x="1" y="1" width="1098" height="491" rx="16" fill="#f6f9fc" stroke="#d9e5ee"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#557388"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start">芯片级 DFT 架构</text>
+<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start">分别规划测试数据、时钟脉冲和仪器访问。</text>
+<rect x="60" y="128" width="242" height="86" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="181.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">测试机通道</text>
+<text x="181.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">外部扫描数据</text>
+<rect x="412" y="128" width="242" height="86" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="533.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">EDT 或直连</text>
+<text x="533.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">解压与压缩</text>
+<rect x="773" y="128" width="242" height="86" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="894.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">扫描单元</text>
+<text x="894.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">装载与响应</text>
+<polyline points="302,158 412,158" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="654,158 773,158" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="412,186 302,186" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="773,186 654,186" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="60" y="244" width="242" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="181.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">测试钟与功能钟</text>
+<text x="181.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">外部慢速或 PLL</text>
+<rect x="412" y="244" width="242" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="533.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">OCC 与门控</text>
+<text x="533.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">选择时钟及脉冲</text>
+<rect x="773" y="244" width="242" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="894.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">时钟域</text>
+<text x="894.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">接收移位与捕获</text>
+<polyline points="302,287 412,287" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="654,287 773,287" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="60" y="360" width="242" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
+<text x="181.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">器件测试访问</text>
+<text x="181.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">JTAG TAP</text>
+<rect x="412" y="360" width="242" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
+<text x="533.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">IJTAG 网络</text>
+<text x="533.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">SIB 与访问寄存器</text>
+<rect x="773" y="360" width="242" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
+<text x="894.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">内部仪器</text>
+<text x="894.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">MBIST / LBIST</text>
+<polyline points="302,403 412,403" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="654,403 773,403" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+cycle,pattern,phase,scan_en,si,din,before,so_before,after
+1,0,shift_first,1,01,00,0000,00,0001
+2,0,shift_second,1,01,00,0001,00,0011
+3,0,capture,0,00,00,0011,01,1101
+4,1,shift_first,1,00,11,1101,10,1010
+5,1,shift_second,1,11,11,1010,11,0101
+6,1,capture,0,00,11,0101,00,1111
+7,2,shift_first,1,00,00,1111,11,1010
+8,2,shift_second,1,00,00,1010,11,0000

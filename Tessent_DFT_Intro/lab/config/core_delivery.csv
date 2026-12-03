@@ -1,0 +1,4 @@
+core,instance,scan_design_id,scan_internal,scan_external,internal_atpg_mode,required_views
+core_a,u_a,gate,int_mode,ext_mode,a_int_sa,full_and_graybox
+core_b,u_b,gate,int_mode,ext_mode,b_int_sa,full_and_graybox
+chip_top,top,gate,not_applicable,top_ext,top_ext_sa,full

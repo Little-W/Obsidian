@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": 14,
+  "complete_tcl_files": 14,
+  "cases": {
+    "environment_inputs": 1,
+    "environment_missing_config": 1,
+    "scan_success": 18,
+    "atpg_success": 20,
+    "scan_no_overwrite": 0,
+    "atpg_no_overwrite": 0,
+    "atpg_project_mismatch": 0,
+    "scan_drc_stops_insertion": 11,
+    "scan_for_atpg_drc_test": 18,
+    "atpg_drc_stops_generation": 12,
+    "atpg_missing_scan_run": 0,
+    "scan_missing_mapped_netlist": 0,
+    "scan_invalid_chain_count": 0,
+    "scan_missing_command": 0
+  },
+  "commercial_tessent_executed": false
+}

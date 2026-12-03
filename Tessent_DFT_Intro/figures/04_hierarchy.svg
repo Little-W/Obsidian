@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="462" viewBox="0 0 1100 462" role="img" aria-labelledby="title">
+<title id="title">自顶向下规划，自底向上实现</title>
+<rect x="1" y="1" width="1098" height="460" rx="16" fill="#f6f9fc" stroke="#d9e5ee"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#557388"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start">自顶向下规划，自底向上实现</text>
+<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start">先确定资源和接口，在核内实现测试，再检查芯片级应用。</text>
+<rect x="65" y="125" width="270" height="86" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="200.0" y="164.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">芯片级规划</text>
+<text x="200.0" y="191.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">通道、时钟、功耗、接口</text>
+<rect x="407" y="125" width="270" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="542.0" y="164.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">核级实现</text>
+<text x="542.0" y="191.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">wrapper、链、内部 ATPG</text>
+<rect x="749" y="125" width="270" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
+<text x="884.0" y="164.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">父层集成</text>
+<text x="884.0" y="191.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">接入核描述和访问</text>
+<polyline points="335,168 407,168" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="677,168 749,168" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="749" y="298" width="270" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
+<text x="884.0" y="337.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">芯片级应用</text>
+<text x="884.0" y="364.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">分别验证核内、核外图形</text>
+<polyline points="884,211 884,298" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="407" y="298" width="270" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="542.0" y="337.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">核交付数据</text>
+<text x="542.0" y="364.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">网表、TCD、graybox、图形</text>
+<polyline points="542,211 542,298" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="677,340 749,340" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="200" y="330" fill="#466174" font-size="19" font-weight="700" text-anchor="middle">阶段不同，传递方向不同</text>
+<text x="200" y="361" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">规划从芯片到核，核结果向上交付</text>
+</g>
+</svg>

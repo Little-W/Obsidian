@@ -1,0 +1,8 @@
+mode,phase,scan_enable,clock_provider,reset_policy,observation
+mission,run,0,functional,functional,primary_outputs
+scan,shift,1,external_shift,inactive,chain_tail
+stuck_at,capture,0,external_capture,inactive,scan_capture
+transition_loc,launch_and_capture,0,occ_fast,inactive,scan_capture
+mbist,run,implementation_defined,memory_test,macro_specific,bist_status
+lbist,shift_or_capture,controller,occ_or_shift,mode_specific,misr_and_status
+boundary_extest,capture_or_shift,independent,tck,board_specific,boundary_register

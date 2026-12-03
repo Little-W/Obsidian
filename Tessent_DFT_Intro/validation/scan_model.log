@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "candidates": 64,
+  "fault_count": 8,
+  "detected": 8,
+  "shift_cases": 256,
+  "exact": [
+    {
+      "state": "0011",
+      "din": "00",
+      "expected": "1101",
+      "detects": [
+        "n_and/SA1",
+        "n_or/SA1",
+        "n_xor/SA0",
+        "n_sel/SA1"
+      ]
+    },
+    {
+      "state": "0101",
+      "din": "11",
+      "expected": "1111",
+      "detects": [
+        "n_and/SA0",
+        "n_or/SA0",
+        "n_xor/SA1",
+        "n_sel/SA0"
+      ]
+    }
+  ],
+  "greedy": [
+    {
+      "state": "0011",
+      "din": "00",
+      "expected": "1101",
+      "detects": [
+        "n_and/SA1",
+        "n_or/SA1",
+        "n_xor/SA0",
+        "n_sel/SA1"
+      ]
+    },
+    {
+      "state": "0101",
+      "din": "11",
+      "expected": "1111",
+      "detects": [
+        "n_and/SA0",
+        "n_or/SA0",
+        "n_xor/SA1",
+        "n_sel/SA0"
+      ]
+    }
+  ],
+  "no_one_pattern_solution": true,
+  "cycles": 8
+}

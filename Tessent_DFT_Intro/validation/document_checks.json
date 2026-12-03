@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "chapters": 11,
+  "markdown_files": 13,
+  "local_links": 92,
+  "externally_cited_links": 18,
+  "equations": 24,
+  "fenced_examples": 14,
+  "svg_png_pairs": 5,
+  "capture_and_shift_results_verified": true,
+  "arithmetic_verified": true,
+  "python_model": {
+    "candidates": 64,
+    "detected": 8,
+    "shift_cases": 256
+  },
+  "tcl": {
+    "driver_checks": 14,
+    "lexically_complete_files": 14
+  },
+  "commercial_tessent_executed": false
+}
