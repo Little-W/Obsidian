@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "mismatched_entry",
+      "calls": 0
+    },
+    {
+      "case": "reject_missing_mbist_receipt",
+      "calls": 0
+    },
+    {
+      "case": "no_second_pass",
+      "calls": 0
+    },
+    {
+      "case": "bad_memory_inventory",
+      "calls": 19
+    },
+    {
+      "case": "mbist_plan",
+      "calls": 29
+    },
+    {
+      "case": "mbist_pattern_plan",
+      "calls": 33
+    },
+    {
+      "case": "unknown_wrapper",
+      "calls": 34
+    },
+    {
+      "case": "simulation_failure",
+      "calls": 39
+    },
+    {
+      "case": "mbist",
+      "calls": 45
+    },
+    {
+      "case": "reject_stale_generated_netlist",
+      "calls": 0
+    },
+    {
+      "case": "reject_wrong_top_and_comment",
+      "calls": 0
+    },
+    {
+      "case": "reject_existing_source_netlist",
+      "calls": 0
+    },
+    {
+      "case": "reject_failed_dc_launcher",
+      "calls": 0
+    },
+    {
+      "case": "dc_mbist",
+      "calls": 0
+    },
+    {
+      "case": "register_external_merged_netlist",
+      "calls": 0
+    },
+    {
+      "case": "changed_dc1_file",
+      "calls": 0
+    },
+    {
+      "case": "bad_edt_channel_count",
+      "calls": 0
+    },
+    {
+      "case": "edt_plan",
+      "calls": 56
+    },
+    {
+      "case": "edt",
+      "calls": 59
+    },
+    {
+      "case": "dc_edt",
+      "calls": 0
+    },
+    {
+      "case": "wrong_results_root",
+      "calls": 0
+    },
+    {
+      "case": "multiple_edt_instances",
+      "calls": 17
+    },
+    {
+      "case": "scan_plan",
+      "calls": 17
+    },
+    {
+      "case": "scan",
+      "calls": 24
+    },
+    {
+      "case": "atpg_dc",
+      "calls": 20
+    },
+    {
+      "case": "unreviewed_occ",
+      "calls": 0
+    },
+    {
+      "case": "atpg_ac",
+      "calls": 20
+    },
+    {
+      "case": "unreviewed_post_layout",
+      "calls": 0
+    },
+    {
+      "case": "post_import",
+      "calls": 9
+    },
+    {
+      "case": "atpg_post_dc",
+      "calls": 20
+    },
+    {
+      "case": "atpg_post_ac",
+      "calls": 20
+    },
+    {
+      "case": "retarget_block_rejected",
+      "calls": 0
+    },
+    {
+      "case": "reta",
+      "calls": 17
+    },
+    {
+      "case": "chip_boundary_scan",
+      "calls": 40
+    }
+  ],
+  "case_count": 34,
+  "real_tessent_executed": false,
+  "real_dc_executed": false
+}

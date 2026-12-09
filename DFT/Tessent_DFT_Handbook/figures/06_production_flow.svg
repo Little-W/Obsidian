@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="458" viewBox="0 0 1100 458" role="img" aria-labelledby="title">
+<title id="title">门级工程的两遍插入与两次综合</title>
+<rect x="1" y="1" width="1098" height="456" rx="16" fill="#f6f9fc" stroke="#d9e5ee"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#557388"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start">门级工程的两遍插入与两次综合</text>
+<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start">每遍插入保存设计 ID。每次综合交付完整门级网表。</text>
+<rect x="35" y="125" width="230" height="80" rx="10" fill="#eef2f7" stroke="#627489" stroke-width="1.6"/>
+<text x="150.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">功能门级网表</text>
+<text x="150.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">标准单元库与宏模型</text>
+<rect x="300" y="125" width="230" height="80" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="415.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第一遍插入</text>
+<text x="415.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">MBIST · 边界扫描</text>
+<rect x="565" y="125" width="230" height="80" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="680.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第一次 DC 综合</text>
+<text x="680.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">完整网表 · rtl_mbist</text>
+<rect x="830" y="125" width="230" height="80" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="945.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第二遍插入</text>
+<text x="945.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">EDT · OCC</text>
+<rect x="830" y="308" width="230" height="80" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="945.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第二次 DC 综合</text>
+<text x="945.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">完整网表 · rtl_edt</text>
+<rect x="565" y="308" width="230" height="80" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="680.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">扫描插入</text>
+<text x="680.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">实际链 · gate_scan</text>
+<rect x="300" y="308" width="230" height="80" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
+<text x="415.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">ATPG</text>
+<text x="415.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">固定型 · 转换故障</text>
+<rect x="35" y="308" width="230" height="80" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
+<text x="150.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第一遍仪器图形</text>
+<text x="150.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">ICL · MBIST · 边界扫描</text>
+<polyline points="265,165 300,165" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="530,165 565,165" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="795,165 830,165" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="945,205 945,308" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="830,348 795,348" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="565,348 530,348" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="415,205 415,249 150,249 150,308" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+</g>
+</svg>

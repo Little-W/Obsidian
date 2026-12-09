@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="476" viewBox="0 0 1100 476" role="img" aria-labelledby="title">
+<title id="title">功能 pad 复用为 EDT 通道</title>
+<rect x="1" y="1" width="1098" height="474" rx="16" fill="#f6f9fc" stroke="#d9e5ee"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#557388"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start">功能 pad 复用为 EDT 通道</text>
+<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start">第一遍插入建立辅助选择，第二遍查询生成的引脚并连接控制器。</text>
+<rect x="62" y="140" width="245" height="83" rx="10" fill="#eef2f7" stroke="#627489" stroke-width="1.6"/>
+<text x="184.5" y="177.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">输入 pad</text>
+<text x="184.5" y="204.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">功能与测试复用</text>
+<rect x="405" y="140" width="245" height="83" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="527.5" y="177.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">辅助输入</text>
+<text x="527.5" y="204.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">方向为 input</text>
+<rect x="755" y="140" width="245" height="83" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="877.5" y="177.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">EDT 解压器</text>
+<text x="877.5" y="204.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">外部通道进入内部链</text>
+<rect x="62" y="280" width="245" height="83" rx="10" fill="#eef2f7" stroke="#627489" stroke-width="1.6"/>
+<text x="184.5" y="317.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">输出 pad</text>
+<text x="184.5" y="344.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">核对输出使能</text>
+<rect x="405" y="280" width="245" height="83" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
+<text x="527.5" y="317.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">辅助输出</text>
+<text x="527.5" y="344.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">方向为 output</text>
+<rect x="755" y="280" width="245" height="83" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
+<text x="877.5" y="317.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">EDT 压缩器</text>
+<text x="877.5" y="344.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">响应从内部链送出</text>
+<polyline points="307,181 405,181" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="650,181 755,181" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="755,321 650,321" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<polyline points="405,321 307,321" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="42" y="422" fill="#466174" font-size="18" font-weight="400" text-anchor="start">通道列表保留测试机使用的顺序。独立核对 scan_en、test_clock 和 edt_update。</text>
+</g>
+</svg>
