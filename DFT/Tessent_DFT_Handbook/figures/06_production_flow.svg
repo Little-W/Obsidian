@@ -1,40 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="458" viewBox="0 0 1100 458" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" lang="zh-CN" width="1100" height="458" viewBox="0 0 1100 458" role="img" aria-labelledby="title">
 <title id="title">门级工程的两遍插入与两次综合</title>
+<defs>
+<style>text { font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; font-variant-east-asian: simplified; }</style>
+</defs>
 <rect x="1" y="1" width="1098" height="456" rx="16" fill="#f6f9fc" stroke="#d9e5ee"/>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#557388"/></marker></defs>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start">门级工程的两遍插入与两次综合</text>
-<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start">每遍插入保存设计 ID。每次综合交付完整门级网表。</text>
+<g xml:lang="zh-CN" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">
+<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">门级工程的两遍插入与两次综合</text>
+<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">每遍插入均保存独立设计 ID，每次综合均交付包含功能与测试逻辑的完整门级网表。</text>
 <rect x="35" y="125" width="230" height="80" rx="10" fill="#eef2f7" stroke="#627489" stroke-width="1.6"/>
-<text x="150.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">功能门级网表</text>
-<text x="150.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">标准单元库与宏模型</text>
+<text x="150.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">功能门级网表</text>
+<text x="150.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">标准单元库与宏模型</text>
 <rect x="300" y="125" width="230" height="80" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
-<text x="415.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第一遍插入</text>
-<text x="415.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">MBIST · 边界扫描</text>
+<text x="415.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">第一遍插入</text>
+<text x="415.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">MBIST · 边界扫描</text>
 <rect x="565" y="125" width="230" height="80" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
-<text x="680.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第一次 DC 综合</text>
-<text x="680.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">完整网表 · rtl_mbist</text>
+<text x="680.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">第一次 DC 综合</text>
+<text x="680.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">完整网表 · rtl_mbist</text>
 <rect x="830" y="125" width="230" height="80" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
-<text x="945.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第二遍插入</text>
-<text x="945.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">EDT · OCC</text>
+<text x="945.0" y="161.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">第二遍插入</text>
+<text x="945.0" y="188.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">EDT · OCC</text>
 <rect x="830" y="308" width="230" height="80" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
-<text x="945.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第二次 DC 综合</text>
-<text x="945.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">完整网表 · rtl_edt</text>
+<text x="945.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">第二次 DC 综合</text>
+<text x="945.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">完整网表 · rtl_edt</text>
 <rect x="565" y="308" width="230" height="80" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
-<text x="680.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">扫描插入</text>
-<text x="680.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">实际链 · gate_scan</text>
+<text x="680.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">扫描链插入</text>
+<text x="680.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">实际链 · gate_scan</text>
 <rect x="300" y="308" width="230" height="80" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
-<text x="415.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">ATPG</text>
-<text x="415.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">固定型 · 转换故障</text>
+<text x="415.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">ATPG 向量生成</text>
+<text x="415.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">固定型 · 转换故障</text>
 <rect x="35" y="308" width="230" height="80" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
-<text x="150.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">第一遍仪器图形</text>
-<text x="150.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">ICL · MBIST · 边界扫描</text>
-<polyline points="265,165 300,165" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="530,165 565,165" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="795,165 830,165" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="945,205 945,308" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="830,348 795,348" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="565,348 530,348" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="415,205 415,249 150,249 150,308" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="150.0" y="344.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">第一遍仪器向量</text>
+<text x="150.0" y="371.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">ICL · MBIST · 边界扫描</text>
+<polyline points="265,165 290.5,165.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="300,165 289.00,170.20 289.00,159.80" fill="#557388"/>
+<polyline points="530,165 555.5,165.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="565,165 554.00,170.20 554.00,159.80" fill="#557388"/>
+<polyline points="795,165 820.5,165.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="830,165 819.00,170.20 819.00,159.80" fill="#557388"/>
+<polyline points="945,205 945.0,298.5" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="945,308 939.80,297.00 950.20,297.00" fill="#557388"/>
+<polyline points="830,348 804.5,348.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="795,348 806.00,342.80 806.00,353.20" fill="#557388"/>
+<polyline points="565,348 539.5,348.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="530,348 541.00,342.80 541.00,353.20" fill="#557388"/>
+<polyline points="415,205 415,249 150,249 150.0,298.5" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="150,308 144.80,297.00 155.20,297.00" fill="#557388"/>
 </g>
 </svg>

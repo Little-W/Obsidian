@@ -1,26 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="448" viewBox="0 0 1100 448" role="img" aria-labelledby="title">
-<title id="title">C6 的检查对象</title>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" lang="zh-CN" width="1100" height="448" viewBox="0 0 1100 448" role="img" aria-labelledby="title">
+<title id="title">C6 规则的检查对象</title>
+<defs>
+<style>text { font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; font-variant-east-asian: simplified; }</style>
+</defs>
 <rect x="1" y="1" width="1098" height="446" rx="16" fill="#f6f9fc" stroke="#d9e5ee"/>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#557388"/></marker></defs>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start">C6 的检查对象</text>
-<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start">同一个时钟源到达 CK，也可能通过组合逻辑改变 D。</text>
+<g xml:lang="zh-CN" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">
+<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">C6 规则的检查对象</text>
+<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">同一个捕获时钟源在到达 CK 的同时，还可能通过组合路径改变数据端 D。</text>
 <rect x="58" y="169" width="188" height="81" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
-<text x="152.0" y="205.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">时钟源 clk</text>
-<text x="152.0" y="232.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">测试捕获脉冲</text>
+<text x="152.0" y="205.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">时钟源 clk</text>
+<text x="152.0" y="232.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">测试捕获脉冲</text>
 <rect x="394" y="131" width="246" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
-<text x="517.0" y="170.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">组合逻辑和选择</text>
-<text x="517.0" y="197.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">取决于当前模式</text>
+<text x="517.0" y="170.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">组合逻辑与选择器</text>
+<text x="517.0" y="197.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">导通关系取决于测试模式</text>
 <rect x="793" y="174" width="240" height="116" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
-<text x="913.0" y="228.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">受影响触发器</text>
-<text x="913.0" y="255.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">同时观察 D 与 CK</text>
-<polyline points="246,191 394,191" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="640,174 730,174 730,201 793,201" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="246,229 319,229 319,263 793,263" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<text x="711" y="246" fill="#183146" font-size="18" font-weight="400" text-anchor="middle">CK</text>
-<text x="744" y="158" fill="#183146" font-size="18" font-weight="400" text-anchor="middle">D</text>
+<text x="913.0" y="228.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">受影响触发器</text>
+<text x="913.0" y="255.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">同时观察 D 与 CK</text>
+<polyline points="246,191 384.5,191.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="394,191 383.00,196.20 383.00,185.80" fill="#557388"/>
+<polyline points="640,174 730,174 730,201 783.5,201.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="793,201 782.00,206.20 782.00,195.80" fill="#557388"/>
+<polyline points="246,229 319,229 319,263 783.5,263.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="793,263 782.00,268.20 782.00,257.80" fill="#557388"/>
+<text x="711" y="246" fill="#183146" font-size="18" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">CK</text>
+<text x="744" y="158" fill="#183146" font-size="18" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">D</text>
 <rect x="78" y="330" width="942" height="79" rx="10" fill="#eef2f7" stroke="#627489" stroke-width="1.6"/>
-<text x="549.0" y="365.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">用当前模式验证两条路径</text>
-<text x="549.0" y="392.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">检查选择值是否稳定，分析 D 与 CK 的到达时序，再验证实际捕获过程。</text>
+<text x="549.0" y="365.5" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">在当前测试模式下核查两条路径</text>
+<text x="549.0" y="392.5" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">先检查选择控制是否稳定，再分析 D 与 CK 的到达时序，最后验证真实捕获过程。</text>
 </g>
 </svg>

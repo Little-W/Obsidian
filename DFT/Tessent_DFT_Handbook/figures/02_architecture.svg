@@ -1,44 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="493" viewBox="0 0 1100 493" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" lang="zh-CN" width="1100" height="493" viewBox="0 0 1100 493" role="img" aria-labelledby="title">
 <title id="title">芯片级 DFT 架构</title>
+<defs>
+<style>text { font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; font-variant-east-asian: simplified; }</style>
+</defs>
 <rect x="1" y="1" width="1098" height="491" rx="16" fill="#f6f9fc" stroke="#d9e5ee"/>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#557388"/></marker></defs>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start">芯片级 DFT 架构</text>
-<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start">分别规划测试数据、时钟脉冲和仪器访问。</text>
+<g xml:lang="zh-CN" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">
+<text x="40" y="53" fill="#183146" font-size="32" font-weight="700" text-anchor="start" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">芯片级 DFT 架构</text>
+<text x="40" y="86" fill="#466174" font-size="18" font-weight="400" text-anchor="start" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">分别规划测试数据通道、时钟脉冲控制与片上测试仪器访问路径。</text>
 <rect x="60" y="128" width="242" height="86" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
-<text x="181.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">测试机通道</text>
-<text x="181.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">外部扫描数据</text>
+<text x="181.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">测试机通道</text>
+<text x="181.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">外部扫描数据</text>
 <rect x="412" y="128" width="242" height="86" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
-<text x="533.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">EDT 或直连</text>
-<text x="533.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">解压与压缩</text>
+<text x="533.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">EDT 或直连</text>
+<text x="533.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">解压与压缩</text>
 <rect x="773" y="128" width="242" height="86" rx="10" fill="#e5f3fd" stroke="#2678aa" stroke-width="1.6"/>
-<text x="894.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">扫描单元</text>
-<text x="894.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">装载与响应</text>
-<polyline points="302,158 412,158" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="654,158 773,158" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="412,186 302,186" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="773,186 654,186" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="894.0" y="167.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">扫描单元</text>
+<text x="894.0" y="194.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">装载与响应</text>
+<polyline points="302,158 402.5,158.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="412,158 401.00,163.20 401.00,152.80" fill="#557388"/>
+<polyline points="654,158 763.5,158.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="773,158 762.00,163.20 762.00,152.80" fill="#557388"/>
+<polyline points="412,186 311.5,186.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="302,186 313.00,180.80 313.00,191.20" fill="#557388"/>
+<polyline points="773,186 663.5,186.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="654,186 665.00,180.80 665.00,191.20" fill="#557388"/>
 <rect x="60" y="244" width="242" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
-<text x="181.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">测试钟与功能钟</text>
-<text x="181.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">外部慢速或 PLL</text>
+<text x="181.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">测试时钟与功能时钟</text>
+<text x="181.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">外部低速或 PLL</text>
 <rect x="412" y="244" width="242" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
-<text x="533.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">OCC 与门控</text>
-<text x="533.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">选择时钟及脉冲</text>
+<text x="533.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">OCC 与时钟门控</text>
+<text x="533.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">选择时钟及脉冲</text>
 <rect x="773" y="244" width="242" height="86" rx="10" fill="#e4f6f2" stroke="#148678" stroke-width="1.6"/>
-<text x="894.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">时钟域</text>
-<text x="894.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">接收移位与捕获</text>
-<polyline points="302,287 412,287" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="654,287 773,287" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="894.0" y="283.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">受测时钟域</text>
+<text x="894.0" y="310.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">接收移位与捕获</text>
+<polyline points="302,287 402.5,287.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="412,287 401.00,292.20 401.00,281.80" fill="#557388"/>
+<polyline points="654,287 763.5,287.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="773,287 762.00,292.20 762.00,281.80" fill="#557388"/>
 <rect x="60" y="360" width="242" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
-<text x="181.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">器件测试访问</text>
-<text x="181.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">JTAG TAP</text>
+<text x="181.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">器件测试访问口</text>
+<text x="181.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">JTAG TAP</text>
 <rect x="412" y="360" width="242" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
-<text x="533.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">IJTAG 网络</text>
-<text x="533.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">SIB 与访问寄存器</text>
+<text x="533.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">IJTAG 访问网络</text>
+<text x="533.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">SIB 与访问寄存器</text>
 <rect x="773" y="360" width="242" height="86" rx="10" fill="#fff3dc" stroke="#af7722" stroke-width="1.6"/>
-<text x="894.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle">内部仪器</text>
-<text x="894.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle">MBIST / LBIST</text>
-<polyline points="302,403 412,403" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
-<polyline points="654,403 773,403" fill="none" stroke="#557388" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="894.0" y="399.0" fill="#183146" font-size="22" font-weight="700" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">片上测试仪器</text>
+<text x="894.0" y="426.0" fill="#466174" font-size="16" font-weight="400" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif">MBIST / LBIST</text>
+<polyline points="302,403 402.5,403.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="412,403 401.00,408.20 401.00,397.80" fill="#557388"/>
+<polyline points="654,403 763.5,403.0" fill="none" stroke="#557388" stroke-width="2.2"/>
+<polygon points="773,403 762.00,408.20 762.00,397.80" fill="#557388"/>
 </g>
 </svg>

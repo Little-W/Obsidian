@@ -113,7 +113,7 @@ set TVAR(mbist,run_simulation) yes
     run("dc_mbist","reject_failed_dc_launcher", plain=True,
         more="set TVAR(config,dc_launcher_mbist) input/failed_synthesis.sh",error="DC launcher failed")
     assert not (p/"output/.dc_mbist.receipt").exists()
-    run("dc_mbist", use_cli=True, MOCK_DC_RESULT=str(path1))
+    run("4", "dc_mbist", use_cli=True, MOCK_DC_RESULT=str(path1))
     manifest=p/"Must_check/dc_mbist/handoff.tcldict"
     assert "method generated_launcher" in manifest.read_text()
     assert "design_id rtl_mbist" in manifest.read_text()
@@ -141,7 +141,7 @@ set TVAR(mbist,run_simulation) yes
     (synth_dir/"file_copy.script").write_text('echo synced > "$MOCK_COPY_FLAG"\n')
     coming = p/"results/complete_pass2.v"
     flag = p/"results/copied_models"
-    run("dc_edt", use_cli=True, more="set TVAR(config,dc_merged_edt) results/complete_pass2.v",
+    run("8", "dc_edt", use_cli=True, more="set TVAR(config,dc_merged_edt) results/complete_pass2.v",
         MOCK_DC_RESULT=str(coming), MOCK_COPY_FLAG=str(flag))
     assert flag.read_text().strip()=="synced" and path2.read_bytes()==coming.read_bytes()
     report=(p/"Must_check/dc_edt/handoff.tcldict").read_text()
@@ -205,6 +205,10 @@ set TVAR(config,design_mbist) no
     assert ("read_design","dft_demo_core","-design_id","rtl_mbist","-view","interface","-verbose") in c
     assert any(t[:2]==("set_config_value","auxiliary_input_ports") and "scan_en scan_clk edt_update edt_in0 edt_in1 edt_in2 edt_in3" in t for t in c)
     subprocess.run(["bash","-n",str(p/"run.sh")], check=True)
+    menu = subprocess.run(["bash",str(p/"run.sh"),"list"], capture_output=True, text=True, check=True).stdout
+    assert "mbist_plan" in menu and "atpg_post_ac" in menu
+    bad_num = subprocess.run(["bash",str(p/"run.sh"),"99"], capture_output=True, text=True)
+    assert bad_num.returncode == 2
     for path in p.rglob("*.tcl"):
         if path.name=="test_args.tcl":
             continue
